@@ -118,4 +118,60 @@ For 14.3 / 14.R (no data file changed):
 
 ### 14.3 Load and production report
 
+The Associated Press ceremony report confirms all four filed wins, including the international tie. The Gotham’s nominations list includes All of a Sudden and Closure, and the ceremony report confirms other films won their categories. [The Gotham nominations](https://thegotham.org/press/the-gothams-nominations-36th-edition/), [Associated Press ceremony coverage](https://apnews.com/article/58ce1867ff6913f502d5ba2820aa0ecc).
+
+IMDb’s cached responses to `tt38268539` and `tt29512008` both identify Filipiñana (2026). Its Gotham nomination uses the filed ID shared by four editions. A Fox Under a Pink Moon has a 2025 release year on IMDb and won at the November 2026 Gotham ceremony. The edition file needed no corrections.
+
+On Neon `test`, the first race check and the dry run showed the same five Gotham writes. The load applied all five in one transaction and recomputed 301 accuracy categories and 2,364 prediction rows. The follow-up race check reported clean. Cache refresh received `ECONNREFUSED` because the test app on port 3100 was stopped. `data:check` passed with the existing missing-country warning for Disposable Humanity.
+
+#### Production forecast
+
+`npm run race:check -- --target production` previewed five writes for Gotham 2026. The edition moves from `partial` to `loaded`, sets `winnersOn` to `2026-11-30`, and clears the pending-results note. There are zero new or removed result rows. Four existing nominations become wins.
+
+| Category | Film | IMDb ID |
+|---|---|---|
+| Best Feature | The Invite | `tt14173636` |
+| International Feature (tie) | Ben'Imana | `tt38820979` |
+| International Feature (tie) | Possible Love | `tt37803364` |
+| Documentary Feature | A Fox Under a Pink Moon | `tt18163224` |
+
+The report lists 30 changes by film and category. All are in the 2026 season.
+
+```text
+Chances in 2026 that move (% to win; % to be nominated):
+  Documentary Feature
+    A Fox Under a Pink Moon: nominated 15% → 20% (+5)
+    To Hold A Mountain: nominated 32% → 31% (-1)
+    One in a Million: nominated 13% → 12% (-1)
+    14th: nominated 15% → 14% (-1)
+    Everybody To Kenmure Street: nominated 15% → 14% (-1)
+    The History of Concrete: win 2% → 1% (-1)
+    You Can See Everything: win 23% → 22% (-1)
+  International Feature
+    Possible Love: win 11% → 16% (+5); nominated 11% → 14% (+3)
+    Ben'Imana: win 1% → 2% (+1); nominated 6% → 8% (+2)
+  Best Picture
+    The Invite: win 4% → 12% (+8); nominated 45% → 72% (+27)
+    Woman Unknown: nominated 59% → 57% (-2)
+    Minotaur: nominated 43% → 41% (-2)
+    I Play Rocky: win 8% → 7% (-1); nominated 76% → 74% (-2)
+    Being Heumann: win 8% → 7% (-1); nominated 76% → 74% (-2)
+    Dreams in Nightmares: nominated 45% → 44% (-1)
+    The Dreamed Adventure: win 2% → 1% (-1); nominated 23% → 22% (-1)
+    Fjord: win 7% → 6% (-1); nominated 60% → 59% (-1)
+    Possible Love: nominated 28% → 27% (-1)
+    La bola negra: win 9% → 8% (-1)
+    Yellow Letters: nominated 20% → 19% (-1)
+    Salvation: nominated 28% → 27% (-1)
+    Josephine: win 9% → 8% (-1); nominated 48% → 47% (-1)
+    Paper Tiger: nominated 45% → 44% (-1)
+    Club Kid: nominated 45% → 44% (-1)
+    Teenage Sex and Death at Camp Miasma: nominated 45% → 44% (-1)
+    Clarissa: nominated 45% → 44% (-1)
+    Primetime: nominated 45% → 44% (-1)
+    Mouse: nominated 45% → 44% (-1)
+    The Debut: nominated 45% → 44% (-1)
+    Your Mother Your Mother Your Mother: nominated 45% → 44% (-1)
+```
+
 ### 14.R Check and NIM scorecard
