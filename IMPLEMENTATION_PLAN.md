@@ -177,7 +177,9 @@ A real `<table>` in a frame that scrolls sideways; the film column is `position:
 
 Every phase ends with its end-to-end/screenshot check task and its review row. "The reference file" is `design-preview.html` (task text avoids the word, since `autorun` treats any task containing "review" as a phase review). Light checks per task, full checks at the review (`CLAUDE.md`, `docs/build-plan.md` Step 10).
 
-**Before the Phase 13 run:** nothing to set up (see the brief’s **Before the run**). Start with 13.1. The production load and the release wait until 13.R is done.
+**Before the Phase 14 run:** nothing to set up (see the brief’s **Before the run**). Start with 14.1. The production load waits until 14.R is done.
+
+Free models: NIM (owner, 2026-12-01; public award data only; Step 5 Preview and MiniMax rows, Kimi excluded by the owner)
 
 Phases 0–9: build tasks and reviews done; see [completed tasks](IMPLEMENTATION_PLAN-done.md). Historical owner checks remain in `docs/build-plan.md`.
 
@@ -234,6 +236,19 @@ Owner request (2026-11-24): add Un Certain Regard (Prize and Jury Prize), FIPRES
 | 13.F1 | [look] Movie page festival rows: same award and year sort by the category's sort order (Grand Prix above FIPRESCI), unit test, 1280 and 390px shots of The Zone of Interest; see 13.R's look finding | Sol xHigh | 2026-11-24 · Grand Prix first, unit and 1280/390px look checks passed |
 
 *Owner, after 13.F1:* read the report, ask for a normal release, then say go for the production load (`docs/update-the-race.md` step 5). No migration.
+
+### Phase 14: Gotham 2026 winners
+
+Owner request (2026-12-01): load the 36th Gotham Awards winners (30 Nov 2026), with the free NIM models doing some of the work to see how they do; never Kimi. Data only: the **Update the race** routine for `data/editions/gotham/2026.json`. Before each task, read [the brief](docs/gotham-2026-winners.md), **Request and smallest design** and the matching **Task briefs** entry.
+
+| ID | Task | Pick | Done |
+|---|---|---|---|
+| 14.1 | [no look] Fill the Gotham 2026 winners from the critics and IMDb scripts, matched by ID, data check, rerun gives no diff; brief 14.1 (small file job, free model trial) | NIM Step 5 Preview |  |
+| 14.2 | [no look] Cross-check every Gotham 2026 winner against the Gotham's own announcement and each IMDb ID, findings table in the brief; brief 14.2 (second model, second source) | NIM MiniMax M3.1 Flash |  |
+| 14.3 | [no look] Settle 14.2's mismatches, load `test`, production race report; brief 14.3 (writes the test database) | Sol Max |  |
+| 14.R | [no look] Phase 14 check: winners against two sources, rerun no diff, chance moves, full e2e once, NIM scorecard; brief 14.R (other family from the builders) | Opus 5.5 High |  |
+
+*Owner, after 14.R:* read the **Report** and the NIM scorecard in the brief and say go; then a session runs `docs/update-the-race.md` step 5 (production load; no release needed).
 
 ## 7. Who builds it, and how
 
