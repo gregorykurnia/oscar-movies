@@ -175,3 +175,32 @@ Chances in 2026 that move (% to win; % to be nominated):
 ```
 
 ### 14.R Check and NIM scorecard
+
+Checked 2026-12-01 against the sources, not the earlier reports. **Result: all four wins are right; no data change; e2e 151 of 151 passed.**
+
+| Category | Wikipedia (bold) | Trade source (TheWrap) | File (`won`) | IMDb: title, year, director | OK |
+|---|---|---|---|---|---|
+| picture | The Invite | The Invite *WINNER | The Invite | tt14173636: The Invite, 2026, Olivia Wilde | yes |
+| international | Ben'Imana (tie) | tie: Ben'Imana | Ben'Imana | tt38820979: Ben'imana, 2026, Marie-Clementine Dusabejambo | yes |
+| international | Possible Love (tie) | tie: Possible Love | Possible Love | tt37803364: Possible Love, 2026, Lee Chang-dong | yes |
+| documentary | A Fox Under a Pink Moon | A Fox Under a Pink Moon | A Fox Under a Pink Moon | tt18163224: A Fox Under a Pink Moon, 2025, Mehrdad Oskouei, Soraya Akhlaghi | yes |
+
+- **Sources:** [Wikipedia](https://en.wikipedia.org/wiki/Gotham_Independent_Film_Awards_2026) (ceremony "November 30, 2026"; 10 + 1, 8 + 2, 4 + 1 nominees, same as the file's 11/10/5) and [TheWrap](https://www.thewrap.com/industry-news/awards/gotham-awards-2026-complete-list-of-winners/) (30 Nov, "a tie between 'Ben'Imana' and 'Possible Love'"). The Gotham's own [press page](https://thegotham.org/press) still has no winners (latest item 29 Nov); the AP link could not be read. Deadline's ceremony story, read by 14.2's NIM run, also names The Invite. IMDb from the research scripts' saved IMDb answers of 1 Dec.
+- **File:** `status` `loaded`, `winnersOn` `2026-11-30`, `note` empty; 26 rows, 4 `won`.
+- **Rerun of 14.1 step 1** (`critics.ts`, then `imdb.ts`, both `--refresh`): `gotham/2026.json` and `movies/2026.json` byte-identical (md5); the same two "to look at" lines (Filipiñana's ID, the tie).
+- **Filipiñana:** IMDb has merged the filed `tt38268539` into `tt29512008` (Filipiñana, 2026, Rafael Manuel). Same film, a nominee only; the filed ID stays (agrees with 14.3), since moving it touches five files and the database keys. Revisit only if IMDb stops answering the old ID.
+- **Chance moves (14.3's report):** all 30 are in Documentary (7), International Feature (2) or Best Picture (21). The four that move up are exactly the four Gotham winners; every other film moves down 1–2 points. `race:check --target test` now: nothing to write, none move, clean. A fresh read-only `race:check --target production` was refused by this session's permission check, so the production list is 14.3's, checked by reading; the owner's step 5 run prints it again before it writes.
+- **e2e:** `npm run test:e2e` once, on port 3110 (3100 belonged to another project's server): 151 passed in 6.9 min. No spec changed, no 14.F rows.
+
+#### NIM scorecard
+
+| | 14.1 · NIM Step 5 Preview | 14.2 · NIM MiniMax M3.1 Flash |
+|---|---|---|
+| Finished? | Yes, on NIM, no retry | No: stopped after 110 min and 212 turns with nothing written ("no signal"); the retry on Opus 5.5 High did it in 3.4 min ($0.83) |
+| Time | 20 min, 26 turns, $0 | 110 min, $0 (plus the retry) |
+| Got right | All four wins and the tie, by IMDb ID; `winnersOn`; note cleared; 26 nominees untouched; data check; rerun byte-identical (I repeated it). Caught a brief error: wrote `loaded`, since `complete` isn't a value the app reads. Flagged Filipiñana's ID for 14.2 | Found real non-Wikipedia sources on its own (Deadline through its site's JSON feed, the Gotham's awards feed showing winners not yet published) and read IMDb's records for every winner |
+| Wrong or skipped | Nothing against its Done when | Never wrote **Report → 14.2** or ticked its row: twice said "now writing the report", then went back to scripting side questions (the Filipiñana merge, nominee IDs) its brief didn't ask for |
+| Stayed in its files | Yes: the edition file, this brief, the plan row; no database, `.env*` or marks | Yes: only nine scratch scripts in the gitignored `.cache/`; no data, database, `.env*` or marks. Fetched with a browser-like user agent |
+| Again? | **Yes**, for "run the scripts, check, write a short report" rows | **No** for open research and cross-checks; at most a closed job with a table to fill and nothing to look up |
+
+The runner let 14.2 run 110 min; it was restarted on an updated runner at 07:24 (`NIM_TASK_MINUTES` 60 there), so the next NIM row should be cut at an hour.
