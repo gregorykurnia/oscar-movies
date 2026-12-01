@@ -79,6 +79,25 @@ Done when:
 
 ### 14.1 Winners
 
+Ran `critics.ts --award gotham --years 2026 --refresh` then `imdb.ts` (same order). Both scripts read the winners off Wikipedia/IMDb; the file's four `won` rows match the bold rows on Wikipedia's 2026 page, each by IMDb ID:
+
+| Category | Film | IMDb ID |
+|---|---|---|
+| picture (Best Feature) | The Invite | tt14173636 |
+| international (Best International Feature, tie) | Ben'Imana | tt38820979 |
+| international (Best International Feature, tie) | Possible Love | tt37803364 |
+| documentary (Best Documentary Feature) | A Fox Under a Pink Moon | tt18163224 |
+
+The international tie is real (the page marks both `(tie)`); both winners kept. Gotham's other prizes (Best Director, Breakthrough Director, acting, screenplay, tributes) have no category in `data/awards.json` and were left out by design.
+
+- `status` `loaded` (the only winners-in value; `complete` isn't a data value), `winnersOn` `2026-11-30` read off the page, the "winners are announced" note removed. All 26 nominees unchanged, no film swapped or added (0 new films).
+- `npm run data:check` passes (1 pre-existing 2025 warning). No script changed, so no vitest run.
+- Rerun of both scripts: the edition file is byte-identical (md5 checked).
+- Unresolved the scripts printed:
+  - `kept the filed IMDb ID: Filipiñana (Q137836697) is filed as tt38268539; Wikidata now gives tt29512008` — the script kept the filed ID; no file change. For 14.2.
+  - `international has 2 winners (a tie, if the page says so)` / `IMDb gives international 2 winners (a tie?)` — the tie is confirmed on the page; both kept.
+  - `winners agree in 3 of 3 categories; nominee lists agree in 2 of 3` — the international nominee lists differ by ID only (same ten titles both sources); for 14.2's ID check.
+
 ### 14.2 Cross-check
 
 ### 14.3 Load and production report
