@@ -244,7 +244,7 @@ Owner request (2026-12-01): load the 36th Gotham Awards winners (30 Nov 2026), w
 | ID | Task | Pick | Done |
 |---|---|---|---|
 | 14.1 | [no look] Fill the Gotham 2026 winners from the critics and IMDb scripts, matched by ID, data check, rerun gives no diff; brief 14.1 (small file job, free model trial) | NIM Step 5 Preview | 2026-12-01 · 4 winners set by the scripts (international tie kept); winners agree 3 of 3 on both sources; data:check passed; rerun byte-identical; [report](docs/gotham-2026-winners.md#141-winners) |
-| 14.2 | [no look] Cross-check every Gotham 2026 winner against the Gotham's own announcement and each IMDb ID, findings table in the brief; brief 14.2 (second model, second source) | NIM MiniMax M3.1 Flash |  |
+| 14.2 | [no look] Cross-check every Gotham 2026 winner against the Gotham's own announcement and each IMDb ID, findings table in the brief; brief 14.2 (second model, second source) | NIM MiniMax M3.1 Flash | 2026-12-01 · 4 winners match TheWrap (Gotham site had none) and IMDb; Filipiñana ID merged on IMDb, for 14.R; [report](docs/gotham-2026-winners.md#142-cross-check) |
 | 14.3 | [no look] Settle 14.2's mismatches, load `test`, production race report; brief 14.3 (writes the test database) | Sol Max |  |
 | 14.R | [no look] Phase 14 check: winners against two sources, rerun no diff, chance moves, full e2e once, NIM scorecard; brief 14.R (other family from the builders) | Opus 5.5 High |  |
 

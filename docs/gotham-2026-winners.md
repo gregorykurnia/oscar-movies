@@ -100,6 +100,22 @@ The international tie is real (the page marks both `(tie)`); both winners kept. 
 
 ### 14.2 Cross-check
 
+Second source: [TheWrap, "Gotham Awards 2026: Complete List of Winners"](https://www.thewrap.com/industry-news/awards/gotham-awards-2026-complete-list-of-winners/) (30 Nov 2026, marks each winner `*WINNER`, says the international prize "was a tie"), agreeing with [The Big Lead's list](https://www.thebiglead.com/gotham-awards-results-2026-winners-list/). The Gotham's own sites had no winners on 1 Dec ([thegotham.org/press](https://thegotham.org/press) tops out at the 29 Nov "How to Watch" item; thegothamawards.org/history/film renders by script). Deadline, Variety, THR, IndieWire, Slant and Gold Derby refuse automated reads. IMDb pages refuse them too (403), so the IMDb check reads the IMDb API answers `imdb.ts` cached on 1 Dec (`.cache/imdb/imdb-title-<id>-*.json`).
+
+| Category | Winner per TheWrap | Winner in the file | IMDb ID: title, year, director | Match |
+|---|---|---|---|---|
+| picture | The Invite (Olivia Wilde) | The Invite | tt14173636: The Invite, 2026, Olivia Wilde | yes |
+| international (tie) | Ben'Imana | Ben'Imana | tt38820979: Ben'imana, 2026, Marie-Clementine Dusabejambo | yes |
+| international (tie) | Possible Love | Possible Love | tt37803364: Possible Love, 2026, Lee Chang-dong | yes |
+| documentary | A Fox Under a Pink Moon (Mehrdad Oskouei, Soraya Akhlaghi) | A Fox Under a Pink Moon | tt18163224: A Fox Under a Pink Moon, 2025, Mehrdad Oskouei and Soraya Akhlaghi | yes |
+
+No winner missing, none extra; all other 22 nominees are `nominated` in the file and unmarked in the source.
+
+For 14.3 / 14.R (no data file changed):
+- **Filipiñana's ID (a nominee, not a winner):** IMDb answers the filed `tt38268539` with `tt29512008` (Filipiñana, 2026, Rafael Manuel), so IMDb has merged the filed ID into `tt29512008`. Same film; the filed ID is in `data/movies/2026.json` and the berlin, gotham, oscars and sundance 2026 editions. Not a Gotham result mismatch; whether to move the ID is 14.R's call.
+- **A Fox Under a Pink Moon** is 2025 on IMDb but filed in the 2026 season; same film (title and both directors match). Year noted only.
+- A search summary claimed Gold Derby marks All of a Sudden and Closure as winners; the page itself couldn't be read, and both readable lists mark those two as nominees only. Not counted as a source.
+
 ### 14.3 Load and production report
 
 ### 14.R Check and NIM scorecard
