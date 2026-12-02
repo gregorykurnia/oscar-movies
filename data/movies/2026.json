@@ -653,5 +653,21 @@
   "tt36748956": { "slug": "steal-this-story-please", "title": "Steal This Story, Please!", "countries": ["US"], "language": "en", "wd": "Q136785187", "tmdb": 1492865 },
   "tt36590561": { "slug": "an-eye-for-an-eye", "title": "An Eye for an Eye", "countries": ["US", "DK", "IR"], "language": "en", "wd": "Q134913377", "tmdb": 1497947 },
   "tt32368068": { "slug": "whispers-in-the-woods", "title": "Whispers in the Woods", "originalTitle": "Le Chant des forêts", "originalLang": "fr", "countries": ["FR"], "language": "fr", "tmdb": 1309373 },
-  "tt14829578": { "slug": "concrete-land", "title": "Concrete Land", "originalTitle": "تِياها", "originalLang": "ar", "countries": ["JO", "PS"], "language": "ar", "tmdb": 1628899 }
+  "tt14829578": { "slug": "concrete-land", "title": "Concrete Land", "originalTitle": "تِياها", "originalLang": "ar", "countries": ["JO", "PS"], "language": "ar", "tmdb": 1628899 },
+  "tt36591452": { "slug": "runa-simi", "title": "Runa Simi", "countries": ["PE"], "language": "es", "tmdb": 1465974 },
+  "tt31378509": { "slug": "dune-part-three", "title": "Dune: Part Three", "countries": ["US"], "language": "en", "wd": "Q124714245", "tmdb": 1170608 },
+  "tt33764258": { "slug": "the-odyssey", "title": "The Odyssey", "countries": ["US", "GB"], "language": "en", "wd": "Q131547207", "tmdb": 1368337 },
+  "tt12042730": { "slug": "project-hail-mary", "title": "Project Hail Mary", "countries": ["US"], "language": "en", "wd": "Q107105860", "tmdb": 687163 },
+  "tt1756855": { "slug": "coyote-vs-acme", "title": "Coyote vs. Acme", "countries": ["US"], "language": "en", "wd": "Q106392679", "tmdb": 1204680 },
+  "tt36583977": { "slug": "forgotten-island", "title": "Forgotten Island", "countries": ["US", "JP"], "language": "en", "wd": "Q138335503", "tmdb": 1465063 },
+  "tt18270542": { "slug": "ray-gunn", "title": "Ray Gunn", "countries": ["US", "GB"], "language": "en", "wd": "Q126722991", "tmdb": 940009 },
+  "tt29355505": { "slug": "toy-story-5", "title": "Toy Story 5", "countries": ["US"], "language": "en", "wd": "Q113641997", "tmdb": 1084244 },
+  "tt2056785": { "slug": "wildwood", "title": "Wildwood", "countries": ["US"], "language": "en", "wd": "Q123058740", "tmdb": 791523 },
+  "tt31450459": { "slug": "digger-2026", "title": "Digger", "countries": ["US", "GB", "MX"], "language": "en", "wd": "Q129677718", "tmdb": 1248832 },
+  "tt34384661": { "slug": "godzilla-minus-zero", "title": "Godzilla Minus Zero", "originalTitle": "ゴジラ-0.0", "originalLang": "ja", "countries": ["JP"], "language": "ja", "wd": "Q136700760", "tmdb": 1381071 },
+  "tt33474152": { "slug": "earth-wind-and-fire-to-be-celestial-vs-thats-the-weight-of-the-world", "title": "Earth, Wind & Fire (To Be Celestial vs That's the Weight of the World)", "countries": ["US"], "language": "en", "wd": "Q139377648", "tmdb": 1361071 },
+  "tt39643966": { "slug": "mary-oliver-saved-by-the-beauty-of-the-world", "title": "Mary Oliver: Saved by the Beauty of the World", "countries": ["US"], "language": "en", "wd": "Q140391151", "tmdb": 1631822 },
+  "tt36408401": { "slug": "the-further-mis-adventures-of-cliff-booth", "title": "The Further Mis-Adventures of Cliff Booth", "countries": ["US", "GB"], "language": "en", "wd": "Q134236545", "tmdb": 1457866 },
+  "tt7526136": { "slug": "heart-of-the-beast", "title": "Heart of the Beast", "countries": ["US"], "language": "en", "wd": "Q131900904", "tmdb": 1263337 },
+  "tt44822485": { "slug": "norm-the-tale-of-norm-macdonald", "title": "Norm: The Tale of Norm Macdonald", "countries": ["US"], "language": "en", "tmdb": 1620918 }
 }

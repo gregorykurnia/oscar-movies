@@ -1,9 +1,14 @@
 {
   "award": "new-york-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The New York Circle awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "winnersOn": "2026-12-01",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-new-york-film-critics-circle-nyfcc-winners/"],
+  "results": [
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "international", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt39163347", "title": "Once Upon a Time in Harlem", "outcome": "won" },
+    { "category": "animated", "imdb": "tt1756855", "title": "Coyote vs. Acme", "outcome": "won" }
+  ],
   "screenings": []
 }

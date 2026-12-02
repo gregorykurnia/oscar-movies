@@ -893,7 +893,7 @@ export const GROUPS: Group[] = [
   {
     slug: "hollywood-critics",
     name: "Astra (Hollywood Critics Association)",
-    years: [2019, 2025],
+    years: [2019, 2026],
     why: "Wikipedia has a page for the Hollywood Critics Association's (now Astra) film awards only from the 3rd, for the 2019 films",
     winnersOnly: false,
     read: pageRead("hollywood-critics", {

@@ -110,7 +110,8 @@
    "2022": "2022-11-22",
    "2023": "2023-12-05",
    "2024": "2024-12-04",
-   "2025": "2025-12-03"
+   "2025": "2025-12-03",
+   "2026": "2026-12-02"
   },
   "satellite": {
    "2012": "2012-12-03",
@@ -260,6 +261,13 @@
    ],
    "country": "DE",
    "why": "no Wikipedia article or Wikidata item; found on TMDB by director, country and title (tt7519174)"
+  },
+  "spirit-awards 2026 Runa Simi": {
+   "directors": [
+    "Augusto Zegarra"
+   ],
+   "country": "PE",
+   "why": "no Wikipedia article or Wikidata item; found on TMDB by director, country and title (tt36591452)"
   },
   "spirit-awards 2024 Hummingbirds": {
    "directors": [

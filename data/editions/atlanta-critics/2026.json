@@ -1,9 +1,28 @@
 {
   "award": "atlanta-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Atlanta awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-02",
+  "winnersOn": "2026-12-02",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-atlanta-film-critics-circle-afcc-winners/"],
+  "note": "Best Film is the first of the group's ranked top ten; the other nine are recorded as nominees.",
+  "results": [
+    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "won" },
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt12042730", "title": "Project Hail Mary", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt15799564", "title": "Wild Horse Nine", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt37287335", "title": "Obsession", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt2056785", "title": "Wildwood", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt14173636", "title": "The Invite", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt34718200", "title": "The Debut", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt38058097", "title": "Club Kid", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt37803364", "title": "Possible Love", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt37803364", "title": "Possible Love", "outcome": "won" },
+    { "category": "international", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "runner_up" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt44766123", "title": "NAZA", "outcome": "runner_up" },
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "won" },
+    { "category": "animated", "imdb": "tt22183852", "title": "Tangles", "outcome": "runner_up" }
+  ],
   "screenings": []
 }
