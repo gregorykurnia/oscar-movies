@@ -1,9 +1,20 @@
 {
   "award": "afi",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The AFI Awards for 2026 have not been announced yet (early December 2026).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-03",
+  "sourceUrls": ["https://en.wikipedia.org/wiki/American_Film_Institute_Awards"],
+  "results": [
+    { "category": "top-10", "imdb": "tt15047880", "title": "Disclosure Day", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt31378509", "title": "Dune: Part Three", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt37363222", "title": "Elsinore", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt36408401", "title": "The Further Mis-Adventures of Cliff Booth", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt11995650", "title": "I Play Rocky", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt14173636", "title": "The Invite", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt37287335", "title": "Obsession", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt12042730", "title": "Project Hail Mary", "outcome": "nominated" },
+    { "category": "top-10", "imdb": "tt15799564", "title": "Wild Horse Nine", "outcome": "nominated" }
+  ],
   "screenings": []
 }
