@@ -34,6 +34,8 @@ A research match reuses an app-added film's database row, keeping its local UUID
 
    NYFCC, NBR, Atlanta (winners) and Kansas City (nominees) 2026 were typed by hand from Next Best Picture (2 Dec 2026, owner's request; URLs in each file's `sourceUrls`): `critics.ts` caps these groups at 2025 and would rewrite them as `no_data`. Don't run `critics.ts` for them for 2026; add the Kansas City winners (6 Dec) to its file by hand the same way, and run `imdb.ts` for them only once IMDb lists 2026 (it keeps existing rows).
 
+   Critics Choice and Michigan 2026 nominees, and the IDA 2026 winners, were typed by hand on 5 Dec 2026 the same way (owner's request; URLs in `sourceUrls`). Don't run `critics.ts` for them for 2026; add their winners by hand (Michigan 7 Dec, Critics Choice 3 Jan 2027).
+
 3. Settle what the script printed: an unresolved film is found by a Wikidata search (title, year, director) or left out and named in the commit; a half-announced edition (nominees in, winners not) stays `partial` with a `note`.
 4. `npm run data:check` must pass. For majors and festivals, the second-source checks (`npx tsx scripts/research/majors-check.ts`, `festivals-check.ts`) should agree too, once Wikipedia's category articles have caught up; a lag there is a note, not a blocker.
 
