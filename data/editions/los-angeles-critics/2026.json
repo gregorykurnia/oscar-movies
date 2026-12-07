@@ -1,9 +1,19 @@
 {
   "award": "los-angeles-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Los Angeles awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-06",
+  "winnersOn": "2026-12-06",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-los-angeles-film-critics-association-lafca-winners/"],
+  "results": [
+    { "category": "picture", "imdb": "tt37803364", "title": "Possible Love", "outcome": "won" },
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "runner_up" },
+    { "category": "international", "imdb": "tt36107185", "title": "La Gradiva", "outcome": "won" },
+    { "category": "international", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "runner_up" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt39163347", "title": "Once Upon a Time in Harlem", "outcome": "runner_up" },
+    { "category": "animated", "imdb": "tt36639956", "title": "Iron Boy", "outcome": "won" },
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "runner_up" }
+  ],
   "screenings": []
 }
