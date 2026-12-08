@@ -1,23 +1,23 @@
 {
   "award": "michigan-critics",
   "year": 2026,
-  "status": "partial",
+  "status": "loaded",
   "nominationsOn": "2026-12-04",
   "winnersOn": "2026-12-07",
-  "sourceUrls": ["https://nextbestpicture.com/the-2026-michigan-movie-critics-guild-mmcg-nominations/", "https://www.michiganmoviecritics.com/michigan-movie-critics-guild-announces-nominees-for-the-best-of-2026/"],
-  "note": "Nominees are in (six for Best Film after a tie). Winners are due 7 Dec 2026. The guild gives no foreign-language or documentary prize this year.",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-michigan-movie-critics-guild-mmcg-nominations/", "https://nextbestpicture.com/the-2026-michigan-movie-critics-guild-mmcg-winners/", "https://www.michiganmoviecritics.com/michigan-movie-critics-guild-announces-nominees-for-the-best-of-2026/"],
+  "note": "Six Best Film nominees after a tie. Winners (7 Dec 2026) read from the bold lines of Next Best Picture's winners post. The guild gives no foreign-language or documentary prize this year.",
   "results": [
     { "category": "picture", "imdb": "tt34718200", "title": "The Debut", "outcome": "nominated" },
     { "category": "picture", "imdb": "tt11995650", "title": "I Play Rocky", "outcome": "nominated" },
     { "category": "picture", "imdb": "tt14173636", "title": "The Invite", "outcome": "nominated" },
     { "category": "picture", "imdb": "tt37287335", "title": "Obsession", "outcome": "nominated" },
-    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "won" },
     { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "nominated" },
     { "category": "animated", "imdb": "tt1756855", "title": "Coyote vs. Acme", "outcome": "nominated" },
     { "category": "animated", "imdb": "tt18270542", "title": "Ray Gunn", "outcome": "nominated" },
     { "category": "animated", "imdb": "tt22183852", "title": "Tangles", "outcome": "nominated" },
     { "category": "animated", "imdb": "tt29355505", "title": "Toy Story 5", "outcome": "nominated" },
-    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "nominated" }
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "won" }
   ],
   "screenings": []
 }
