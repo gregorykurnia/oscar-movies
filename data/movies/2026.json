@@ -671,5 +671,8 @@
   "tt7526136": { "slug": "heart-of-the-beast", "title": "Heart of the Beast", "countries": ["US"], "language": "en", "wd": "Q131900904", "tmdb": 1263337 },
   "tt44822485": { "slug": "norm-the-tale-of-norm-macdonald", "title": "Norm: The Tale of Norm Macdonald", "countries": ["US"], "language": "en", "tmdb": 1620918 },
   "tt15047880": { "slug": "disclosure-day", "title": "Disclosure Day", "countries": ["US"], "language": "en", "wd": "Q126683577", "tmdb": 1275779 },
-  "tt26443616": { "slug": "hoppers", "title": "Hoppers", "countries": ["US"], "language": "en", "wd": "Q128798957", "tmdb": 1327819 }
+  "tt26443616": { "slug": "hoppers", "title": "Hoppers", "countries": ["US"], "language": "en", "wd": "Q128798957", "tmdb": 1327819 },
+  "tt11378946": { "slug": "michael", "title": "Michael", "countries": ["US"], "language": "en", "wd": "Q116677364", "tmdb": 936075 },
+  "tt27613895": { "slug": "goat-2026", "title": "GOAT", "countries": ["US", "SG", "JP", "BR"], "language": "en", "wd": "Q132456673", "tmdb": 1297842 },
+  "tt34379307": { "slug": "is-god-is", "title": "Is God Is", "countries": ["US"], "language": "en", "wd": "Q135742878", "tmdb": 1380316 }
 }

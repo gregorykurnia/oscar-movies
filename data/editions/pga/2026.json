@@ -2,9 +2,19 @@
   "award": "pga",
   "year": 2026,
   "ordinal": "38th",
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The ceremony for 2026 films has not taken place yet (early 2027).",
-  "results": [],
+  "status": "partial",
+  "nominationsOn": "2026-12-08",
+  "winnersOn": "2027-02-27",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-producers-guild-awards-pga-nominees-for-documentary-motion-pictures/"],
+  "note": "Only the Documentary nominees are in (announced 8 Dec 2026, typed from Next Best Picture). The Theatrical and Animated nominees are due 8 Jan 2027; winners 27 Feb 2027.",
+  "results": [
+    { "category": "documentary", "imdb": "tt39150120", "title": "The AI Doc: Or How I Became an Apocaloptimist", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt39149951", "title": "American Doctor", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt39075417", "title": "Closure", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt38691481", "title": "Everest: The Other Side", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt27041231", "title": "Musk", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt39150922", "title": "Nuisance Bear", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "nominated" }
+  ],
   "screenings": []
 }

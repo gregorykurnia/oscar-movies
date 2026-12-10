@@ -1,9 +1,24 @@
 {
   "award": "african-american-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The AAFCA awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "winnersOn": "2026-12-09",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-african-american-film-critics-association-aafca-winners/"],
+  "note": "Winners and the Top 10 Films (as Best Picture nominees) typed from Next Best Picture (9 Dec 2026). Best Independent Film and Best Independent Documentary are not tracked.",
+  "results": [
+    { "category": "picture", "imdb": "tt11378946", "title": "Michael", "outcome": "won" },
+    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt43682722", "title": "14th", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt39163347", "title": "Once Upon a Time in Harlem", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt11995650", "title": "I Play Rocky", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt14173636", "title": "The Invite", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt34379307", "title": "Is God Is", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt37815334", "title": "The Eyes of Ghana", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt37287335", "title": "Obsession", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt37803364", "title": "Possible Love", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt37803364", "title": "Possible Love", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt43682722", "title": "14th", "outcome": "won" },
+    { "category": "animated", "imdb": "tt27613895", "title": "GOAT", "outcome": "won" }
+  ],
   "screenings": []
 }
