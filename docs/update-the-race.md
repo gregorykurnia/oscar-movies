@@ -46,6 +46,8 @@ A research match reuses an app-added film's database row, keeping its local UUID
 
    The San Diego 2026 nominees and the Boston Society, Toronto (TFCA) and San Francisco Bay Area 2026 winners were typed by hand on 14 Dec 2026 the same way (owner's request; URLs in `sourceUrls`). Don't run `critics.ts` for the four for 2026; add the San Diego winners by hand (date not announced yet). Boston, Toronto and San Francisco 2026 are `loaded`.
 
+   The St. Louis 2026 nominees were typed by hand on 14 Dec 2026 the same way. Don't run `critics.ts` for St. Louis for 2026; add its winners (the week after) by hand.
+
 3. Settle what the script printed: an unresolved film is found by a Wikidata search (title, year, director) or left out and named in the commit; a half-announced edition (nominees in, winners not) stays `partial` with a `note`.
 4. `npm run data:check` must pass. For majors and festivals, the second-source checks (`npx tsx scripts/research/majors-check.ts`, `festivals-check.ts`) should agree too, once Wikipedia's category articles have caught up; a lag there is a note, not a blocker.
 
