@@ -1,9 +1,15 @@
 {
   "award": "boston-society",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Boston Society awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "winnersOn": "2026-12-13",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-boston-society-of-film-critics-bsfc-winners/"],
+  "note": "Winners typed from Next Best Picture (13 Dec 2026), which lists no runners-up.",
+  "results": [
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "international", "imdb": "tt37803364", "title": "Possible Love", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "won" }
+  ],
   "screenings": []
 }

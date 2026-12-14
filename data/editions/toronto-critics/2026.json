@@ -1,9 +1,16 @@
 {
   "award": "toronto-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Toronto awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-13",
+  "winnersOn": "2026-12-13",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-toronto-film-critics-association-tfca-winners/"],
+  "note": "Winners typed from Next Best Picture (13 Dec 2026), which lists no runners-up in these categories. The day the nominees were announced is not stated; the awards day stands in for it.",
+  "results": [
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "international", "imdb": "tt37118301", "title": "Minotaur", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "animated", "imdb": "tt22183852", "title": "Tangles", "outcome": "won" }
+  ],
   "screenings": []
 }
