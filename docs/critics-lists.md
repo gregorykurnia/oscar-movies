@@ -45,3 +45,14 @@ When the owner says "update the lists": read the doc with the Google Drive conne
 | 15.R | [look] Phase check: every distinct film's ID against its title, year and director; 20 entries against the outlets' pages; the top five's figures by hand; full e2e once | Opus 5.5 High |
 
 **Owner steps after 15.R:** the production migration, then the production load of `data/lists/2026.json` (the live page is empty until then).
+
+## 15.R check
+
+2026-12-16, Opus 5.5 High. Evidence (logs, shots) in `screenshots/phase-15/15.R/`.
+
+- **Film IDs (97):** 93 matched Wikidata by IMDb ID (title, director, year) and all 97 matched IMDb's title, year and type (every one a feature; no TV or shorts). The four Wikidata lacks were pinned from the outlets and the press: *Trauma or, Monsters All* (Larry Fessenden, The Ringer), *Cameron Winter at Carnegie Hall* (Paul Thomas Anderson, WBUR), *Filipiñana* (Rafael Manuel; kept on its filed ID, as in 14.R), *Fast* (Rob Tregenza, The New Yorker; IMDb's page was out of reach, so its director is matched by title, year and country only). Year gaps (Silent Friend, Remake, Dreams in Nightmares: festival year vs the app's release year) predate Phase 15.
+- **Entries against outlets (31):** NPR (Chang, 10), Variety (Gleiberman and Lodge, 20) and The Ringer (Nayman, 11 with the #10 tie) match rank for rank.
+- **Top five by hand:** You Can See Everything 240.04 points (27 ranked lists, rank sum 93 → 204, plus 36.04 from 7 unranked), 34 lists, avg 3.4, 8 #1s; All of a Sudden 141, 18, 3.2, 4; Possible Love 119.7, 18, 4.1, 3; Once Upon a Time in Harlem 107.3, 16, 5.0, 1; The Odyssey 106.7, 15, 3.1, 4. The test database read through the app's own code gives the same figures, and the page shows them.
+- **Fixed:** whole-outlet polls read "BFI / Sight and Sound poll", like "Vanity Fair staff" (was "…, Poll").
+- **Full e2e:** 144 passed, 7 failed, 1 skipped. Phase 15's specs pass. The 7 failures, and 2 unit and 1 db test, assert 2026 race data from before the 16 Dec shortlists and the December precursor loads (counts of 100 season films now 149, Washington DC and PGA no longer no_data, Fjord's chance, the shortlist label, a submissions filter): row 15.Rb.
+- **For the owner:** an unranked list of fewer than ten gives each film more than a #1 (WBUR's Erin Trahan names three films: 18.3 points each, enough to put Once Upon a Time in Harlem above The Odyssey); a cap at 5.5 per film is one option. *De Gaulle* (Part I, from the Cannes lineup) carries the series' Wikidata ID and shows as "De Gaulle" next to "De Gaulle - Part II: Liberty".

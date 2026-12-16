@@ -10,7 +10,9 @@ type Figures = { film: FilmRowData; points: number; lists: number; firsts: numbe
 
 export function byline({ outlet, by }: { outlet: string; by?: string }) {
   if (!by) return outlet;
-  return by === "Staff" ? `${outlet} staff` : `${outlet}, ${by}`;
+  // A staff list or a whole-outlet poll reads as the outlet's own ("IndieWire poll"); a named
+  // critic or a named poll ("Contributors' Poll") follows a comma.
+  return by === "Staff" || by === "Poll" ? `${outlet} ${by.toLowerCase()}` : `${outlet}, ${by}`;
 }
 
 function averageRank(ranks: (number | null)[]) {

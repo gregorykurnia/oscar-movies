@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import type { FilmRowData } from "@/data/films";
 import {
-  listFigures, listsQuery, movieSeasons, orderFigures, parseListsQuery, rankLabel, statsParts, type CriticList,
+  byline, listFigures, listsQuery, movieSeasons, orderFigures, parseListsQuery, rankLabel, statsParts, type CriticList,
 } from "./critic-lists";
 
 const statsLine = (row: Parameters<typeof statsParts>[0]) => statsParts(row).join(" · ");
@@ -63,4 +63,12 @@ it("restores a sorted, filtered address and ignores unknown, blank or repeated s
     expect(parseListsQuery({ sort, filter: "unknown" })).toEqual({ sort: "points", filter: null });
   }
   expect(listsQuery("points", null)).toBe("");
+});
+
+it("names staff lists and whole-outlet polls as the outlet's own, critics and named polls after a comma", () => {
+  expect(byline({ outlet: "Vanity Fair", by: "Staff" })).toBe("Vanity Fair staff");
+  expect(byline({ outlet: "BFI / Sight and Sound", by: "Poll" })).toBe("BFI / Sight and Sound poll");
+  expect(byline({ outlet: "Film Comment", by: "Editors’ Poll" })).toBe("Film Comment, Editors’ Poll");
+  expect(byline({ outlet: "Variety", by: "Guy Lodge" })).toBe("Variety, Guy Lodge");
+  expect(byline({ outlet: "The Guardian" })).toBe("The Guardian");
 });

@@ -7,7 +7,7 @@ import { revalidateAwards } from "../../scripts/lib/load";
 import { createScriptDb } from "../../src/db";
 import { criticListEntries, criticLists, movies } from "../../src/db/schema";
 
-const out = "screenshots/phase-15/15.3";
+const out = process.env.SHOTS_OUT ?? "screenshots/phase-15/15.3";
 const shapes = [{ width: 390, height: 844 }, { width: 1280, height: 900 }];
 
 async function shot(page: Page, name: string, crop?: Locator) {
