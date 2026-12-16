@@ -13,7 +13,15 @@ const shapes = [{ width: 390, height: 844 }, { width: 1280, height: 900 }];
 async function shot(page: Page, name: string, crop?: Locator) {
   await page.evaluate(() => document.fonts.ready);
   const path = `${out}/${name}-${page.viewportSize()!.width}.png`;
-  await (crop ?? page).screenshot({ path, animations: "disabled" });
+  if (!crop) return page.screenshot({ path, animations: "disabled" });
+  // Crops keep a 12px margin of the page around the part, so a mark button's ring or a heading
+  // at the part's edge isn't cut by the picture's frame.
+  await crop.scrollIntoViewIfNeeded();
+  const box = (await crop.boundingBox())!;
+  const { width, height } = page.viewportSize()!;
+  const x = Math.max(0, box.x - 12), y = Math.max(0, box.y - 12);
+  const clip = { x, y, width: Math.min(width, box.x + box.width + 12) - x, height: Math.min(height, box.y + box.height + 12) - y };
+  await page.screenshot({ path, clip, animations: "disabled" });
 }
 
 function row(link: Locator) {
