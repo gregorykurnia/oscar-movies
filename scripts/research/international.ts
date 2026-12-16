@@ -56,7 +56,7 @@ type Outcome = ResultEntry["outcome"];
 export function outcomeOf(result: string): Outcome {
   if (/^Won\b/i.test(result)) return "won";
   if (/^Nominated$/i.test(result)) return "nominated";
-  if (/^Made shortlist$/i.test(result)) return "shortlisted";
+  if (/^(Made shortlist|Shortlisted)$/i.test(result)) return "shortlisted";
   if (/^Not nominated$/i.test(result)) return "eligible";
   if (/^(Withdrawn|Disqualified|Not on the final list|TBD)$/i.test(result)) return "submitted";
   throw new Error(`Unknown result "${result}" on a submission list.`);

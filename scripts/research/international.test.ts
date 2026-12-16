@@ -13,6 +13,7 @@ describe("submission list rules", () => {
     expect(outcomeOf("Won Academy Award")).toBe("won");
     expect(outcomeOf("Nominated")).toBe("nominated");
     expect(outcomeOf("Made shortlist")).toBe("shortlisted");
+    expect(outcomeOf("Shortlisted")).toBe("shortlisted");
     expect(outcomeOf("Not nominated")).toBe("eligible");
     for (const r of ["Withdrawn", "Disqualified", "Not on the final list", "TBD"]) expect(outcomeOf(r)).toBe("submitted");
     expect(() => outcomeOf("Pending")).toThrow(/Unknown result/);

@@ -1003,13 +1003,77 @@
     },
     "2026": {
       "shortlistOn": "2026-12-15",
+      "documentaryShortlistOn": "2026-12-15",
       "nominationsOn": "2027-01-21",
       "winnersOn": "2027-03-14",
       "sourceUrls": [
+        "https://press.oscars.org/news/99th-oscarsr-shortlists-12-award-categories-announced",
         "https://www.oscars.org/99th-oscars-and-academy-key-dates"
       ],
-      "note": "The 2026 season has not reached its shortlists yet: only the International Feature submissions announced so far are in (101 countries, more may follow). The Academy's dates may still move.",
-      "researchNote": "Dates from the Academy's key-dates page (all subject to change). Shortlists on 2026-12-15."
+      "note": "Shortlists are in (15 Documentary, 15 International, announced 15 December 2026); nominations come on 21 January 2027.",
+      "researchNote": "Documentary shortlist from the Academy's 15 Dec 2026 press release; each film matched by Wikidata QID to a film already in data/movies/2026.json. The Academy's dates may still move.",
+      "documentaryShortlist": [
+        {
+          "title": "American Doctor",
+          "wd": "Q137384589"
+        },
+        {
+          "title": "Ask E. Jean",
+          "wd": "Q136002123"
+        },
+        {
+          "title": "The Bend in the River",
+          "wd": "Q136198379"
+        },
+        {
+          "title": "Birds of War",
+          "wd": "Q137393530"
+        },
+        {
+          "title": "14th",
+          "wd": "Q141182280"
+        },
+        {
+          "title": "A Fox under a Pink Moon",
+          "wd": "Q140935557"
+        },
+        {
+          "title": "Musk",
+          "wd": "Q117253374"
+        },
+        {
+          "title": "NAZA",
+          "wd": "Q141168534"
+        },
+        {
+          "title": "Once upon a Time in Harlem",
+          "wd": "Q137610463"
+        },
+        {
+          "title": "One in a Million",
+          "wd": "Q137592941"
+        },
+        {
+          "title": "Rehearsals for a Revolution",
+          "wd": "Q139584611"
+        },
+        {
+          "title": "Remake",
+          "wd": "Q136146572"
+        },
+        {
+          "title": "Steal This Story, Please!",
+          "wd": "Q136785187"
+        },
+        {
+          "title": "To Hold a Mountain",
+          "wd": "Q137603653"
+        },
+        {
+          "title": "You Can See Everything",
+          "wd": "Q141336617"
+        }
+      ]
     }
   },
   "linkFixes": {
@@ -1076,6 +1140,14 @@
     "Slide": {
       "wd": "Q136482125",
       "why": "unlinked; film by Bill Plympton"
+    },
+    "In Waves": {
+      "wd": "Q140319763",
+      "why": "unlinked; 2026 animated film by Phuong Mai Nguyen"
+    },
+    "Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe": {
+      "wd": "Q135094966",
+      "why": "unlinked; 2026 anime film by Shūkō Murase"
     }
   },
   "leaveOut": {
@@ -1098,6 +1170,14 @@
     "The Laws of the Universe: Part 1": {
       "year": 2018,
       "why": "the page links the article of Part 0 (2015); Part I (2018) has no Wikidata item"
+    },
+    "Jinsei": {
+      "year": 2026,
+      "why": "no Wikipedia article and no Wikidata item for the film (searched 2026-12-16)"
+    },
+    "Viana: The Legend of the Golden Hearts": {
+      "year": 2026,
+      "why": "no Wikipedia article and no Wikidata item (searched 2026-12-16)"
     }
   },
   "titles": {
