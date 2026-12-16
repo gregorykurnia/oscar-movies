@@ -5,11 +5,12 @@
 // replaces children only for supplied editions and list seasons. On
 // `production` it exports the marks first and stops if that fails.
 import { execFileSync } from "node:child_process";
-import { inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import type { ScriptDb } from "../../src/db";
 import type { DbBranch } from "../../src/db/meta";
 import { lockFilmWrites } from "../../src/db/write-lock";
-import { criticLists, criticListEntries, awardCategories, awards, dataLoads, editions, movies, results, screenings } from "../../src/db/schema";
+import { appMeta, criticLists, criticListEntries, awardCategories, awards, dataLoads, editions, movies, results, screenings } from "../../src/db/schema";
+import { excludedKey } from "../../src/lib/critic-lists";
 import { IMDB_ID, refKey } from "../../src/lib/data-files";
 import { checkData, type DataSet } from "./data-check";
 
@@ -39,6 +40,7 @@ type ListRow = Omit<typeof criticLists.$inferSelect, "id"> & {
 };
 
 export type LoadPlan = {
+  exclusions: { season: number; value: string; insert: boolean }[];
   lists: { inserts: ListRow[]; updates: Update<ListRow>[]; deletes: Delete[] };
   awards: { inserts: AwardRow[]; updates: Update<AwardRow>[] };
   categories: { inserts: Array<CategoryRow & { award: string }>; updates: Update<CategoryRow>[] };
@@ -62,6 +64,7 @@ export type LoadPlan = {
 
 /** What the plan reads from the database. */
 export type DbState = {
+  exclusions?: (typeof appMeta.$inferSelect)[];
   lists?: (typeof criticLists.$inferSelect)[];
   entries?: (typeof criticListEntries.$inferSelect)[];
   awards: Array<AwardRow & { id: number }>;
@@ -128,6 +131,7 @@ export function selectAward(data: DataSet, only: string | undefined): DataSet {
  */
 export function planLoad(data: DataSet, db: DbState): LoadPlan {
   const plan: LoadPlan = {
+    exclusions: [],
     lists: { inserts: [], updates: [], deletes: [] },
     awards: { inserts: [], updates: [] },
     categories: { inserts: [], updates: [] },
@@ -313,7 +317,11 @@ export function planLoad(data: DataSet, db: DbState): LoadPlan {
     const seasons = new Set(data.lists.map((file) => file.season));
     const existing = new Map((db.lists ?? []).map((row) => [`${row.season}/${row.slug}`, row]));
     const byMovie = (a: { movie: string }, b: { movie: string }) => a.movie.localeCompare(b.movie);
-    for (const { season, lists } of data.lists) {
+    for (const { season, lists, excluded } of data.lists) {
+      // Reasons belong to a season, not to one of the lists that happens to be included.
+      const saved = db.exclusions?.find((row) => row.key === excludedKey(season));
+      const value = JSON.stringify(excluded);
+      if ((saved?.value ?? "[]") !== value) plan.exclusions.push({ season, value, insert: !saved });
       if (!lists.length) plan.problems.push(`Empty lists/${season}.json`);
       for (const { films, ...list } of lists) {
         const key = `${season}/${list.slug}`;
@@ -342,13 +350,13 @@ export function planLoad(data: DataSet, db: DbState): LoadPlan {
 
 export function planSize(plan: LoadPlan): number {
   const tables = [plan.lists, plan.awards, plan.categories, plan.movies, plan.editions, plan.results, plan.screenings];
-  return tables.reduce((n, t) => n + t.inserts.length + t.updates.length + ("deletes" in t ? t.deletes.length : 0), 0);
+  return tables.reduce((n, t) => n + t.inserts.length + t.updates.length + ("deletes" in t ? t.deletes.length : 0), plan.exclusions.length);
 }
 
 /** A lists import can also bring in films which have no award results. */
 export function listsOnly(plan: LoadPlan): boolean {
   const { inserts, updates, deletes } = plan.lists;
-  const listWrites = inserts.length + updates.length + deletes.length;
+  const listWrites = plan.exclusions.length + inserts.length + updates.length + deletes.length;
   return listWrites > 0 && planSize(plan) === listWrites + plan.movies.inserts.length;
 }
 
@@ -361,6 +369,7 @@ export function planCounts(plan: LoadPlan) {
   });
   return {
     lists: count(plan.lists),
+    exclusions: plan.exclusions.length,
     awards: count(plan.awards),
     categories: count(plan.categories),
     movies: count(plan.movies),
@@ -385,6 +394,9 @@ export function formatLoadPlan(plan: LoadPlan, heading: string): string {
     lines.push(`  critic lists: ${tally(c.lists)}`);
     for (const list of plan.lists.inserts) lines.push(`  add list ${list.season}/${list.slug} (${list.entries.length} films)`);
   }
+
+  for (const { season, value } of plan.exclusions)
+    lines.push(`  set excluded lists for ${season} (${JSON.parse(value).length} left out)`);
 
   // Per edition (award and year), only the ones with writes.
   const editionLabel = new Map<string, string>();
@@ -469,6 +481,8 @@ export async function readDbState(db: Pick<Db, "select">, data: DataSet): Promis
           db.select().from(screenings).where(inArray(screenings.editionId, ids)),
         ]);
   return {
+    exclusions: data.lists?.length ? await db.select().from(appMeta)
+      .where(inArray(appMeta.key, data.lists.map(({ season }) => excludedKey(season)))).orderBy(appMeta.key) : [],
     lists: data.lists ? await db.select().from(criticLists).orderBy(criticLists.id) : [],
     entries: data.lists ? await db.select().from(criticListEntries).orderBy(criticListEntries.listId, criticListEntries.movieId) : [],
     awards: awardRows,
@@ -523,6 +537,11 @@ async function applyPlan(tx: Tx, plan: LoadPlan, state: DbState): Promise<void> 
     return id;
   };
 
+  for (const { season, value, insert } of plan.exclusions) {
+    const key = excludedKey(season);
+    if (insert) await tx.insert(appMeta).values({ key, value });
+    else await tx.update(appMeta).set({ value }).where(eq(appMeta.key, key));
+  }
   const addEntries = async (listId: number, entries: ListRow["entries"]) => {
     await tx.insert(criticListEntries).values(entries.map(({ movie, rank }) => ({
       listId, movieId: idOfMovie(movie), rank,
@@ -643,7 +662,7 @@ export async function runLoad(db: Db, files: DataSet, opts: LoadOptions): Promis
     if (data.lists) await lockFilmWrites(tx);
     const state = await readDbState(tx, data);
     const again = planLoad(data, state);
-    if (!same(before.lists, state.lists) || !same(before.entries, state.entries) || formatLoadPlan(again, heading) !== text) {
+    if (!same(before.exclusions, state.exclusions) || !same(before.lists, state.lists) || !same(before.entries, state.entries) || formatLoadPlan(again, heading) !== text) {
       throw new Error("The database changed after the plan was made. Nothing was written; run the load again.");
     }
     await applyPlan(tx, again, state);

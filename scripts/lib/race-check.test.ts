@@ -8,6 +8,7 @@ import { chanceMoves, formatRaceCheck, tablesAfterPlan } from "./race-check";
 
 function emptyPlan(): LoadPlan {
   return {
+    exclusions: [],
     lists: { inserts: [], updates: [], deletes: [] },
     awards: { inserts: [], updates: [] },
     categories: { inserts: [], updates: [] },

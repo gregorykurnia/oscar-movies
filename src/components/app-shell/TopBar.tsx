@@ -30,7 +30,7 @@ export function TopBar({ season, toWatch }: { season?: number; toWatch?: number 
 
   return (
     <header className="relative z-30 border-b border-line bg-surface">
-      <div className="mx-auto flex h-14 max-w-[var(--content-max)] items-center gap-1.5 pr-4 pl-1.5 md:h-16 md:gap-8 md:px-8">
+      <div className="mx-auto flex h-14 max-w-[var(--content-max)] items-center gap-1.5 pr-4 pl-1.5 md:h-16 md:gap-2.5 md:px-1.5 min-[800px]:px-5 min-[860px]:gap-5 min-[860px]:px-8">
         <IconButton
           ref={menuButtonRef}
           aria-label="Menu"
@@ -43,7 +43,7 @@ export function TopBar({ season, toWatch }: { season?: number; toWatch?: number 
           <Menu aria-hidden="true" strokeWidth={1.75} />
         </IconButton>
         <Wordmark />
-        <nav aria-label="Main" className="hidden gap-[18px] text-small text-ink-muted md:flex xl:gap-[22px]">
+        <nav aria-label="Main" className="hidden gap-2 text-small text-ink-muted md:flex min-[860px]:gap-3 min-[920px]:gap-[18px] xl:gap-3.5">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.key}

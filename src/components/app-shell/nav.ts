@@ -7,6 +7,7 @@ export const NAV_ITEMS = [
   { key: "accuracy", label: "Accuracy", href: "/accuracy" },
   { key: "submissions", label: "Submissions", href: "/submissions" },
   { key: "festivals", label: "Festivals", href: "/festivals" },
+  { key: "lists", label: "Critics' lists", href: "/lists" },
   { key: "watch-list", label: "Watch list", href: "/watch-list" },
 ] as const;
 

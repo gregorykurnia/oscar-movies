@@ -10,8 +10,10 @@ import { afterAll, afterEach, describe, expect, it } from "vitest";
 import type { DataSet } from "../../scripts/lib/data-check";
 import { runLoad, type LoadOptions } from "../../scripts/lib/load";
 import { exportMarksToFile } from "../../scripts/lib/marks";
+import { queryCriticLists, queryLatestLists, queryMovieLists } from "../../src/data/critic-lists";
 import { createScriptDb } from "../../src/db";
 import {
+  appMeta,
   awardCategories,
   awards,
   criticLists,
@@ -23,6 +25,7 @@ import {
   results,
   screenings,
 } from "../../src/db/schema";
+import { excludedKey } from "../../src/lib/critic-lists";
 import { marksFileSchema } from "../../src/lib/data-files";
 
 const { db, close } = createScriptDb();
@@ -125,7 +128,10 @@ describe("the loader", () => {
         url: "https://example.org", ranked: true,
         films: [{ wd: "Q71000003", title: "Different title", rank: 1 }],
       };
-      const file = { season: 2026, lists: [list, { ...list, by: "Staff", slug: "paper-staff" }], excluded: [], skipped: [] };
+      const file = {
+        season: 2026, lists: [list, { ...list, by: "Staff", slug: "paper-staff" }],
+        excluded: [{ outlet: "Wire", reason: "Reprint" }], skipped: [],
+      };
       data.lists = [file];
       const read = () => tx.select({ slug: criticLists.slug, rank: criticListEntries.rank, imdb: movies.imdbId })
         .from(criticLists).innerJoin(criticListEntries, eq(criticLists.id, criticListEntries.listId))
@@ -134,17 +140,26 @@ describe("the loader", () => {
       expect(await read()).toEqual([]);
       await runLoad(tx, data, options);
       const original = await read();
+      expect(await queryLatestLists(tx)).toBe(file.season);
+      const season = await queryCriticLists(tx, file.season);
+      expect(season.excluded).toEqual(file.excluded);
+      expect(season.lists).toHaveLength(2);
+      const id = season.lists[0].entries[0].film.id;
+      expect(await queryMovieLists(tx, id)).toMatchObject([{ total: 2, rank: 1 }, { total: 2, rank: 1 }]);
       expect(original).toEqual(file.lists.map(({ slug }) => ({ slug, rank: 1, imdb: FILMS[2] })));
       expect((await runLoad(tx, data, options)).written).toBe(false);
       await expect(runLoad(tx, { ...data, lists: [] }, options)).rejects.toThrow("plan has problems");
       await expect(runLoad(tx, { ...data, lists: [{ ...file, lists: [] }] }, options)).rejects.toThrow("fail the checks");
-      data.lists = [{ ...file, lists: [{ ...list, ranked: false, films: [{ imdb: FILMS[0], title: "One", rank: null }] }] }];
+      data.lists = [{ ...file, excluded: [], lists: [{ ...list, ranked: false, films: [{ imdb: FILMS[0], title: "One", rank: null }] }] }];
       expect((await runLoad(tx, data, { ...options, only: AWARD })).written).toBe(false);
       await expect(runLoad(tx, data, { ...options, afterWrites: async () => { throw new Error("interrupted"); } }))
         .rejects.toThrow("interrupted");
       expect(await read()).toEqual(original);
+      expect((await queryCriticLists(tx, file.season)).excluded).toEqual(file.excluded);
       const { plan } = await runLoad(tx, data, options);
       expect(plan.lists.deletes).toHaveLength(1);
+      expect((await queryCriticLists(tx, file.season)).excluded).toEqual([]);
+      expect(await queryMovieLists(tx, id)).toEqual([]);
       expect(plan.lists.updates).toHaveLength(1);
       expect(await read()).toEqual([{ slug: list.slug, rank: null, imdb: FILMS[0] }]);
       expect(await tx.select().from(criticListEntries)).toHaveLength(1);
@@ -152,6 +167,24 @@ describe("the loader", () => {
       expect((await runLoad(tx, data, options)).written).toBe(false);
       const [load] = await tx.select().from(dataLoads).orderBy(desc(dataLoads.id)).limit(1);
       expect(load.summary).toMatchObject({ listsOnly: true, counts: { lists: { update: 1, delete: 1 } } });
+
+      // A sources-only edit must neither advance the race date nor change the votes.
+      data.lists[0].excluded = file.excluded;
+      await runLoad(tx, data, options);
+      const [metadata] = await tx.select().from(dataLoads).orderBy(desc(dataLoads.id)).limit(1);
+      expect(metadata.summary).toMatchObject({ listsOnly: true, counts: { exclusions: 1 } });
+      expect((await runLoad(tx, data, options)).written).toBe(false);
+      const newer = [{ outlet: "Wire", reason: "Updated reason" }];
+      const metadataRace = {
+        select: tx.select.bind(tx), insert: tx.insert.bind(tx), update: tx.update.bind(tx), delete: tx.delete.bind(tx),
+        transaction: async <T>(fn: (inner: Tx) => Promise<T>) => {
+          await tx.update(appMeta).set({ value: JSON.stringify(newer) }).where(eq(appMeta.key, excludedKey(2026)));
+          return tx.transaction(fn);
+        },
+      };
+      data.lists[0].excluded = [{ outlet: "Wire", reason: "Stale" }];
+      await expect(runLoad(metadataRace, data, options)).rejects.toThrow("database changed");
+      expect((await queryCriticLists(tx, 2026)).excluded).toEqual(newer);
 
       // A second writer changes a row after the dry plan, before the locked recheck.
       const competing = {

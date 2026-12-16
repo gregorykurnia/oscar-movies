@@ -7,6 +7,8 @@ import { PageHeader } from "@/components/page-header/PageHeader";
 import { ScoreTiles } from "@/components/score-tiles/ScoreTiles";
 import { Skeleton, SkeletonRegion } from "@/components/skeleton/Skeleton";
 import { StagePill } from "@/components/stage-pill/StagePill";
+import { CriticsLists } from "./CriticsLists";
+import { getMovieLists } from "@/data/critic-lists";
 import { getMovie, type MovieData, type OscarBox } from "@/data/movie";
 import { getPatterns } from "@/data/patterns";
 import { AwardsSection } from "@/components/movie/AwardsSection";
@@ -63,6 +65,7 @@ async function Movie({ slug }: { slug: string }) {
       <FilmLabelledMarks movieId={film.id} title={film.title} className="mt-6 flex flex-wrap gap-2" />
       <ScoreTiles scores={film.scores} className="mt-7 md:mt-10" />
       <OscarSection film={film} />
+      <CriticsLists mentions={await getMovieLists(film.id)} />
       {/* The patterns read is heavy, so the panels and the awards (their Strong tags) stream in after the rest. */}
       <Suspense fallback={<AwardsSkeleton />}>
         <PatternsAndAwards film={film} today={today} />

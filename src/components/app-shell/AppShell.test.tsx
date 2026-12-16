@@ -27,6 +27,7 @@ describe("currentNav", () => {
     expect(currentNav("/awards/bafta/2024")).toBe("awards");
     expect(currentNav("/grid/2025")).toBe("grid");
     expect(currentNav("/years/2025")).toBe("grid");
+    expect(currentNav("/lists/2026")).toBe("lists");
     expect(currentNav("/watch-list")).toBe("watch-list");
     expect(currentNav("/movies/anora")).toBeNull();
     expect(currentNav("/data")).toBeNull();
@@ -58,6 +59,7 @@ describe("AppShell", () => {
       "Accuracy",
       "Submissions",
       "Festivals",
+      "Critics' lists",
       "Watch list",
     ]);
     const awards = within(main).getByRole("link", { name: "Awards" });
