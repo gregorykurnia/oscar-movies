@@ -232,3 +232,54 @@ export const marksFileSchema = z.array(markEntrySchema).superRefine((entries, ct
 });
 
 export type MarksFile = z.infer<typeof marksFileSchema>;
+
+// data/lists/<season>.json. Polls and staff votes belong to the outlet, not an individual.
+const listText = z.string().trim().min(1);
+const listFilm = z.object({
+  title: listText,
+  rank: z.number().int().min(1).max(10).nullable(),
+  imdb: z.string().regex(IMDB_ID).optional(),
+  wd: z.string().regex(WIKIDATA_ID).optional(),
+}).strict().refine((film) => !!film.imdb !== !!film.wd, "needs exactly one of imdb or wd");
+
+const criticList = z.object({
+  slug: z.string().regex(SLUG),
+  outlet: listText,
+  by: listText,
+  publishedOn: DATE,
+  url: z.url({ protocol: /^https?$/ }),
+  ranked: z.boolean(),
+  note: listText.optional(),
+  films: z.array(listFilm).min(1),
+}).strict().superRefine(({ ranked, films }, ctx) => {
+  if (ranked && films.length > 12)
+    ctx.addIssue({ code: "custom", path: ["films"], message: "at most 12 films on a ranked list" });
+  films.forEach(({ rank }, i) => {
+    if (ranked !== (rank !== null))
+      ctx.addIssue({ code: "custom", path: ["films", i, "rank"], message: ranked ? "needs a rank" : "must be null" });
+  });
+});
+
+export const listsFileSchema = z.object({
+  season: z.number().int().min(1000).max(9999),
+  lists: z.array(criticList).min(1),
+  excluded: z.array(z.object({ outlet: listText, by: listText.optional(), reason: listText }).strict()),
+  skipped: z.array(z.object({ slug: z.string().regex(SLUG), title: listText, reason: listText }).strict()),
+}).strict().superRefine(({ lists, skipped }, ctx) => {
+  const slugs = new Set<string>();
+  const critics = new Set<string>();
+  lists.forEach(({ slug, by }, i) => {
+    if (slugs.has(slug)) ctx.addIssue({ code: "custom", path: ["lists", i], message: `duplicate slug ${slug}` });
+    slugs.add(slug);
+    const name = by.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    if (!name) ctx.addIssue({ code: "custom", path: ["lists", i], message: "missing critic name" });
+    if (name === "staff" || name === "poll") return;
+    if (critics.has(name)) ctx.addIssue({ code: "custom", path: ["lists", i], message: `duplicate critic ${by}` });
+    critics.add(name);
+  });
+  skipped.forEach(({ slug }, i) => {
+    if (!slugs.has(slug)) ctx.addIssue({ code: "custom", path: ["skipped", i], message: `unknown list ${slug}` });
+  });
+});
+
+export type ListsFile = z.infer<typeof listsFileSchema>;

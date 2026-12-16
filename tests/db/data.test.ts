@@ -77,6 +77,7 @@ describe("last update", () => {
     await rolledBack(async (tx) => {
       await tx.insert(dataLoads).values({ kind: "race-update", summary: {}, loadedAt: new Date("2030-01-02T10:00:00Z") });
       await tx.insert(dataLoads).values({ kind: "scores", summary: {}, loadedAt: new Date("2030-01-03T10:00:00Z") });
+      await tx.insert(dataLoads).values({ kind: "awards", summary: { listsOnly: true }, loadedAt: new Date("2030-01-04T10:00:00Z") });
       expect(await queryLastUpdate(tx)).toEqual(new Date("2030-01-02T10:00:00Z"));
     });
     expect(await queryLastUpdate(db)).toBeInstanceOf(Date);

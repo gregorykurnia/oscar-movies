@@ -9,7 +9,7 @@ import { readDbBranch } from "../src/db/meta";
 import { marks, movies } from "../src/db/schema";
 import { recomputeAccuracy, recomputePredictions } from "./lib/compute";
 import { readDataSet } from "./lib/data-check";
-import { revalidateAwards, runLoad } from "./lib/load";
+import { listsOnly, revalidateAwards, runLoad } from "./lib/load";
 import { loadTargetEnv } from "./lib/target";
 
 type Tx = Parameters<Parameters<ScriptDb["transaction"]>[0]>[0];
@@ -49,7 +49,8 @@ async function main() {
     await runLoad(db, data, {
       target: "test",
       dryRun: false,
-      afterWrites: async (tx) => {
+      afterWrites: async (tx, plan) => {
+        if (listsOnly(plan)) return;
         const today = new Date().toISOString().slice(0, 10);
         console.log(await recomputeAccuracy(tx, today));
         console.log(await recomputePredictions(tx, today));

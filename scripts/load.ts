@@ -8,7 +8,7 @@ import { createScriptDb } from "../src/db";
 import { readDbBranch } from "../src/db/meta";
 import { recomputeAccuracy, recomputePredictions } from "./lib/compute";
 import { readDataSet } from "./lib/data-check";
-import { gitCommit, revalidateAwards, runLoad } from "./lib/load";
+import { gitCommit, listsOnly, revalidateAwards, runLoad } from "./lib/load";
 import { exportMarksToFile, PRODUCTION_MARKS_FILE } from "./lib/marks";
 import { loadTargetEnv, parseTargetArgs } from "./lib/target";
 
@@ -36,7 +36,8 @@ async function main() {
       dryRun,
       only,
       backupMarks: () => exportMarksToFile(db, { target: "production", file: PRODUCTION_MARKS_FILE, allowShrink: false }),
-      afterWrites: async (tx) => {
+      afterWrites: async (tx, plan) => {
+        if (listsOnly(plan)) return;
         const today = new Date().toISOString().slice(0, 10);
         console.log(await recomputeAccuracy(tx, today));
         console.log(await recomputePredictions(tx, today));

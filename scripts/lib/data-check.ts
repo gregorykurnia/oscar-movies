@@ -6,6 +6,8 @@ import { join, relative } from "node:path";
 import {
   awardsFileSchema,
   editionFileSchema,
+  listsFileSchema,
+  type ListsFile,
   marksFileSchema,
   moviesFileSchema,
   refKey,
@@ -19,6 +21,7 @@ export type DataSet = {
   awards: AwardsFile;
   movies: Array<{ path: string; year: number; file: MoviesFile }>;
   editions: Array<{ path: string; edition: EditionFile }>;
+  lists?: ListsFile[];
   marks: MarksFile | null;
 };
 
@@ -69,6 +72,14 @@ export function readDataSet(dataDir: string): { data: DataSet; errors: string[] 
     if (file) movies.push({ path: label(path), year: Number(match[1]), file });
   }
 
+  const lists: ListsFile[] = [];
+  for (const path of jsonFiles(join(dataDir, "lists"))) {
+    const file = parseFile(path, listsFileSchema, label(path), errors);
+    if (!file) continue;
+    if (label(path) !== join("lists", `${file.season}.json`)) errors.push(`${label(path)}: expected lists/${file.season}.json`);
+    lists.push(file);
+  }
+
   const editions: DataSet["editions"] = [];
   for (const path of jsonFiles(join(dataDir, "editions"))) {
     const edition = parseFile(path, editionFileSchema, label(path), errors);
@@ -78,7 +89,7 @@ export function readDataSet(dataDir: string): { data: DataSet; errors: string[] 
   const marksPath = join(dataDir, "marks.json");
   const marks = existsSync(marksPath) ? parseFile(marksPath, marksFileSchema, "marks.json", errors) : null;
 
-  return { data: { awards: awards ?? [], movies, editions, marks }, errors };
+  return { data: { awards: awards ?? [], movies, editions, lists, marks }, errors };
 }
 
 const NOMINEE: ReadonlySet<string> = new Set(["nominated", "runner_up", "won"]);
@@ -118,6 +129,28 @@ export function checkData(data: DataSet, { today, previousSlugs }: CheckOptions)
         errors.push(`${path}: ${key}'s slug changed from "${before}" to "${m.slug}" (slugs never change)`);
       }
       if (m.countries.length === 0) warnings.push(`${path}: ${key} (${m.title}) has no country`);
+    }
+  }
+
+  const seasons = new Set<number>();
+  for (const file of data.lists ?? []) {
+    const path = `lists/${file.season}.json`;
+    if (seasons.has(file.season)) errors.push(`${path}: duplicate season`);
+    seasons.add(file.season);
+    const parsed = listsFileSchema.safeParse(file);
+    if (!parsed.success) {
+      errors.push(`${path}: ${parsed.error.message}`);
+      continue;
+    }
+    for (const list of file.lists) {
+      const seen = new Set<string>();
+      for (const film of list.films) {
+        const id = refKey(film)!;
+        const key = movieOf.get(id);
+        if (!key) errors.push(`${path}: ${list.slug}: unknown film ${id}`);
+        else if (seen.has(key)) errors.push(`${path}: ${list.slug}: duplicate film ${key}`);
+        else seen.add(key);
+      }
     }
   }
 
@@ -246,5 +279,6 @@ export function dataSummary(data: DataSet): string {
   const films = data.movies.reduce((n, m) => n + Object.keys(m.file).length, 0);
   const results = data.editions.reduce((n, e) => n + e.edition.results.length, 0);
   const screenings = data.editions.reduce((n, e) => n + e.edition.screenings.length, 0);
-  return `${data.awards.length} awards, ${data.editions.length} editions, ${films} films, ${results} results${screenings > 0 ? `, ${screenings} screenings` : ""}`;
+  const lists = data.lists?.reduce((n, file) => n + file.lists.length, 0);
+  return `${lists ? `${lists} critic lists, ` : ""}${data.awards.length} awards, ${data.editions.length} editions, ${films} films, ${results} results${screenings > 0 ? `, ${screenings} screenings` : ""}`;
 }

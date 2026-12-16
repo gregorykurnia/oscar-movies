@@ -1,6 +1,6 @@
 // When the award data last changed (plan §3.1 `data_loads`): the race's "Updated 20 Dec 2025".
-// Score refreshes don't count; the results do (an import, a race update or a correction).
-import { desc, ne } from "drizzle-orm";
+// List-only imports and score refreshes don't count; the results do (an import, a race update or a correction).
+import { and, desc, ne, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { getDb } from "@/db";
 import { dataLoads } from "@/db/schema";
@@ -10,7 +10,7 @@ export async function queryLastUpdate(db: ReadDb): Promise<Date | null> {
   const [row] = await db
     .select({ loadedAt: dataLoads.loadedAt })
     .from(dataLoads)
-    .where(ne(dataLoads.kind, "scores"))
+    .where(and(ne(dataLoads.kind, "scores"), sql`${dataLoads.summary}->>'listsOnly' is distinct from 'true'`))
     .orderBy(desc(dataLoads.loadedAt))
     .limit(1);
   return row ? new Date(row.loadedAt) : null;

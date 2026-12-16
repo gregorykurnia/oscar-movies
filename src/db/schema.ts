@@ -315,3 +315,25 @@ export const appMeta = pgTable("app_meta", {
   key: text("key").primaryKey(),
   value: text("value").notNull(),
 });
+
+export const criticLists = pgTable("critic_lists", {
+  id: serial("id").primaryKey(),
+  season: smallint("season").notNull(),
+  slug: text("slug").notNull(),
+  outlet: text("outlet").notNull(),
+  by: text("by").notNull(),
+  url: text("url").notNull(),
+  publishedOn: date("published_on").notNull(),
+  ranked: boolean("ranked").notNull(),
+  note: text("note"),
+}, (t) => [unique().on(t.season, t.slug)]);
+
+export const criticListEntries = pgTable("critic_list_entries", {
+  listId: integer("list_id").notNull().references(() => criticLists.id, { onDelete: "cascade" }),
+  movieId: integer("movie_id").notNull().references(() => movies.id, { onDelete: "restrict" }),
+  rank: smallint("rank"),
+}, (t) => [
+  primaryKey({ columns: [t.listId, t.movieId] }),
+  check("critic_list_rank", sql`${t.rank} between 1 and 10`),
+  index("critic_list_entries_movie_idx").on(t.movieId),
+]);

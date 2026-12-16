@@ -2,13 +2,14 @@
 // them. A load validates every file (the `data:check` rules), plans every write by diffing the
 // files against the database, prints the plan, and applies it in one transaction. A second run
 // plans nothing. It never deletes a movie, an award or a category, never writes the marks, and
-// deletes only results and screenings that an edition in the files no longer lists. On
+// replaces children only for supplied editions and list seasons. On
 // `production` it exports the marks first and stops if that fails.
 import { execFileSync } from "node:child_process";
 import { inArray } from "drizzle-orm";
 import type { ScriptDb } from "../../src/db";
 import type { DbBranch } from "../../src/db/meta";
-import { awardCategories, awards, dataLoads, editions, movies, results, screenings } from "../../src/db/schema";
+import { lockFilmWrites } from "../../src/db/write-lock";
+import { criticLists, criticListEntries, awardCategories, awards, dataLoads, editions, movies, results, screenings } from "../../src/db/schema";
 import { IMDB_ID, refKey } from "../../src/lib/data-files";
 import { checkData, type DataSet } from "./data-check";
 
@@ -33,7 +34,12 @@ export type Delete = { id: number; label: string };
 /** A result or screening, named by its edition, category or section, and film. */
 type ChildKey = { award: string; year: number; movie: string; label: string };
 
+type ListRow = Omit<typeof criticLists.$inferSelect, "id"> & {
+  entries: Array<{ movie: string; rank: number | null }>;
+};
+
 export type LoadPlan = {
+  lists: { inserts: ListRow[]; updates: Update<ListRow>[]; deletes: Delete[] };
   awards: { inserts: AwardRow[]; updates: Update<AwardRow>[] };
   categories: { inserts: Array<CategoryRow & { award: string }>; updates: Update<CategoryRow>[] };
   movies: { inserts: Array<MovieRow & { key: string }>; updates: Update<MovieRow>[] };
@@ -56,6 +62,8 @@ export type LoadPlan = {
 
 /** What the plan reads from the database. */
 export type DbState = {
+  lists?: (typeof criticLists.$inferSelect)[];
+  entries?: (typeof criticListEntries.$inferSelect)[];
   awards: Array<AwardRow & { id: number }>;
   categories: Array<CategoryRow & { id: number; awardId: number }>;
   movies: Array<MovieRow & Pick<typeof movies.$inferSelect, "id" | "localId">>;
@@ -108,6 +116,7 @@ export function selectAward(data: DataSet, only: string | undefined): DataSet {
   }
   return {
     ...data,
+    lists: undefined,
     awards: data.awards.filter((a) => a.slug === only),
     editions: data.editions.filter((e) => e.edition.award === only),
   };
@@ -119,6 +128,7 @@ export function selectAward(data: DataSet, only: string | undefined): DataSet {
  */
 export function planLoad(data: DataSet, db: DbState): LoadPlan {
   const plan: LoadPlan = {
+    lists: { inserts: [], updates: [], deletes: [] },
     awards: { inserts: [], updates: [] },
     categories: { inserts: [], updates: [] },
     movies: { inserts: [], updates: [] },
@@ -299,12 +309,47 @@ export function planLoad(data: DataSet, db: DbState): LoadPlan {
       plan.screenings.deletes.push({ id: s.id, label: `screening ${where} ${section}: ${name}` });
     }
   }
+  if (data.lists) {
+    const seasons = new Set(data.lists.map((file) => file.season));
+    const existing = new Map((db.lists ?? []).map((row) => [`${row.season}/${row.slug}`, row]));
+    const byMovie = (a: { movie: string }, b: { movie: string }) => a.movie.localeCompare(b.movie);
+    for (const { season, lists } of data.lists) {
+      if (!lists.length) plan.problems.push(`Empty lists/${season}.json`);
+      for (const { films, ...list } of lists) {
+        const key = `${season}/${list.slug}`;
+        const wanted: ListRow = {
+          ...list, season, note: list.note ?? null,
+          entries: films.map((film) => ({ movie: fileKeyOf.get(refKey(film)!)!, rank: film.rank })).sort(byMovie),
+        };
+        const current = existing.get(key);
+        if (!current) plan.lists.inserts.push(wanted);
+        else {
+          const entries = (db.entries ?? []).filter((e) => e.listId === current.id)
+            .map((e) => ({ movie: movieKeyOf(e.movieId), rank: e.rank })).sort(byMovie);
+          const { changes, set } = diff<ListRow>({ ...current, entries }, wanted);
+          if (changes.length) plan.lists.updates.push({ id: current.id, label: `list ${key}`, changes, set });
+          existing.delete(key);
+        }
+      }
+    }
+    for (const [key, { id, season }] of existing) {
+      if (seasons.has(season)) plan.lists.deletes.push({ id, label: `list ${key}` });
+      else plan.problems.push(`Missing lists/${season}.json; refusing to remove a season.`);
+    }
+  }
   return plan;
 }
 
 export function planSize(plan: LoadPlan): number {
-  const tables = [plan.awards, plan.categories, plan.movies, plan.editions, plan.results, plan.screenings];
+  const tables = [plan.lists, plan.awards, plan.categories, plan.movies, plan.editions, plan.results, plan.screenings];
   return tables.reduce((n, t) => n + t.inserts.length + t.updates.length + ("deletes" in t ? t.deletes.length : 0), 0);
+}
+
+/** A lists import can also bring in films which have no award results. */
+export function listsOnly(plan: LoadPlan): boolean {
+  const { inserts, updates, deletes } = plan.lists;
+  const listWrites = inserts.length + updates.length + deletes.length;
+  return listWrites > 0 && planSize(plan) === listWrites + plan.movies.inserts.length;
 }
 
 /** Counts per table, for the summary line and the `data_loads` row. */
@@ -315,6 +360,7 @@ export function planCounts(plan: LoadPlan) {
     ...(t.deletes ? { delete: t.deletes.length } : {}),
   });
   return {
+    lists: count(plan.lists),
     awards: count(plan.awards),
     categories: count(plan.categories),
     movies: count(plan.movies),
@@ -334,6 +380,11 @@ export function formatLoadPlan(plan: LoadPlan, heading: string): string {
   const tally = (t: { insert: number; update: number; delete?: number }) =>
     [`${t.insert} new`, `${t.update} changed`, ...(t.delete !== undefined ? [`${t.delete} removed`] : [])].join(", ");
   lines.push(`  awards: ${tally(c.awards)}`, `  categories: ${tally(c.categories)}`, `  movies: ${tally(c.movies)}`);
+
+  if (c.lists.insert || c.lists.update || c.lists.delete) {
+    lines.push(`  critic lists: ${tally(c.lists)}`);
+    for (const list of plan.lists.inserts) lines.push(`  add list ${list.season}/${list.slug} (${list.entries.length} films)`);
+  }
 
   // Per edition (award and year), only the ones with writes.
   const editionLabel = new Map<string, string>();
@@ -362,10 +413,10 @@ export function formatLoadPlan(plan: LoadPlan, heading: string): string {
     lines.push(`  ${where}: ${parts.join("; ")}`);
   }
 
-  const updates = [plan.awards, plan.categories, plan.movies, plan.editions, plan.results, plan.screenings].flatMap(
+  const updates = [plan.lists, plan.awards, plan.categories, plan.movies, plan.editions, plan.results, plan.screenings].flatMap(
     (t) => t.updates as Update<object>[],
   );
-  const deletes = [...plan.results.deletes, ...plan.screenings.deletes];
+  const deletes = [...plan.lists.deletes, ...plan.results.deletes, ...plan.screenings.deletes];
   if (updates.length + deletes.length > 0) {
     lines.push("Changes to existing rows:");
     for (const u of updates) {
@@ -418,6 +469,8 @@ export async function readDbState(db: Pick<Db, "select">, data: DataSet): Promis
           db.select().from(screenings).where(inArray(screenings.editionId, ids)),
         ]);
   return {
+    lists: data.lists ? await db.select().from(criticLists).orderBy(criticLists.id) : [],
+    entries: data.lists ? await db.select().from(criticListEntries).orderBy(criticListEntries.listId, criticListEntries.movieId) : [],
     awards: awardRows,
     categories: categoryRows,
     movies: movieRows,
@@ -469,6 +522,26 @@ async function applyPlan(tx: Tx, plan: LoadPlan, state: DbState): Promise<void> 
     if (id === undefined) throw new Error(`No database row for film ${key}.`);
     return id;
   };
+
+  const addEntries = async (listId: number, entries: ListRow["entries"]) => {
+    await tx.insert(criticListEntries).values(entries.map(({ movie, rank }) => ({
+      listId, movieId: idOfMovie(movie), rank,
+    })));
+  };
+  if (plan.lists.deletes.length)
+    await tx.delete(criticLists).where(inArray(criticLists.id, plan.lists.deletes.map((d) => d.id)));
+  for (const { entries, ...row } of plan.lists.inserts) {
+    const [{ id }] = await tx.insert(criticLists).values(row).returning({ id: criticLists.id });
+    await addEntries(id, entries);
+  }
+  for (const { id, set } of plan.lists.updates) {
+    const { entries, ...fields } = set;
+    if (Object.keys(fields).length) await tx.update(criticLists).set(fields).where(inArray(criticLists.id, [id]));
+    if (entries) {
+      await tx.delete(criticListEntries).where(inArray(criticListEntries.listId, [id]));
+      await addEntries(id, entries);
+    }
+  }
 
   const editionId = new Map(state.editions.map((e) => [`${awardSlugOf.get(e.awardId)}/${e.year}`, e.id]));
   for (const { award, ...row } of plan.editions.inserts) {
@@ -555,7 +628,8 @@ export async function runLoad(db: Db, files: DataSet, opts: LoadOptions): Promis
   const data = selectAward(files, opts.only);
   const heading = `Load plan for ${opts.target}${opts.only ? ` (--only ${opts.only})` : ""}`;
 
-  const plan = planLoad(data, await readDbState(db, data));
+  const before = await readDbState(db, data);
+  const plan = planLoad(data, before);
   const text = formatLoadPlan(plan, heading);
   log(text);
   if (plan.problems.length > 0) throw new Error("The plan has problems (above). Nothing was written.");
@@ -566,16 +640,17 @@ export async function runLoad(db: Db, files: DataSet, opts: LoadOptions): Promis
   if (planSize(plan) === 0) return { plan, written: false };
 
   await db.transaction(async (tx) => {
+    if (data.lists) await lockFilmWrites(tx);
     const state = await readDbState(tx, data);
     const again = planLoad(data, state);
-    if (formatLoadPlan(again, heading) !== text) {
+    if (!same(before.lists, state.lists) || !same(before.entries, state.entries) || formatLoadPlan(again, heading) !== text) {
       throw new Error("The database changed after the plan was made. Nothing was written; run the load again.");
     }
     await applyPlan(tx, again, state);
     await opts.afterWrites?.(tx, again);
     await tx.insert(dataLoads).values({
       kind: "awards",
-      summary: { target: opts.target, only: opts.only ?? null, editions: plan.editionKeys, counts: planCounts(plan) },
+      summary: { listsOnly: listsOnly(plan), target: opts.target, only: opts.only ?? null, editions: plan.editionKeys, counts: planCounts(plan) },
       gitCommit: opts.gitCommit ?? null,
     });
   });

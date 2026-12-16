@@ -257,7 +257,7 @@ Owner request (2026-12-15/16): the year's critics' top-ten lists from the owner'
 
 | ID | Task | Pick | Done |
 |---|---|---|---|
-| 15.1 | [no look] Store the lists: schema, `test` migration, `data/lists/` Zod schema, loader and `data:check` rules, unit and db tests; brief 15.1 (new tables and a loader) | GPT-6.3 Astra Medium | |
+| 15.1 | [no look] Store the lists: schema, `test` migration, `data/lists/` Zod schema, loader and `data:check` rules, unit and db tests; brief 15.1 (new tables and a loader) | GPT-6.3 Astra Medium | 2026-12-16 · Tables migrated on test, file checks and transactional loader verified |
 | 15.2 | [no look] Type the 2026 lists from the owner's doc by the brief's rules, add missing films by ID, reconciliation script, load `test`; brief 15.2 (facts matched by ID) | GPT-6.3 Astra Medium | |
 | 15.3 | [look] Lists page, nav item and movie-page section, figures from a pure tested function, screenshots at 390 and 1280; brief 15.3 (new page from existing parts) | GPT-6.3 Astra High | |
 | 15.4 | [no look] e2e on a fixture season: each sort's order, the mark filter, the movie section; brief 15.4 | GPT-6.3 Astra Medium | |
