@@ -100,6 +100,16 @@ test("the critics' lists page, its rows and sources, and both lengths of movie s
       await page.getByRole("button", { name: "Menu", exact: true }).click();
       const menu = page.getByRole("dialog", { name: "Menu" });
       await expect(menu.getByRole("link", { name: "Critics' lists" })).toHaveAttribute("aria-current", "page");
+      // With the page scrolled to its last line, the full-screen sheet owns the viewport.
+      // Its last link must stay clear of the footer, including after scrolling the sheet.
+      await menu.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+      const geometry = await menu.evaluate((el) => {
+        const lastLink = el.querySelector("nav a:last-child")!.getBoundingClientRect();
+        const footer = el.lastElementChild!.getBoundingClientRect();
+        return { gap: footer.top - lastLink.bottom, overflow: footer.bottom - el.getBoundingClientRect().bottom };
+      });
+      expect(geometry.gap).toBeGreaterThanOrEqual(0);
+      expect(geometry.overflow).toBeLessThanOrEqual(1);
       await shot(page, "menu");
       await page.keyboard.press("Escape");
     }
@@ -152,6 +162,8 @@ test("a film with neither scores nor flag keeps its title, year, marks and list 
       await page.goto("/lists/2014?filter=want");
       await expect(page.getByRole("heading", { name: "No films match" })).toBeVisible();
       await expect(page.getByRole("button", { name: "Want to watch" })).toHaveAttribute("aria-pressed", "true");
+      await fits(page);
+      await shot(page, "filtered-empty");
       await page.getByRole("link", { name: "Show all films" }).click();
       await expect(film).toBeVisible();
     }
