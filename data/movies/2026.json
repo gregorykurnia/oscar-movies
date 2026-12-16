@@ -701,5 +701,19 @@
   "tt14413964": { "slug": "steps", "title": "Steps", "countries": ["US"], "language": "en", "wd": "Q140324214", "tmdb": 1595124 },
   "tt28650488": { "slug": "the-super-mario-galaxy-movie", "title": "The Super Mario Galaxy Movie", "countries": ["US"], "language": "en", "wd": "Q124806421", "tmdb": 1226863 },
   "tt29552248": { "slug": "swapped", "title": "Swapped", "countries": ["US"], "language": "en", "wd": "Q126709560", "tmdb": 1007757 },
-  "tt32915652": { "slug": "mobile-suit-gundam-hathaway-the-sorcery-of-nymph-circe", "title": "Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe", "originalTitle": "機動戦士ガンダム 閃光のハサウェイ キルケーの魔女", "originalLang": "ja", "countries": ["JP"], "language": "ja", "wd": "Q135094966", "tmdb": 910850 }
+  "tt32915652": { "slug": "mobile-suit-gundam-hathaway-the-sorcery-of-nymph-circe", "title": "Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe", "originalTitle": "機動戦士ガンダム 閃光のハサウェイ キルケーの魔女", "originalLang": "ja", "countries": ["JP"], "language": "ja", "wd": "Q135094966", "tmdb": 910850 },
+  "tt35856133": { "slug": "de-gaulle-part-ii-liberty", "title": "De Gaulle - Part II: Liberty", "countries": ["FR", "BE", "US"], "language": "fr" },
+  "tt36415529": { "slug": "behemoth", "title": "Behemoth!", "countries": ["US"], "language": "en" },
+  "tt33612209": { "slug": "the-devil-wears-prada-2", "title": "The Devil Wears Prada 2", "countries": ["US"], "language": "en" },
+  "tt37171180": { "slug": "artificial", "title": "Artificial", "countries": ["US", "GB", "IT"], "language": "en" },
+  "tt43616584": { "slug": "fast", "title": "Fast", "countries": ["US"], "language": "en" },
+  "tt26657236": { "slug": "backrooms", "title": "Backrooms", "countries": ["US", "CA"], "language": "en" },
+  "tt30827810": { "slug": "i-love-boosters", "title": "I Love Boosters", "countries": ["US"], "language": "en" },
+  "tt39196981": { "slug": "chronovisor", "title": "Chronovisor", "countries": ["US"], "language": "en" },
+  "tt33095251": { "slug": "tony", "title": "Tony", "countries": ["US", "CA"], "language": "en" },
+  "tt32267691": { "slug": "power-ballad", "title": "Power Ballad", "countries": ["IE", "US"], "language": "en" },
+  "tt8036976": { "slug": "send-help", "title": "Send Help", "countries": ["US", "CA", "GB", "AU", "TH"], "language": "en" },
+  "tt44879019": { "slug": "cameron-winter-at-carnegie-hall", "title": "Cameron Winter at Carnegie Hall", "countries": ["US"], "language": "en" },
+  "tt37808582": { "slug": "trauma-or-monsters-all", "title": "Trauma or, Monsters All", "countries": ["US"], "language": "en" },
+  "tt35538033": { "slug": "resident-evil", "title": "Resident Evil", "countries": ["DE", "US", "CZ", "CA", "AU", "NZ", "FR"], "language": "en" }
 }

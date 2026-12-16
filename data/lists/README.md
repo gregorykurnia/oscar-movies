@@ -15,3 +15,10 @@ and the [file schema](../../src/lib/data-files.ts) (`listsFileSchema`).
 
 Run `npm run data:check` before loading. A full load removes lists omitted from
 a supplied season. It stops if a loaded season is missing or a file has no lists.
+
+For each update, export the owner's Google Doc as plain text outside the repo
+and run `npx tsx scripts/reconcile-lists.ts 2026 /path/to/rankings.txt` with the
+season and fresh export. Keep the Doc's spelling in each list entry, even
+when the catalog uses a different title. The script compares bylines, order,
+ranks and ties, consuming one skipped record per omitted pick. An excluded
+byline covers its whole list. Check film IDs against the sources separately.

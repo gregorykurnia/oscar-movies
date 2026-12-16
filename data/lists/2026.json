@@ -1,0 +1,873 @@
+{
+  "season": 2026,
+  "lists": [
+    {
+      "slug": "the-hollywood-reporter-david-rooney",
+      "outlet": "The Hollywood Reporter",
+      "by": "David Rooney",
+      "publishedOn": "2026-12-09",
+      "url": "https://www.hollywoodreporter.com/lists/best-movies-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 2, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 3, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 4, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 5, "imdb": "tt41592057", "title": "Everytime" },
+        { "rank": 6, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 7, "imdb": "tt33335610", "title": "Clarissa" },
+        { "rank": 8, "imdb": "tt15047880", "title": "Disclosure Day" },
+        { "rank": 9, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 10, "imdb": "tt34384661", "title": "Godzilla Minus Zero" }
+      ]
+    },
+    {
+      "slug": "the-hollywood-reporter-jon-frosch",
+      "outlet": "The Hollywood Reporter",
+      "by": "Jon Frosch",
+      "publishedOn": "2026-12-09",
+      "url": "https://www.hollywoodreporter.com/lists/best-movies-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 2, "imdb": "tt28326501", "title": "The Little Sister" },
+        { "rank": 3, "imdb": "tt41592057", "title": "Everytime" },
+        { "rank": 4, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 5, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 6, "imdb": "tt37118301", "title": "Minotaur" },
+        { "rank": 7, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 8, "imdb": "tt37660544", "title": "Remake" },
+        { "rank": 9, "imdb": "tt13652154", "title": "Mouse" },
+        { "rank": 10, "imdb": "tt45368240", "title": "You Can See Everything" }
+      ]
+    },
+    {
+      "slug": "the-hollywood-reporter-sheri-linden",
+      "outlet": "The Hollywood Reporter",
+      "by": "Sheri Linden",
+      "publishedOn": "2026-12-09",
+      "url": "https://www.hollywoodreporter.com/lists/best-movies-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt37118301", "title": "Minotaur" },
+        { "rank": 2, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 3, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 4, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 5, "imdb": "tt32298494", "title": "Late Fame" },
+        { "rank": 6, "imdb": "tt36415529", "title": "Behemoth!" },
+        { "rank": 7, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 8, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 9, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 10, "imdb": "tt32565993", "title": "The Sheep Detectives" }
+      ]
+    },
+    {
+      "slug": "the-hollywood-reporter-richard-lawson",
+      "outlet": "The Hollywood Reporter",
+      "by": "Richard Lawson",
+      "publishedOn": "2026-12-09",
+      "url": "https://www.hollywoodreporter.com/lists/best-movies-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 2, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 3, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 4, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 5, "imdb": "tt37363222", "title": "Elsinore" },
+        { "rank": 6, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 7, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 8, "imdb": "tt35519455", "title": "It Ends" },
+        { "rank": 9, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": 10, "imdb": "tt33612209", "title": "The Devil Wears Prada 2" }
+      ]
+    },
+    {
+      "slug": "the-new-york-times-manohla-dargis",
+      "outlet": "The New York Times",
+      "by": "Manohla Dargis",
+      "publishedOn": "2026-12-02",
+      "url": "https://www.nytimes.com/2026/12/02/movies/best-movies-2026.html",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 2, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 3, "imdb": "tt37304295", "title": "Fatherland" },
+        { "rank": 4, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 5, "imdb": "tt36874833", "title": "Pompei: Below the Clouds" },
+        { "rank": 6, "imdb": "tt36456563", "title": "Magellan" },
+        { "rank": 7, "imdb": "tt32247943", "title": "Miroirs No. 3" },
+        { "rank": 8, "imdb": "tt39317981", "title": "My Undesirable Friends: Part II — Exile" },
+        { "rank": 9, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 10, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 10, "imdb": "tt37171180", "title": "Artificial" }
+      ]
+    },
+    {
+      "slug": "the-new-york-times-alissa-wilkinson",
+      "outlet": "The New York Times",
+      "by": "Alissa Wilkinson",
+      "publishedOn": "2026-12-02",
+      "url": "https://www.nytimes.com/2026/12/02/movies/best-movies-2026.html",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt37660544", "title": "Remake" },
+        { "rank": 2, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 3, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 4, "imdb": "tt39317981", "title": "My Undesirable Friends: Part II — Exile" },
+        { "rank": 5, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 6, "imdb": "tt37304295", "title": "Fatherland" },
+        { "rank": 7, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 8, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 9, "imdb": "tt39150234", "title": "The History of Concrete" },
+        { "rank": 10, "imdb": "tt32252801", "title": "Blue Heron" }
+      ]
+    },
+    {
+      "slug": "the-new-yorker-richard-brody",
+      "outlet": "The New Yorker",
+      "by": "Richard Brody",
+      "publishedOn": "2026-12-04",
+      "url": "https://www.newyorker.com/culture/2026-in-review/the-best-movies-of-2026",
+      "ranked": false,
+      "note": "First ten in published order.",
+      "films": [
+        { "rank": null, "imdb": "tt38268539", "title": "Filipiñana" },
+        { "rank": null, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": null, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": null, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": null, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": null, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": null, "imdb": "tt43616584", "title": "Fast" },
+        { "rank": null, "imdb": "tt32765596", "title": "Dreams in Nightmares" },
+        { "rank": null, "imdb": "tt33712666", "title": "Erupcja" },
+        { "rank": null, "imdb": "tt34383611", "title": "Fiume o morte!" }
+      ]
+    },
+    {
+      "slug": "bfi-sight-and-sound-poll",
+      "outlet": "BFI / Sight and Sound",
+      "by": "Poll",
+      "publishedOn": "2026-12-02",
+      "url": "https://www.bfi.org.uk/sight-and-sound/polls/50-best-films-2026",
+      "ranked": true,
+      "note": "Critics’ poll of 132 voters.",
+      "films": [
+        { "rank": 1, "imdb": "tt37304295", "title": "Fatherland" },
+        { "rank": 2, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 3, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 4, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 5, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 6, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 7, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 8, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": 9, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": 10, "imdb": "tt35511966", "title": "La Bola Negra" }
+      ]
+    },
+    {
+      "slug": "film-comment-contributors-poll",
+      "outlet": "Film Comment",
+      "by": "Contributors’ Poll",
+      "publishedOn": "2026-12-10",
+      "url": "https://www.filmcomment.com/best-films-of-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 2, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 3, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 4, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 5, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 6, "imdb": "tt41592057", "title": "Everytime" },
+        { "rank": 7, "imdb": "tt37537636", "title": "Dry Leaf" },
+        { "rank": 8, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 9, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 10, "imdb": "tt21188986", "title": "The Dreamed Adventure" }
+      ]
+    },
+    {
+      "slug": "film-comment-editors-poll",
+      "outlet": "Film Comment",
+      "by": "Editors’ Poll",
+      "publishedOn": "2026-12-10",
+      "url": "https://www.filmcomment.com/best-films-of-2026-editors-poll/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt21188986", "title": "The Dreamed Adventure" },
+        { "rank": 2, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 3, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 4, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 5, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 6, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 7, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 8, "imdb": "tt37537636", "title": "Dry Leaf" },
+        { "rank": 9, "imdb": "tt33335610", "title": "Clarissa" },
+        { "rank": 10, "imdb": "tt34385689", "title": "Paper Tiger" }
+      ]
+    },
+    {
+      "slug": "los-angeles-times-amy-nicholson",
+      "outlet": "Los Angeles Times",
+      "by": "Amy Nicholson",
+      "publishedOn": "2026-12-04",
+      "url": "https://www.latimes.com/entertainment-arts/movies/list/movies-best-of-2026-where-to-find-them-backrooms-debut-you-can-see-everything-invite",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt26657236", "title": "Backrooms" },
+        { "rank": 2, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": 3, "imdb": "tt31450459", "title": "Digger" },
+        { "rank": 4, "imdb": "tt32321285", "title": "Josephine" },
+        { "rank": 5, "imdb": "tt30827810", "title": "I Love Boosters" },
+        { "rank": 6, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": 7, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 8, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": 9, "imdb": "tt35340614", "title": "The Blue Trail" },
+        { "rank": 10, "imdb": "tt1756855", "title": "Coyote vs. Acme" }
+      ]
+    },
+    {
+      "slug": "the-atlantic-david-sims",
+      "outlet": "The Atlantic",
+      "by": "David Sims",
+      "publishedOn": "2026-12-08",
+      "url": "https://www.theatlantic.com/culture/2026/12/best-movies-2026-the-odyssey-all-of-a-sudden/689460/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 2, "imdb": "tt41592057", "title": "Everytime" },
+        { "rank": 3, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 4, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 5, "imdb": "tt32141377", "title": "28 Years Later: The Bone Temple" },
+        { "rank": 6, "imdb": "tt39196981", "title": "Chronovisor" },
+        { "rank": 7, "imdb": "tt37171180", "title": "Artificial" },
+        { "rank": 8, "imdb": "tt38058097", "title": "Club Kid" },
+        { "rank": 9, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 10, "imdb": "tt37803364", "title": "Possible Love" }
+      ]
+    },
+    {
+      "slug": "time-magazine-stephanie-zacharek",
+      "outlet": "Time Magazine",
+      "by": "Stephanie Zacharek",
+      "publishedOn": "2026-12-03",
+      "url": "https://time.com/article/2026/12/03/the-10-best-movies-of-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 2, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 3, "imdb": "tt37304295", "title": "Fatherland" },
+        { "rank": 4, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 5, "imdb": "tt33095251", "title": "Tony" },
+        { "rank": 6, "imdb": "tt36482679", "title": "The Only Living Pickpocket in New York" },
+        { "rank": 7, "imdb": "tt32298494", "title": "Late Fame" },
+        { "rank": 8, "imdb": "tt35003538", "title": "EPiC" },
+        { "rank": 9, "imdb": "tt32909489", "title": "Young Mothers" },
+        { "rank": 10, "imdb": "tt43656794", "title": "Making Marie Antoinette" }
+      ]
+    },
+    {
+      "slug": "variety-owen-gleiberman",
+      "outlet": "Variety",
+      "by": "Owen Gleiberman",
+      "publishedOn": "2026-12-04",
+      "url": "https://variety.com/lists/best-movies-of-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt37171180", "title": "Artificial" },
+        { "rank": 3, "imdb": "tt38058097", "title": "Club Kid" },
+        { "rank": 4, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": 5, "imdb": "tt37118301", "title": "Minotaur" },
+        { "rank": 6, "imdb": "tt35003538", "title": "EPiC: Elvis Presley in Concert" },
+        { "rank": 7, "imdb": "tt33095251", "title": "Tony" },
+        { "rank": 8, "imdb": "tt32267691", "title": "Power Ballad" },
+        { "rank": 9, "imdb": "tt35410859", "title": "Fjord" },
+        { "rank": 10, "imdb": "tt34384661", "title": "Godzilla Minus Zero" }
+      ]
+    },
+    {
+      "slug": "variety-guy-lodge",
+      "outlet": "Variety",
+      "by": "Guy Lodge",
+      "publishedOn": "2026-12-04",
+      "url": "https://variety.com/lists/best-movies-of-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt37660544", "title": "Remake" },
+        { "rank": 2, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 3, "imdb": "tt27811632", "title": "Silent Friend" },
+        { "rank": 4, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 5, "imdb": "tt35674521", "title": "Rose of Nevada" },
+        { "rank": 6, "imdb": "tt25399154", "title": "Rose" },
+        { "rank": 7, "imdb": "tt37118301", "title": "Minotaur" },
+        { "rank": 8, "imdb": "tt35856037", "title": "Your Mother Your Mother Your Mother" },
+        { "rank": 9, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 10, "imdb": "tt34379307", "title": "Is God Is" }
+      ]
+    },
+    {
+      "slug": "indiewire-poll",
+      "outlet": "IndieWire",
+      "by": "Poll",
+      "publishedOn": "2026-12-14",
+      "url": "https://www.indiewire.com/features/best-of/best-movies-of-2026-critics-poll-best-films-performances-1235235627/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 3, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 4, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 5, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 6, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": 7, "imdb": "tt37304295", "title": "Fatherland" },
+        { "rank": 8, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 9, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 10, "imdb": "tt44766123", "title": "NAZA" }
+      ]
+    },
+    {
+      "slug": "indiewire-staff",
+      "outlet": "IndieWire",
+      "by": "Staff",
+      "publishedOn": "2026-12-01",
+      "url": "https://www.indiewire.com/lists/best-movies-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt41592057", "title": "Everytime" },
+        { "rank": 2, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 3, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 4, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 5, "imdb": "tt37118301", "title": "Minotaur" },
+        { "rank": 6, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 7, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 8, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": 9, "imdb": "tt13652154", "title": "Mouse" },
+        { "rank": 10, "imdb": "tt32321285", "title": "Josephine" }
+      ]
+    },
+    {
+      "slug": "roger-ebert-staff",
+      "outlet": "Roger Ebert",
+      "by": "Staff",
+      "publishedOn": "2026-12-09",
+      "url": "https://www.rogerebert.com/features/the-ten-best-films-of-2026",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 3, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 4, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 5, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 6, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 7, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 8, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": 9, "imdb": "tt1756855", "title": "Coyote vs. Acme" },
+        { "rank": 10, "imdb": "tt12042730", "title": "Project Hail Mary" }
+      ]
+    },
+    {
+      "slug": "rolling-stone-david-fear",
+      "outlet": "Rolling Stone",
+      "by": "David Fear",
+      "publishedOn": "2026-12-01",
+      "url": "https://www.rollingstone.com/tv-movies/tv-movie-lists/best-movies-of-2026-1235618807/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 2, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 3, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 4, "imdb": "tt32321285", "title": "Josephine" },
+        { "rank": 5, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 6, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 7, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 8, "imdb": "tt35856037", "title": "Your Mother Your Mother Your Mother" },
+        { "rank": 9, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 10, "imdb": "tt37287335", "title": "Obsession" }
+      ]
+    },
+    {
+      "slug": "vanity-fair-staff",
+      "outlet": "Vanity Fair",
+      "by": "Staff",
+      "publishedOn": "2026-12-02",
+      "url": "https://www.vanityfair.com/story/best-movies-2026",
+      "ranked": false,
+      "films": [
+        { "rank": null, "imdb": "tt37171180", "title": "Artificial" },
+        { "rank": null, "imdb": "tt26657236", "title": "Backrooms" },
+        { "rank": null, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": null, "imdb": "tt38058097", "title": "Club Kid" },
+        { "rank": null, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": null, "imdb": "tt31378509", "title": "Dune: Part Three" },
+        { "rank": null, "imdb": "tt35410859", "title": "Fjord" },
+        { "rank": null, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": null, "imdb": "tt37675037", "title": "Maddie’s Secret" },
+        { "rank": null, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": null, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": null, "imdb": "tt37287335", "title": "Obsession" },
+        { "rank": null, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": null, "imdb": "tt8036976", "title": "Send Help" },
+        { "rank": null, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": null, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": null, "imdb": "tt45368240", "title": "You Can See Everything" }
+      ]
+    },
+    {
+      "slug": "bbc-nicholas-barber-and-caryn-james",
+      "outlet": "BBC",
+      "by": "Nicholas Barber and Caryn James",
+      "publishedOn": "2026-12-11",
+      "url": "https://www.bbc.com/culture/article/20260409-the-best-films-of-2026",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt34206385", "title": "Primetime" },
+        { "rank": 3, "imdb": "tt37171180", "title": "Artificial" },
+        { "rank": 4, "imdb": "tt37363222", "title": "Elsinore" },
+        { "rank": 5, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": 6, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 7, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": 8, "imdb": "tt26657236", "title": "Backrooms" },
+        { "rank": 9, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 10, "imdb": "tt2056785", "title": "Wildwood" }
+      ]
+    },
+    {
+      "slug": "npr-justin-chang",
+      "outlet": "NPR",
+      "by": "Justin Chang",
+      "publishedOn": "2026-12-11",
+      "url": "https://www.npr.org/2026/12/11/nx-s1-6070531/justin-chang-best-movies-2026",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 2, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 3, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 4, "imdb": "tt39317981", "title": "My Undesirable Friends: Part II — Exile" },
+        { "rank": 5, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 6, "imdb": "tt36874833", "title": "Pompei: Below the Clouds" },
+        { "rank": 7, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 8, "imdb": "tt34966562", "title": "The Christophers" },
+        { "rank": 9, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 10, "imdb": "tt32765596", "title": "Dreams in Nightmares" }
+      ]
+    },
+    {
+      "slug": "ap-news-jake-coyle",
+      "outlet": "AP News",
+      "by": "Jake Coyle",
+      "publishedOn": "2026-12-04",
+      "url": "https://apnews.com/article/top-movies-2026-011072959d6703bf734fc5e766db5650",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt37304295", "title": "Fatherland" },
+        { "rank": 3, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 4, "imdb": "tt13652154", "title": "Mouse" },
+        { "rank": 5, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 6, "imdb": "tt33335610", "title": "Clarissa" },
+        { "rank": 7, "imdb": "tt39150234", "title": "The History of Concrete" },
+        { "rank": 8, "imdb": "tt32247943", "title": "Miroirs No. 3" },
+        { "rank": 9, "imdb": "tt36415529", "title": "Behemoth!" },
+        { "rank": 10, "imdb": "tt35674521", "title": "Rose of Nevada" }
+      ]
+    },
+    {
+      "slug": "ap-news-lindsey-bahr",
+      "outlet": "AP News",
+      "by": "Lindsey Bahr",
+      "publishedOn": "2026-12-04",
+      "url": "https://apnews.com/article/top-movies-2026-011072959d6703bf734fc5e766db5650",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 2, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 3, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": 4, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 5, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 6, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 7, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 8, "imdb": "tt34379307", "title": "Is God Is" },
+        { "rank": 9, "imdb": "tt43656794", "title": "Making Marie Antoinette" },
+        { "rank": 10, "imdb": "tt37363222", "title": "Elsinore" }
+      ]
+    },
+    {
+      "slug": "the-economist-staff",
+      "outlet": "The Economist",
+      "by": "Staff",
+      "publishedOn": "2026-12-10",
+      "url": "https://www.economist.com/culture/2026/12/10/the-best-films-of-2026-as-picked-by-the-economist",
+      "ranked": false,
+      "films": [
+        { "rank": null, "imdb": "tt34966562", "title": "The Christophers" },
+        { "rank": null, "imdb": "tt28553375", "title": "De Gaulle - Part I: Resistance" },
+        { "rank": null, "imdb": "tt35856133", "title": "De Gaulle - Part II: Liberty" },
+        { "rank": null, "imdb": "tt35410859", "title": "Fjord" },
+        { "rank": null, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": null, "imdb": "tt32534849", "title": "Knife: The Attempted Murder of Salman Rushdie" },
+        { "rank": null, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": null, "imdb": "tt1527793", "title": "No Other Choice" },
+        { "rank": null, "imdb": "tt34206385", "title": "Primetime" },
+        { "rank": null, "imdb": "tt32565993", "title": "The Sheep Detectives" },
+        { "rank": null, "imdb": "tt33095251", "title": "Tony" },
+        { "rank": null, "imdb": "tt29355505", "title": "Toy Story 5" },
+        { "rank": null, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": null, "imdb": "tt45368240", "title": "You Can See Everything" }
+      ]
+    },
+    {
+      "slug": "slate-dana-stevens",
+      "outlet": "Slate",
+      "by": "Dana Stevens",
+      "publishedOn": "2026-12-07",
+      "url": "https://slate.com/culture/2026/12/best-movies-2026-the-odyssey-you-can-see-everything.html",
+      "ranked": false,
+      "films": [
+        { "rank": null, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": null, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": null, "imdb": "tt38268539", "title": "Filipiñana" },
+        { "rank": null, "imdb": "tt39317981", "title": "My Undesirable Friends: Part II — Exile" },
+        { "rank": null, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": null, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": null, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": null, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": null, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": null, "imdb": "tt45368240", "title": "You Can See Everything" }
+      ]
+    },
+    {
+      "slug": "the-ringer-adam-nayman",
+      "outlet": "The Ringer",
+      "by": "Adam Nayman",
+      "publishedOn": "2026-12-10",
+      "url": "https://www.theringer.com/2026/12/10/movies/best-movies-2026-top-10-you-can-see-everything-cameron-winter",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt41592057", "title": "Everytime" },
+        { "rank": 2, "imdb": "tt39602215", "title": "The Samurai and the Prisoner" },
+        { "rank": 3, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 4, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": 5, "imdb": "tt37675037", "title": "Maddie’s Secret" },
+        { "rank": 6, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 7, "imdb": "tt33335610", "title": "Clarissa" },
+        { "rank": 8, "imdb": "tt44879019", "title": "Cameron Winter at Carnegie Hall" },
+        { "rank": 9, "imdb": "tt32141377", "title": "28 Years Later: The Bone Temple" },
+        { "rank": 10, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": 10, "imdb": "tt37808582", "title": "Trauma or, Monsters All" }
+      ]
+    },
+    {
+      "slug": "empire-online-staff",
+      "outlet": "Empire Online",
+      "by": "Staff",
+      "publishedOn": "2026-12-10",
+      "url": "https://www.empireonline.com/movies/features/best-movies-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 2, "imdb": "tt37287335", "title": "Obsession" },
+        { "rank": 3, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": 4, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 5, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": 6, "imdb": "tt2056785", "title": "Wildwood" },
+        { "rank": 7, "imdb": "tt12042730", "title": "Project Hail Mary" },
+        { "rank": 8, "imdb": "tt32141377", "title": "28 Years Later: The Bone Temple" },
+        { "rank": 9, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 10, "imdb": "tt34206385", "title": "Primetime" }
+      ]
+    },
+    {
+      "slug": "entertainment-weekly-staff",
+      "outlet": "Entertainment Weekly",
+      "by": "Staff",
+      "publishedOn": "2026-12-12",
+      "url": "https://ew.com/the-10-best-movies-of-2026-12007031",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": 2, "imdb": "tt38058097", "title": "Club Kid" },
+        { "rank": 3, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 4, "imdb": "tt29611136", "title": "Wicker" },
+        { "rank": 5, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 6, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": 7, "imdb": "tt12042730", "title": "Project Hail Mary" },
+        { "rank": 8, "imdb": "tt2056785", "title": "Wildwood" },
+        { "rank": 9, "imdb": "tt33071426", "title": "The Drama" },
+        { "rank": 10, "imdb": "tt32141377", "title": "28 Years Later: The Bone Temple" }
+      ]
+    },
+    {
+      "slug": "esquire-max-cea",
+      "outlet": "Esquire",
+      "by": "Max Cea",
+      "publishedOn": "2026-12-14",
+      "url": "https://www.esquire.com/entertainment/movies/a74696117/2026-best-new-movies/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 3, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": 4, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 5, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 6, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 7, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 8, "imdb": "tt33381401", "title": "The Love That Remains" },
+        { "rank": 9, "imdb": "tt32321317", "title": "Pillion" },
+        { "rank": 10, "imdb": "tt39196981", "title": "Chronovisor" }
+      ]
+    },
+    {
+      "slug": "the-independent-jacob-stolworthy-and-adam-white",
+      "outlet": "The Independent",
+      "by": "Jacob Stolworthy and Adam White",
+      "publishedOn": "2026-12-15",
+      "url": "https://www.the-independent.com/arts-entertainment/films/features/best-films-movies-2026-b3101184.html",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 3, "imdb": "tt44766123", "title": "NAZA" },
+        { "rank": 4, "imdb": "tt36456563", "title": "Magellan" },
+        { "rank": 5, "imdb": "tt32298285", "title": "Sirât" },
+        { "rank": 6, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 7, "imdb": "tt26443616", "title": "Hoppers" },
+        { "rank": 8, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": 9, "imdb": "tt28690468", "title": "Sound of Falling" },
+        { "rank": 10, "imdb": "tt37803364", "title": "Possible Love" }
+      ]
+    },
+    {
+      "slug": "usa-today-brian-truitt",
+      "outlet": "USA Today",
+      "by": "Brian Truitt",
+      "publishedOn": "2026-12-10",
+      "url": "https://www.usatoday.com/story/entertainment/movies/2026/12/10/best-movies-of-2026/93126272007/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 2, "imdb": "tt12042730", "title": "Project Hail Mary" },
+        { "rank": 3, "imdb": "tt37363222", "title": "Elsinore" },
+        { "rank": 4, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": 5, "imdb": "tt2056785", "title": "Wildwood" },
+        { "rank": 6, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": 7, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": 8, "imdb": "tt37287335", "title": "Obsession" },
+        { "rank": 9, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 10, "imdb": "tt36415529", "title": "Behemoth!" }
+      ]
+    },
+    {
+      "slug": "time-out-worldwide-staff",
+      "outlet": "Time Out Worldwide",
+      "by": "Staff",
+      "publishedOn": "2026-12-09",
+      "url": "https://www.timeout.com/film/the-best-movies-of-2026",
+      "ranked": true,
+      "note": "Film editors’ picks. La Bola Negra also appears at #8.",
+      "films": [
+        { "rank": 1, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 2, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": 3, "imdb": "tt37118301", "title": "Minotaur" },
+        { "rank": 4, "imdb": "tt36943034", "title": "The Voice of Hind Rajab" },
+        { "rank": 5, "imdb": "tt2056785", "title": "Wildwood" },
+        { "rank": 6, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 7, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 9, "imdb": "tt38991615", "title": "I See Buildings Fall Like Lightning" },
+        { "rank": 10, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" }
+      ]
+    },
+    {
+      "slug": "the-detroit-news-adam-graham",
+      "outlet": "The Detroit News",
+      "by": "Adam Graham",
+      "publishedOn": "2026-12-10",
+      "url": "https://www.detroitnews.com/story/entertainment/movies/2026/12/10/best-movies-of-2026-ranked-nirvanna-oasis-elvis-epic-the-odyssey-bone-temple-i-play-rocky-drama/93023780007/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt32141377", "title": "28 Years Later: The Bone Temple" },
+        { "rank": 2, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 3, "imdb": "tt35522483", "title": "Nirvanna the Band the Show the Movie" },
+        { "rank": 4, "imdb": "tt11995650", "title": "I Play Rocky" },
+        { "rank": 5, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": 6, "imdb": "tt33071426", "title": "The Drama" },
+        { "rank": 7, "imdb": "tt37287335", "title": "Obsession" },
+        { "rank": 8, "imdb": "tt31450459", "title": "Digger" },
+        { "rank": 9, "imdb": "tt32321285", "title": "Josephine" },
+        { "rank": 10, "imdb": "tt36408401", "title": "The Further Mis-Adventures of Cliff Booth" }
+      ]
+    },
+    {
+      "slug": "wbur-sean-burns",
+      "outlet": "WBUR",
+      "by": "Sean Burns",
+      "publishedOn": "2026-12-14",
+      "url": "https://www.wbur.org/news/2026/12/14/best-films-2026-critic-sean-burns",
+      "ranked": false,
+      "films": [
+        { "rank": null, "imdb": "tt27706593", "title": "The Rivals of Amziah King" },
+        { "rank": null, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": null, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": null, "imdb": "tt34385689", "title": "Paper Tiger" },
+        { "rank": null, "imdb": "tt36000564", "title": "Wild Inside" },
+        { "rank": null, "imdb": "tt35638092", "title": "Tender Loving Care" },
+        { "rank": null, "imdb": "tt13652154", "title": "Mouse" },
+        { "rank": null, "imdb": "tt44879019", "title": "Cameron Winter at Carnegie Hall" },
+        { "rank": null, "imdb": "tt36482679", "title": "The Only Living Pickpocket in New York" },
+        { "rank": null, "imdb": "tt33764258", "title": "The Odyssey" }
+      ]
+    },
+    {
+      "slug": "wbur-erin-trahan",
+      "outlet": "WBUR",
+      "by": "Erin Trahan",
+      "publishedOn": "2026-12-14",
+      "url": "https://www.wbur.org/news/2026/12/14/best-films-tv-shows-2026-critic-erin-trahan",
+      "ranked": false,
+      "note": "Film picks from a combined TV and film list.",
+      "films": [
+        { "rank": null, "imdb": "tt39163347", "title": "Once Upon a Time in Harlem" },
+        { "rank": null, "imdb": "tt27811632", "title": "Silent Friend" },
+        { "rank": null, "imdb": "tt32252801", "title": "Blue Heron" }
+      ]
+    },
+    {
+      "slug": "new-york-post-johnny-oleksinski",
+      "outlet": "New York Post",
+      "by": "Johnny Oleksinski",
+      "publishedOn": "2026-12-14",
+      "url": "https://nypost.com/2026/12/14/entertainment/10-best-movies-of-2026-the-odyssey-club-kid-you-can-see-everything/",
+      "ranked": false,
+      "films": [
+        { "rank": null, "imdb": "tt38058097", "title": "Club Kid" },
+        { "rank": null, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": null, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": null, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": null, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": null, "imdb": "tt11995650", "title": "I Play Rocky" },
+        { "rank": null, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": null, "imdb": "tt12042730", "title": "Project Hail Mary" },
+        { "rank": null, "imdb": "tt1756855", "title": "Coyote vs. Acme" },
+        { "rank": null, "imdb": "tt37363222", "title": "Elsinore" }
+      ]
+    },
+    {
+      "slug": "collider-staff",
+      "outlet": "Collider",
+      "by": "Staff",
+      "publishedOn": "2026-12-11",
+      "url": "https://collider.com/best-movies-2026/",
+      "ranked": false,
+      "films": [
+        { "rank": null, "imdb": "tt34915693", "title": "Blue Film" },
+        { "rank": null, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": null, "imdb": "tt38058097", "title": "Club Kid" },
+        { "rank": null, "imdb": "tt1756855", "title": "Coyote vs. Acme" },
+        { "rank": null, "imdb": "tt34718200", "title": "The Debut" },
+        { "rank": null, "imdb": "tt31450459", "title": "Digger" },
+        { "rank": null, "imdb": "tt34384661", "title": "Godzilla Minus Zero" },
+        { "rank": null, "imdb": "tt14173636", "title": "The Invite" },
+        { "rank": null, "imdb": "tt32321285", "title": "Josephine" },
+        { "rank": null, "imdb": "tt37287335", "title": "Obsession" }
+      ]
+    },
+    {
+      "slug": "consequence-of-sound-staff",
+      "outlet": "Consequence of Sound",
+      "by": "Staff",
+      "publishedOn": "2026-12-03",
+      "url": "https://consequence.net/list/25-best-movies-of-2026/",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 2, "imdb": "tt12042730", "title": "Project Hail Mary" },
+        { "rank": 3, "imdb": "tt33764258", "title": "The Odyssey" },
+        { "rank": 4, "imdb": "tt35522483", "title": "Nirvanna the Band the Show the Movie" },
+        { "rank": 5, "imdb": "tt31450459", "title": "Digger" },
+        { "rank": 6, "imdb": "tt44879019", "title": "Cameron Winter at Carnegie Hall" },
+        { "rank": 7, "imdb": "tt35298123", "title": "Teenage Sex and Death at Camp Miasma" },
+        { "rank": 8, "imdb": "tt32565993", "title": "The Sheep Detectives" },
+        { "rank": 9, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 10, "imdb": "tt34718200", "title": "The Debut" }
+      ]
+    },
+    {
+      "slug": "kpbs-staff",
+      "outlet": "KPBS",
+      "by": "Staff",
+      "publishedOn": "2026-12-14",
+      "url": "https://www.kpbs.org/news/arts-culture/2026/12/14/best-movies-of-2026",
+      "ranked": false,
+      "note": "Staff favorites counted as one unranked list.",
+      "films": [
+        { "rank": null, "imdb": "tt38058097", "title": "Club Kid" },
+        { "rank": null, "imdb": "tt1756855", "title": "Coyote vs. Acme" },
+        { "rank": null, "imdb": "tt39150234", "title": "The History of Concrete" },
+        { "rank": null, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": null, "imdb": "tt12042730", "title": "Project Hail Mary" },
+        { "rank": null, "imdb": "tt35538033", "title": "Resident Evil" },
+        { "rank": null, "imdb": "tt32565993", "title": "The Sheep Detectives" },
+        { "rank": null, "imdb": "tt32212403", "title": "Sunny Dancer" }
+      ]
+    },
+    {
+      "slug": "the-tufts-daily-noah-goldstein",
+      "outlet": "The Tufts Daily",
+      "by": "Noah Goldstein",
+      "publishedOn": "2026-12-09",
+      "url": "https://www.tuftsdaily.com/article/2026/12/the-10-best-movies-of-2026",
+      "ranked": true,
+      "films": [
+        { "rank": 1, "imdb": "tt36834996", "title": "All of a Sudden" },
+        { "rank": 2, "imdb": "tt45368240", "title": "You Can See Everything" },
+        { "rank": 3, "imdb": "tt35511966", "title": "La Bola Negra" },
+        { "rank": 4, "imdb": "tt34206385", "title": "Primetime" },
+        { "rank": 5, "imdb": "tt36107185", "title": "La Gradiva" },
+        { "rank": 6, "imdb": "tt15799564", "title": "Wild Horse Nine" },
+        { "rank": 7, "imdb": "tt37803364", "title": "Possible Love" },
+        { "rank": 8, "imdb": "tt32252801", "title": "Blue Heron" },
+        { "rank": 9, "imdb": "tt35410859", "title": "Fjord" },
+        { "rank": 10, "imdb": "tt30827810", "title": "I Love Boosters" }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "outlet": "The New Yorker",
+      "by": "Justin Chang",
+      "reason": "His ranked NPR list counts instead."
+    },
+    {
+      "outlet": "The Guardian",
+      "reason": "Top 10 not added yet: the countdown to No. 1 was still running on December 15."
+    },
+    {
+      "outlet": "Orange County Register",
+      "reason": "Runs the Associated Press lists by Jake Coyle and Lindsey Bahr: same picks as AP News above."
+    },
+    {
+      "outlet": "Yahoo News Canada",
+      "reason": "Runs Max Cea’s Esquire list: same picks as Esquire above."
+    },
+    {
+      "outlet": "Telegraph Herald",
+      "reason": "Runs the Associated Press lists by Jake Coyle and Lindsey Bahr: same picks as AP News above."
+    }
+  ],
+  "skipped": [
+    {
+      "slug": "the-economist-staff",
+      "title": "Dreams",
+      "reason": "The title alone could refer to more than one film."
+    },
+    {
+      "slug": "time-out-worldwide-staff",
+      "title": "La Bola Negra",
+      "reason": "Already counted at #2."
+    },
+    {
+      "slug": "kpbs-staff",
+      "title": "You Can See Everything",
+      "reason": "Two staff members named this film. It counts once."
+    }
+  ]
+}

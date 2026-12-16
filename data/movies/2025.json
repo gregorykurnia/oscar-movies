@@ -696,5 +696,8 @@
   "tt32889968": { "slug": "just-one-man", "title": "Just One Man", "countries": ["US"], "language": "en", "tmdb": 1548196 },
   "tt14493924": { "slug": "hacking-at-leaves", "title": "Hacking at Leaves", "countries": ["AT"], "language": "en", "wd": "Q125380047", "tmdb": 1059304 },
   "tt34621966": { "slug": "megadoc", "title": "Megadoc", "countries": ["US"], "language": "en", "wd": "Q136006863", "tmdb": 1290369 },
-  "tt31015444": { "slug": "direct-action", "title": "Direct Action", "countries": ["DE", "FR"], "language": "fr", "wd": "Q124544671", "tmdb": 1234601 }
+  "tt31015444": { "slug": "direct-action", "title": "Direct Action", "countries": ["DE", "FR"], "language": "fr", "wd": "Q124544671", "tmdb": 1234601 },
+  "tt35519455": { "slug": "it-ends", "title": "It Ends", "countries": ["US"], "language": "en" },
+  "tt27706593": { "slug": "the-rivals-of-amziah-king", "title": "The Rivals of Amziah King", "countries": ["US", "GB"], "language": "en" },
+  "tt34915693": { "slug": "blue-film", "title": "Blue Film", "countries": ["US"], "language": "en" }
 }
