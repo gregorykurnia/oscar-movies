@@ -10,6 +10,7 @@ import { marks, movies } from "../../src/db/schema";
 import { LIVE_YEAR } from "../../src/lib/years";
 import { addFilmSlug, type AddFilmInput } from "../../src/lib/add-film";
 
+const SEASON_FILMS = 149;
 const { db, close } = createScriptDb();
 test.afterAll(() => close());
 
@@ -182,10 +183,10 @@ test("both sections list their films, and the sort is kept in the address", asyn
     // The season section: films of the live season, the first twenty until "Show all".
     const season = section(page, `Not watched yet, ${LIVE_YEAR} season`);
     await expect(season.getByRole("heading", { level: 3 })).toHaveCount(20);
-    await expect(season.getByText(/^\d+ films?$/)).toHaveText("100 films");
-    await season.getByRole("link", { name: "Show all 100 films" }).click();
+    await expect(season.getByText(/^\d+ films?$/)).toHaveText(`${SEASON_FILMS} films`);
+    await season.getByRole("link", { name: `Show all ${SEASON_FILMS} films` }).click();
     await expect(page).toHaveURL(/\/watch-list\?all=1$/);
-    await expect(season.getByRole("heading", { level: 3 })).toHaveCount(100);
+    await expect(season.getByRole("heading", { level: 3 })).toHaveCount(SEASON_FILMS);
 
     // Sort: kept in the address with "show all", and after a reload.
     const sort = page.getByRole("navigation", { name: "Sort by" });
@@ -194,7 +195,7 @@ test("both sections list their films, and the sort is kept in the address", asyn
     await expect(sort.getByRole("link", { name: "Average score" })).toHaveAttribute("aria-current", "page");
     await page.reload();
     await expect(sort.getByRole("link", { name: "Average score" })).toHaveAttribute("aria-current", "page");
-    await expect(season.getByRole("heading", { level: 3 })).toHaveCount(100);
+    await expect(season.getByRole("heading", { level: 3 })).toHaveCount(SEASON_FILMS);
   } finally {
     await putBack(id, saved);
   }
@@ -205,14 +206,14 @@ test("sorted by % chance, the season's films run from the best chance down, and 
   await expect(page.getByRole("navigation", { name: "Sort by" }).getByRole("link", { name: "% chance" })).toHaveAttribute("aria-current", "page");
   const season = section(page, `Not watched yet, ${LIVE_YEAR} season`);
   const rows = season.getByRole("heading", { level: 3 });
-  await expect(rows).toHaveCount(100);
+  await expect(rows).toHaveCount(SEASON_FILMS);
   // The "To win" figures in row order: percentages first, then the dashes (no chance stored).
   const figures = await season.evaluate((el) =>
     [...el.querySelectorAll("span")]
       .filter((s) => s.firstElementChild?.textContent === "To win ")
       .map((s) => (s.textContent ?? "").replace("To win ", "").trim()),
   );
-  expect(figures).toHaveLength(100);
+  expect(figures).toHaveLength(SEASON_FILMS);
   const real = figures.filter((t) => t !== "–");
   expect(figures.slice(real.length).every((t) => t === "–")).toBe(true);
   const pct = real.map((t) => (t === "<1%" ? 0.5 : parseFloat(t)));
@@ -276,7 +277,7 @@ test("a season film marked watched stays until the next visit, then leaves the l
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Watch list");
     await expect(season.getByRole("heading", { level: 3, name: title, exact: true })).toHaveCount(0);
-    await expect(season.getByText(/^\d+ films?$/)).toHaveText("99 films");
+    await expect(season.getByText(/^\d+ films?$/)).toHaveText(`${SEASON_FILMS - 1} films`);
   } finally {
     await putBack(id, saved);
   }

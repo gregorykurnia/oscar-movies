@@ -34,13 +34,13 @@ test("/awards/2026 marks the majors without nominations No data and the Oscars P
   await expect(oscars.getByText("14 Mar 2027")).toBeVisible();
   await expect(oscars.getByText("Partly loaded", { exact: true })).toBeVisible();
 
-  // Cinema Eye's Unforgettables and the European Film Awards' nominations are out, so those two
-  // majors link; the other nine have no data yet.
+  // AFI has announced its list. Five more majors have partial results.
   const majors = page.getByRole("region", { name: "Major awards" });
-  await expect(majors.getByText("No data", { exact: true })).toHaveCount(9);
+  await expect(majors.getByText("No data", { exact: true })).toHaveCount(5);
   const linked = majors.getByRole("link");
-  await expect(linked).toHaveCount(2);
-  for (const award of ["cinema-eye", "european-film-awards"]) {
+  await expect(linked).toHaveCount(6);
+  await expect(majors.locator('a[href="/awards/afi/2026"]')).toContainText("3 Dec 2026");
+  for (const award of ["cinema-eye", "european-film-awards", "golden-globes", "pga", "spirit-awards"]) {
     const link = majors.locator(`a[href="/awards/${award}/2026"]`);
     await expect(link).toHaveCount(1);
     await expect(link.getByText("Partly loaded", { exact: true })).toBeVisible();

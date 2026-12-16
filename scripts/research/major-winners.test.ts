@@ -11,7 +11,7 @@ import { readDataSet } from "../lib/data-check";
 import type { WinnersFile } from "./majors-check";
 
 const WINNERS = JSON.parse(readFileSync("scripts/research/sources/major-winners.json", "utf8")) as WinnersFile;
-/** Task 2.2's awards: a loaded edition for every year 2012–2025 and `no_data` for 2026. */
+/** Task 2.2's awards: a loaded edition for every year 2012–2025 and a live edition for 2026. */
 const AWARDS = ["golden-globes", "bafta", "actor-awards", "pga", "dga"];
 /** Task 2.3's awards in the file. */
 const AWARDS_2_3 = ["annie", "spirit-awards", "satellite", "european-film-awards"];
@@ -52,8 +52,8 @@ describe("major award winners in data/", () => {
   it("has a no_data edition for 2026 (partial once its nominations are out) and a loaded one for every year before", () => {
     // Nominations out, ceremony still to come (EFA: announced 14 Nov 2026, ceremony 16 Jan 2027;
     // Spirit: announced 2 Dec 2026, ceremony 6 Mar 2027; Golden Globes: announced 7 Dec 2026,
-    // ceremony 10 Jan 2027).
-    const nominated2026 = new Set(["european-film-awards", "spirit-awards", "golden-globes"]);
+    // ceremony 10 Jan 2027; PGA documentary nominees announced 8 Dec 2026).
+    const nominated2026 = new Set(["european-film-awards", "spirit-awards", "golden-globes", "pga"]);
     for (const award of [...AWARDS, ...AWARDS_2_3]) {
       expect(editions.get(`${award}/2026`)?.status, `${award} 2026`).toBe(nominated2026.has(award) ? "partial" : "no_data");
       for (let year = 2012; year <= 2025; year++) expect(editions.get(`${award}/${year}`)?.status, `${award} ${year}`).toBe("loaded");

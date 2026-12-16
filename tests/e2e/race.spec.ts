@@ -121,15 +121,16 @@ test("the tab is kept in the address and survives a reload", async ({ page }) =>
 
 test("the live season shows its contenders with their chances", async ({ page }) => {
   await page.goto("/?category=international");
-  await expect(panel(page).getByText(/^Shortlist \d{1,2} [A-Z][a-z]{2}/)).toBeVisible();
+  await expect(panel(page).getByText("Shortlist out 15 Dec", { exact: true })).toBeVisible();
   const chances = panel(page).getByRole("button", { name: /^(<1|\d+)% chance to win, show why$/ });
   await expect(chances.first()).toBeVisible();
   await expect(panel(page).getByText("to win", { exact: true }).first()).toBeVisible();
   await expect(panel(page).getByText("To be nominated", { exact: true })).toBeVisible();
-  // Every submission is a contender; the long tail waits behind Show all.
+  // Only the 15 shortlisted films remain; the long tail waits behind Show all.
   const showAll = panel(page).getByRole("button", { name: /^Show all \d+ contenders · .* under 3%$/ });
   await expect(showAll).toBeVisible();
   const total = Number((await showAll.textContent())!.match(/Show all (\d+)/)![1]);
+  expect(total).toBe(15);
   const before = await chances.count();
   expect(before).toBeLessThan(total);
   await expect(async () => {

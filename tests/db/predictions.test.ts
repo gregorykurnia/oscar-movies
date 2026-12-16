@@ -87,11 +87,9 @@ describe("recomputePredictions", () => {
       expect(written).toBe(true);
 
       const after = await chances(tx, 2026);
-      // The Palme d'Or winner has no other 2026 Best Picture result, so it drops out of the race.
-      expect(after.get(palme.imdb!)).toBeUndefined();
-      expect(after.size).toBe(before.size - 1);
-      const moved = [...after].some(([imdb, a]) => Math.abs(a.pWin - before.get(imdb)!.pWin) > 1e-6);
-      expect(moved).toBe(true);
+      // Fjord's Globe drama nomination keeps it in Picture even without the Palme.
+      expect(new Set(after.keys())).toEqual(new Set(before.keys()));
+      expect(after.get(palme.imdb!)!.pWin).toBeLessThan(before.get(palme.imdb!)!.pWin);
       expect([...after.values()].reduce((s, r) => s + r.pWin, 0)).toBeCloseTo(1, 4);
     });
   });

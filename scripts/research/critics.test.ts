@@ -475,15 +475,15 @@ describe("task 4.9 readers and editions", () => {
   const edition = (path: string) => JSON.parse(readFileSync(`data/editions/${path}.json`, "utf8")) as { status: string; note?: string; nominationsOn?: string; results: Array<{ category: string; outcome: string; title: string }> };
   const of = (path: string, category: string, outcome: string) => edition(path).results.filter((r) => r.category === category && r.outcome === outcome).map((r) => r.title).sort();
 
-  it("loads Washington DC 2012–2025 with its winners and nominees; 2026 is no_data", () => {
+  it("loads Washington DC 2012–2026 with its winners and nominees", () => {
     expect(of("washington-dc-critics/2012", "picture", "won")).toEqual(["Zero Dark Thirty"]);
     expect(of("washington-dc-critics/2012", "picture", "nominated")).toHaveLength(4);
     expect(of("washington-dc-critics/2020", "picture", "won")).toEqual(["Nomadland"]);
     expect(of("washington-dc-critics/2020", "international", "nominated")).toHaveLength(4);
     expect(edition("washington-dc-critics/2020").nominationsOn).toBe("2021-02-06");
     expect(of("washington-dc-critics/2023", "international", "won")).toEqual(["Anatomy of a Fall"]);
-    for (let year = 2012; year <= 2025; year++) expect(edition(`washington-dc-critics/${year}`).status).toBe("loaded");
-    expect(edition("washington-dc-critics/2026").status).toBe("no_data");
+    for (let year = 2012; year <= 2026; year++) expect(edition(`washington-dc-critics/${year}`).status).toBe("loaded");
+    expect(of("washington-dc-critics/2026", "picture", "won")).toEqual(["The Odyssey"]);
   });
 });
 

@@ -262,7 +262,7 @@ Owner request (2026-12-15/16): the year's critics' top-ten lists from the owner'
 | 15.3 | [look] Lists page, nav item and movie-page section, figures from a pure tested function, screenshots at 390 and 1280; brief 15.3 (new page from existing parts) | GPT-6.3 Astra High | 2026-12-16 · Lists and movie sections, figures tested, 390/1280 checked |
 | 15.4 | [no look] e2e on a fixture season: each sort's order, the mark filter, the movie section; brief 15.4 | GPT-6.3 Astra Medium | 2026-12-16 · Three-list fixture passed all sorts, mark filters and movie mentions on test |
 | 15.R | [look] Phase 15 check: every film's ID, 20 entries against outlets, top five by hand, full e2e once; brief 15.R (other family from the builders) | Opus 5.5 High | 2026-12-16 · 97 IDs, 31 entries and the top five check out; poll byline fixed; e2e 144/152, 7 stale race asserts to 15.Rb; [report](docs/critics-lists.md#15r-check) |
-| 15.Rb | [no look] Update the 7 e2e, 2 unit and 1 db assertions that predate the December race loads (15.R report): rerun the failed ones with `--last-failed` | GPT-6.3 Astra Medium | |
+| 15.Rb | [no look] Update the 7 e2e, 2 unit and 1 db assertions that predate the December race loads (15.R report): rerun the failed ones with `--last-failed` | GPT-6.3 Astra Medium | 2026-12-16 · December race assertions updated, 7/7 e2e reruns, 2 unit and 1 db passed |
 
 *Owner, after 15.R:* approve the production migration, then say go for the production load of the lists; the page goes live with the next release.
 

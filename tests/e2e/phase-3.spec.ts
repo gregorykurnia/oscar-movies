@@ -145,11 +145,12 @@ test("an update that adds an award result changes the chances", async ({ page })
     // The update: the sample's results go in, and the chances are recomputed.
     await loadTest(`${SAMPLE_DIR}/data`);
     const after = await chances("picture", SEASON, "live");
-    expect(Math.round(share("Fjord", after) * 100)).toBeGreaterThan(Math.round(share("Fjord", before) * 100));
+    // Both values can display as <1% even when the underlying chance increases.
+    expect(share("Fjord", after)).toBeGreaterThan(share("Fjord", before));
     const fjordAfter = formatChance(share("Fjord", after));
     expect(after.reduce((sum, r) => sum + r.pWin, 0)).toBeCloseTo(1, 4);
     await openRace(page, fjordAfter);
-    await expect(fjordChance(page, fjordBefore)).toHaveCount(0);
+    if (fjordBefore !== fjordAfter) await expect(fjordChance(page, fjordBefore)).toHaveCount(0);
 
     // Its "why" now counts the new result (the row's own precursor line names TIFF too, so the
     // check is inside the opened "why").

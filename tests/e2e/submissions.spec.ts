@@ -81,10 +81,10 @@ test("the year switcher keeps the sort and the chips", async ({ page }) => {
 });
 
 test("a filter with nothing to show says so, and links back to all of the year", async ({ page }) => {
-  // 2026's submissions are all still submitted: no shortlist yet.
-  await page.goto("/submissions/2026?filter=shortlisted");
+  // The two marks in tests/fixtures/marks.json are for earlier seasons.
+  await page.goto("/submissions/2026?filter=watched");
   await expect(page.getByRole("heading", { level: 2, name: "No submissions match" })).toBeVisible();
-  await expect(page.getByText("Nothing in the 2026 submissions is shortlisted.")).toBeVisible();
+  await expect(page.getByText("Nothing in the 2026 submissions is marked watched.")).toBeVisible();
   await page.getByRole("link", { name: "Show all submissions" }).click();
   await expect(page).toHaveURL(/\/submissions\/2026$/);
   await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveCount(100);
