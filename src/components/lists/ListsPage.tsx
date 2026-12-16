@@ -28,6 +28,7 @@ export async function ListsPage({ season, query }: { season: number; query: Prom
   const header = (
     <PageHeader
       title="Critics' lists"
+      className="md:items-baseline!"
       sub={lists.length ? `${listCount(lists.length)}, as of ${formatDate(new Date(lists[0].publishedOn))}` : null}
       actions={
         <YearSwitcher year={season} years={yearRange(LIVE_YEAR, OLDEST_YEAR)} liveYear={LIVE_YEAR}
@@ -49,7 +50,7 @@ export async function ListsPage({ season, query }: { season: number; query: Prom
     <>
       {header}
       <p className="mt-4 max-w-[68ch] text-small text-ink-muted">
-        Average rank compares films only on the ranked lists that named them. It appears from five ranked lists.
+        We show a film’s average rank only if at least five ranked lists include it. Only those ranks count.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-7">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">

@@ -61,6 +61,14 @@ test("the critics' lists page, its rows and sources, and both lengths of movie s
     await page.setViewportSize(shape);
     await page.goto("/lists/2026");
     await expect(links.first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+    const year = await page.getByRole("button", { name: "Year: 2026" }).boundingBox();
+    // The year belongs beside the title, even when the subtitle occupies another line.
+    const middle = year!.y + year!.height / 2;
+    expect.soft(middle).toBeGreaterThanOrEqual(title!.y);
+    expect.soft(middle).toBeLessThanOrEqual(title!.y + title!.height);
+    expect.soft(await page.locator("main > p").first().innerText()).toMatch(/average rank.*at least five ranked lists/i);
     await fits(page);
     await shot(page, "lists");
     const top = links.first();
