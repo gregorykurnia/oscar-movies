@@ -1,6 +1,6 @@
 # Oscar Movies: Implementation Plan
 
-**Status:** Phase 12 planned 2026-11-21: Letterboxd counts in the average score (brief `docs/letterboxd-in-average.md`). Phase 11 (stars) built and reviewed. Phases 0–10 build tasks and reviews are complete (Phase 10 released); historical rows are in `IMPLEMENTATION_PLAN-done.md`, with owner sign-offs still tracked in `docs/build-plan.md`. The current `DESIGN_GUIDE.md` and `design-preview.html` are binding.
+**Status:** Phase 15 planned 2026-12-16: critics' top-ten lists, a page and a movie-page section (brief `docs/critics-lists.md`). Phase 12 planned 2026-11-21: Letterboxd counts in the average score (brief `docs/letterboxd-in-average.md`). Phase 11 (stars) built and reviewed. Phases 0–10 build tasks and reviews are complete (Phase 10 released); historical rows are in `IMPLEMENTATION_PLAN-done.md`, with owner sign-offs still tracked in `docs/build-plan.md`. The current `DESIGN_GUIDE.md` and `design-preview.html` are binding.
 
 **AI Build Log project:** Oscar Movies
 
@@ -119,6 +119,7 @@ Every page renders inside `AppShell` and starts with `PageHeader`. Templates are
 | `/submissions/[year]` | International submissions (`/submissions` redirects) | §8.3 | 1 |
 | `/festivals/[year]` | Festivals index (`/festivals` redirects) | §8.7 | 2 (prizes), 5 (lineups) |
 | `/festivals/[festival]/[year]` | Festival lineup by section | §8.3 | 5 |
+| `/lists/[season]?sort=&filter=` | Critics' top-ten lists: every listed film with points, lists, average rank and #1s (`/lists` → latest season with lists) | §8.3 | 15 |
 | `/watch-list` | Want to watch, then unwatched current-season films; add box, drag order, release notes from Phase 7 | §8.3 | 1, 7 |
 | `/signals/[year]?category=&view=` | Strong signals: the films the best-predicting awards picked (`/signals` redirects) | §8 (added in 7.1) | 7 |
 | `/patterns/[year]?category=` | Nomination patterns, Documentary and International (`/patterns` redirects) | §8 (added in 8.4) | 8 |
@@ -177,7 +178,7 @@ A real `<table>` in a frame that scrolls sideways; the film column is `position:
 
 Every phase ends with its end-to-end/screenshot check task and its review row. "The reference file" is `design-preview.html` (task text avoids the word, since `autorun` treats any task containing "review" as a phase review). Light checks per task, full checks at the review (`CLAUDE.md`, `docs/build-plan.md` Step 10).
 
-**Before the Phase 14 run:** nothing to set up (see the brief’s **Before the run**). Start with 14.1. The production load waits until 14.R is done.
+**Before the Phase 15 run:** nothing to set up; 15.2 reads the owner's Google Doc with the Drive connector (if it isn't connected, the task stops and asks). Start with 15.1. The production migration and load wait until 15.R is done.
 
 Free models: NIM (owner, 2026-12-01; public award data only; Step 5 Preview and MiniMax rows, Kimi excluded by the owner)
 
@@ -249,6 +250,20 @@ Owner request (2026-12-01): load the 36th Gotham Awards winners (30 Nov 2026), w
 | 14.R | [no look] Phase 14 check: winners against two sources, rerun no diff, chance moves, full e2e once, NIM scorecard; brief 14.R (other family from the builders) | Opus 5.5 High | 2026-12-01 · 4 wins match Wikipedia, TheWrap and IMDb; rerun no diff; moves only in the 3 categories; e2e 151/151; NIM: 14.1 yes, 14.2 no (retried); [report](docs/gotham-2026-winners.md#14r-check-and-nim-scorecard) |
 
 *Owner, after 14.R:* read the **Report** and the NIM scorecard in the brief and say go; then a session runs `docs/update-the-race.md` step 5 (production load; no release needed).
+
+### Phase 15: Critics' top-ten lists
+
+Owner request (2026-12-15/16): the year's critics' top-ten lists from the owner's Google Doc, with counts and average rank per film. Before each task, read [the brief](docs/critics-lists.md). New tables (additive migration); nothing feeds the Oscar chances.
+
+| ID | Task | Pick | Done |
+|---|---|---|---|
+| 15.1 | [no look] Store the lists: schema, `test` migration, `data/lists/` Zod schema, loader and `data:check` rules, unit and db tests; brief 15.1 (new tables and a loader) | GPT-6.3 Astra Medium | |
+| 15.2 | [no look] Type the 2026 lists from the owner's doc by the brief's rules, add missing films by ID, reconciliation script, load `test`; brief 15.2 (facts matched by ID) | GPT-6.3 Astra Medium | |
+| 15.3 | [look] Lists page, nav item and movie-page section, figures from a pure tested function, screenshots at 390 and 1280; brief 15.3 (new page from existing parts) | GPT-6.3 Astra High | |
+| 15.4 | [no look] e2e on a fixture season: each sort's order, the mark filter, the movie section; brief 15.4 | GPT-6.3 Astra Medium | |
+| 15.R | [look] Phase 15 check: every film's ID, 20 entries against outlets, top five by hand, full e2e once; brief 15.R (other family from the builders) | Opus 5.5 High | |
+
+*Owner, after 15.R:* approve the production migration, then say go for the production load of the lists; the page goes live with the next release.
 
 ## 7. Who builds it, and how
 

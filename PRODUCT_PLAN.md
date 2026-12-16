@@ -1,6 +1,6 @@
 # Oscar Movies: Product Plan
 
-**Status:** v1.11 (2026-11-21): the Letterboxd rating counts in the average, out of five sources (§3.2; owner's request). v1.10 (2026-11-21): stars and a Starred filter on the Watch list (§3.13). v1.9 (2026-11-17): a manual **Watch queue** on the Watch list for films the owner knows are really out, in their own order (§3.13; owner's request). v1.8 planned (2026-11-11): Phase 10 adds a release-date sort, tentative or confirmed release dates and Platform/Release filters to Watch list (§3.13). Requested by the owner; defaults in `docs/watch-list-release-sort.md`. v1.7 (2026-11-10): Phase 9 lets the owner add films from Watch list even when they are absent from the awards catalogue. Prior approved scope: v1.6 (2026-10-26).
+**Status:** v1.12 (2026-12-16): **critics' top-ten lists** for the season, with points, list counts and average rank per film (§3.17; owner's request, brief `docs/critics-lists.md`). v1.11 (2026-11-21): the Letterboxd rating counts in the average, out of five sources (§3.2; owner's request). v1.10 (2026-11-21): stars and a Starred filter on the Watch list (§3.13). v1.9 (2026-11-17): a manual **Watch queue** on the Watch list for films the owner knows are really out, in their own order (§3.13; owner's request). v1.8 planned (2026-11-11): Phase 10 adds a release-date sort, tentative or confirmed release dates and Platform/Release filters to Watch list (§3.13). Requested by the owner; defaults in `docs/watch-list-release-sort.md`. v1.7 (2026-11-10): Phase 9 lets the owner add films from Watch list even when they are absent from the awards catalogue. Prior approved scope: v1.6 (2026-10-26).
 
 ## 1. Overview
 
@@ -226,6 +226,15 @@ One user (the owner), on **phone and laptop**, most days during awards season (N
 
 **UX notes:** linked from the race's Documentary and International tabs and the accuracy page. Small history: the page says the patterns are tendencies from 14 seasons.
 
+### 3.17 Critics' top-ten lists
+
+**Purpose:** what the year's critics' top-ten lists agree on (owner's request, 2026-12-15).
+
+**Requirements**
+- Each season's lists, typed by Claude from the owner's Google Doc when the owner says "update the lists": each list's top ten (ranked, or unranked as published), one vote per critic, polls as one list, reprints left out. Films are matched by ID; a film keeps its own year (a 2025 film can sit on 2026 lists).
+- A **Critics' lists** page (in the main nav): every film on any list, with flag, scores and marks, ordered by **points** (#1 = 10 … #10 = 1; an unranked list shares 55 among its films), sortable by lists, **average rank** (shown from five ranked lists) and #1s, with the mark filter. It says how many lists it holds and as of when, and names its sources and the lists left out.
+- The **movie page** shows each list that named the film, with its rank.
+- The lists don't feed the Oscar chances, accuracy or the year grid.
 
 ## 4. Key flows
 
@@ -309,6 +318,8 @@ A web app on the default stack (Next.js, Neon, Vercel; details in `IMPLEMENTATIO
 **Suggested checkpoints with real data:** after Phase 1, the owner marks the films they've seen for 2024–2026 and checks a handful of Oscar years against memory; after Phase 2, the owner spot-checks three awards; after Phase 3, the owner compares the predictions with their own instinct for the 2026 race.
 
 ## 9. Decisions so far
+
+- 2026-12-16: Critics' top-ten lists added (owner): top tens only, points as the default order, from the owner's Google Doc; not part of the predictions (§3.17).
 
 - 2026-11-21: Letterboxd counts in the average (owner), × 20 to 0–100, "N of 5"; no backfill of older films for now (§3.2).
 - 2026-11-20: Letterboxd rating shown (owner), read off its public film pages despite its terms; out of 5, after the average and not part of it (§3.2).
