@@ -1,11 +1,10 @@
 {
   "award": "austin-critics",
   "year": 2026,
-  "status": "partial",
+  "status": "loaded",
   "nominationsOn": "2026-12-10",
   "winnersOn": "2026-12-17",
-  "sourceUrls": ["https://nextbestpicture.com/the-2026-austin-film-critics-association-afca-nominations/"],
-  "note": "Nominees are in, typed from Next Best Picture (10 Dec 2026). Winners are due 17 Dec 2026.",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-austin-film-critics-association-afca-nominations/", "https://nextbestpicture.com/the-2026-austin-film-critics-association-afca-winners/"],
   "results": [
     { "category": "picture", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "nominated" },
     { "category": "picture", "imdb": "tt34718200", "title": "The Debut", "outcome": "nominated" },
@@ -16,8 +15,8 @@
     { "category": "picture", "imdb": "tt12042730", "title": "Project Hail Mary", "outcome": "nominated" },
     { "category": "picture", "imdb": "tt15799564", "title": "Wild Horse Nine", "outcome": "nominated" },
     { "category": "picture", "imdb": "tt2056785", "title": "Wildwood", "outcome": "nominated" },
-    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "nominated" },
-    { "category": "international", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "international", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "won" },
     { "category": "international", "imdb": "tt35410859", "title": "Fjord", "outcome": "nominated" },
     { "category": "international", "imdb": "tt35511966", "title": "La bola negra", "outcome": "nominated" },
     { "category": "international", "imdb": "tt37118301", "title": "Minotaur", "outcome": "nominated" },
@@ -26,12 +25,12 @@
     { "category": "documentary", "imdb": "tt27041231", "title": "Musk", "outcome": "nominated" },
     { "category": "documentary", "imdb": "tt44766123", "title": "NAZA", "outcome": "nominated" },
     { "category": "documentary", "imdb": "tt39163347", "title": "Once Upon a Time in Harlem", "outcome": "nominated" },
-    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
     { "category": "animated", "imdb": "tt1756855", "title": "Coyote vs. Acme", "outcome": "nominated" },
     { "category": "animated", "imdb": "tt26443616", "title": "Hoppers", "outcome": "nominated" },
     { "category": "animated", "imdb": "tt22183852", "title": "Tangles", "outcome": "nominated" },
     { "category": "animated", "imdb": "tt29355505", "title": "Toy Story 5", "outcome": "nominated" },
-    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "nominated" }
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "won" }
   ],
   "screenings": []
 }

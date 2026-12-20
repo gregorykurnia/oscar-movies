@@ -1,9 +1,20 @@
 {
   "award": "philadelphia-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Philadelphia awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-19",
+  "winnersOn": "2026-12-19",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-philadelphia-film-critics-circle-pfcc-winners/"],
+  "note": "No nominees are announced; the winners day stands in for it, and each runner-up is typed as a nominee, as in past years.",
+  "results": [
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "picture", "imdb": "tt15799564", "title": "Wild Horse Nine", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt35410859", "title": "Fjord", "outcome": "won" },
+    { "category": "international", "imdb": "tt37803364", "title": "Possible Love", "outcome": "nominated" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt44766123", "title": "NAZA", "outcome": "nominated" },
+    { "category": "animated", "imdb": "tt1756855", "title": "Coyote vs. Acme", "outcome": "won" },
+    { "category": "animated", "imdb": "tt18270542", "title": "Ray Gunn", "outcome": "nominated" }
+  ],
   "screenings": []
 }

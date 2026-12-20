@@ -1,9 +1,26 @@
 {
   "award": "minnesota-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Minnesota awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "partial",
+  "nominationsOn": "2026-12-19",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-minnesota-film-critics-association-mnfca-nominations/"],
+  "note": "Nominees are in, typed from Next Best Picture (19 Dec 2026). Winners not announced yet.",
+  "results": [
+    { "category": "picture", "imdb": "tt35511966", "title": "La bola negra", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt14173636", "title": "The Invite", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt34385689", "title": "Paper Tiger", "outcome": "nominated" },
+    { "category": "picture", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt35511966", "title": "La bola negra", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt35410859", "title": "Fjord", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt37803364", "title": "Possible Love", "outcome": "nominated" },
+    { "category": "international", "imdb": "tt39602215", "title": "The Samurai and the Prisoner", "outcome": "nominated" },
+    { "category": "animated", "imdb": "tt1756855", "title": "Coyote vs. Acme", "outcome": "nominated" },
+    { "category": "animated", "imdb": "tt26443616", "title": "Hoppers", "outcome": "nominated" },
+    { "category": "animated", "imdb": "tt18270542", "title": "Ray Gunn", "outcome": "nominated" },
+    { "category": "animated", "imdb": "tt29355505", "title": "Toy Story 5", "outcome": "nominated" },
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "nominated" }
+  ],
   "screenings": []
 }

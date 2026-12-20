@@ -1,9 +1,16 @@
 {
   "award": "boston-online",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Boston Online awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-19",
+  "winnersOn": "2026-12-19",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-boston-online-film-critics-association-bofca-winners/"],
+  "note": "Winners only, as every year; no nominees are announced. Best Film is No. 1 on the group's Top 10; the rest of the Top 10 isn't loaded.",
+  "results": [
+    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "won" },
+    { "category": "international", "imdb": "tt36834996", "title": "All of a Sudden", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "won" }
+  ],
   "screenings": []
 }
