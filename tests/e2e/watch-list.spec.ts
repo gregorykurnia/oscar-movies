@@ -395,11 +395,34 @@ test("release sort and combined filters survive reload, clear safely, and ignore
   });
 });
 
+test("Category narrows Want to watch and the season to submitted films, and clears", async ({ page }) => {
+  await withOrder(async ([, , submitted]) => {
+    await page.goto("/watch-list");
+    await page.getByRole("button", { name: "Category: All", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: "International Submitted by a country", exact: true }).click();
+    await expect(page).toHaveURL(/\/watch-list\?category=international$/);
+    const want = section(page, "Want to watch");
+    await expect.poll(() => titlesIn(want)).toEqual([submitted]);
+    await expect(want.getByText("1 of 3 films", { exact: true })).toBeVisible();
+    await expect(rowOf(want.getByRole("heading", { level: 3, name: submitted }))).toContainText("2024 · Submitted by Brazil · Picture");
+
+    // The season stays, narrowed, and "Show all" keeps the filter.
+    const season = section(page, `Not watched yet, ${LIVE_YEAR} season`);
+    await expect(season.getByText(/^\d+ of \d+ films$/)).toBeVisible();
+    await season.getByRole("link", { name: /^Show all \d+ films/ }).click();
+    await expect(page).toHaveURL(/\/watch-list\?all=1&category=international$/);
+
+    await page.getByRole("link", { name: "Clear filters", exact: true }).click();
+    await expect(page).toHaveURL(/\/watch-list\?all=1$/);
+    await expect.poll(() => titlesIn(want)).toHaveLength(3);
+  });
+});
+
 test("with nothing wanted, filters in the address are ignored (10.R)", async ({ page }) => {
   const saved = await db.select().from(marks);
   try {
     await db.delete(marks);
-    await page.goto("/watch-list?release=out&platform=none&starred=1");
+    await page.goto("/watch-list?release=out&platform=none&starred=1&category=international");
     const want = section(page, "Want to watch");
     await expect(want.getByRole("heading", { name: "Nothing marked yet" })).toBeVisible();
     await expect(want.getByText("0 films", { exact: true })).toBeVisible();
@@ -503,6 +526,11 @@ test.describe("Watch list stars", () => {
     await expect(want.getByText("Everything is in your queue")).toBeVisible();
     // Nothing is left to narrow in Want to watch, so its count isn't "0 of 0" (11.R).
     await expect(want.getByText("0 films", { exact: true })).toBeVisible();
+
+    // A category no queued film is in: the page says so, not "Everything is in your queue".
+    await page.goto("/watch-list?category=animated");
+    await expect(queue).toHaveCount(0);
+    await expect(want.getByText("None of the 2 films you want to watch is in Animated.")).toBeVisible();
   });
 });
 

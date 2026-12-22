@@ -42,7 +42,7 @@ export function sample(stress: boolean) {
       href: "#",
       lang: "no",
       flag: "NO",
-      meta: "2025 · International",
+      meta: "2025 · Submitted by Norway",
       scores: stress ? NONE : ONE_MISSING,
     },
   ];
@@ -70,30 +70,30 @@ const annie: SearchAward = { slug: "annie", name: "Annie Awards", shortName: "An
 function searchSample(stress: boolean) {
   if (stress) {
     const film = (over: Partial<SearchFilm>): SearchFilm => ({
-      id: 0, slug: "x", title: "", originalTitle: null, originalLang: null, year: 2025, flag: null, categories: [], lbRating: null, stage: null, href: "#", ...over,
+      id: 0, slug: "x", title: "", originalTitle: null, originalLang: null, year: 2025, flag: null, categories: [], submittedBy: null, lbRating: null, stage: null, href: "#", ...over,
     });
     return {
       query: "Rindfleisch",
       films: [
-        film({ slug: "a", title: LONG_WORD, flag: "DE", categories: ["Best Picture", "Documentary", "International", "Animated"], lbRating: null, stage: "nominated" }),
+        film({ slug: "a", title: LONG_WORD, flag: "DE", categories: ["Best Picture", "Documentary", "International", "Animated"], submittedBy: "DE", lbRating: null, stage: "nominated" }),
         film({ slug: "b", title: LONG_TITLE, originalTitle: LONG_WORD, originalLang: "de", categories: ["Documentary"] }),
       ],
       awards: [{ ...annie, name: "Society of LGBTQ Entertainment Critics (Dorian Awards), Film of the Year", shortName: "Rindfleisch", kindLabel: "Critics group" }],
       originalQuery: "ainda",
-      originalFilms: [{ ...film({ slug: "c", title: LONG_TITLE, originalTitle: "Ainda " + LONG_WORD, originalLang: "pt-BR", flag: "BR", categories: ["International"], lbRating: null, stage: "submitted" }) }],
+      originalFilms: [{ ...film({ slug: "c", title: LONG_TITLE, originalTitle: "Ainda " + LONG_WORD, originalLang: "pt-BR", flag: "BR", categories: ["International"], submittedBy: "BR", lbRating: null, stage: "submitted" }) }],
       noMatch: LONG_WORD,
     };
   }
   return {
     query: "an",
     films: [
-      { id: 1, slug: "anora", title: "Anora", originalTitle: null, originalLang: null, year: 2024, flag: "US", categories: ["Best Picture"], lbRating: null, stage: "won", href: "#" },
-      { id: 2, slug: "anatomy", title: "Anatomy of a Fall", originalTitle: "Anatomie d'une chute", originalLang: "fr", year: 2023, flag: "FR", categories: ["Best Picture"], lbRating: null, stage: "nominated", href: "#" },
+      { id: 1, slug: "anora", title: "Anora", originalTitle: null, originalLang: null, year: 2024, flag: "US", categories: ["Best Picture"], submittedBy: null, lbRating: null, stage: "won", href: "#" },
+      { id: 2, slug: "anatomy", title: "Anatomy of a Fall", originalTitle: "Anatomie d'une chute", originalLang: "fr", year: 2023, flag: "FR", categories: ["Best Picture"], submittedBy: null, lbRating: null, stage: "nominated", href: "#" },
     ] satisfies SearchFilm[],
     awards: [annie],
     originalQuery: "ainda",
     originalFilms: [
-      { id: 3, slug: "im-still-here", title: "I'm Still Here", originalTitle: "Ainda Estou Aqui", originalLang: "pt-BR", year: 2024, flag: "BR", categories: ["Best Picture", "International"], lbRating: null, stage: "nominated", href: "#" },
+      { id: 3, slug: "im-still-here", title: "I'm Still Here", originalTitle: "Ainda Estou Aqui", originalLang: "pt-BR", year: 2024, flag: "BR", categories: ["Best Picture", "International"], submittedBy: "BR", lbRating: null, stage: "nominated", href: "#" },
     ] satisfies SearchFilm[],
     noMatch: "zzzz",
   };

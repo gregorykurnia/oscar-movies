@@ -13,11 +13,14 @@ import { ShowAllRow } from "@/components/show-all/ShowAllRow";
 import { RaceRowsSkeleton } from "@/components/skeleton/Skeleton";
 import { StagePill } from "@/components/stage-pill/StagePill";
 import { TextLink } from "@/components/text-link/TextLink";
+import { filmMeta } from "@/lib/flags";
+import { RACE_CATEGORIES } from "@/lib/race";
 import { formatChance } from "@/lib/race-chances";
 import { getUsedPlatforms, getWantedPlatforms, getWatchList, type StagedFilm, type WantedFilm } from "@/data/watch-list";
 import {
   parseWatchQuery,
   clearWatchFilters,
+  filterCategory,
   filterQueue,
   filterWanted,
   hasWatchFilters,
@@ -86,18 +89,21 @@ async function Lists({ query }: { query: Promise<Query> }) {
   // The release lines read "Out" from today's date in Indonesia; the editor offers the platforms used before.
   const release = { today: todayInJakarta(), platforms };
   const choices = watchPlatforms(wantedPlatforms);
-  // Platform and Release narrow Want to watch only. Starred also works for a queue on its own.
+  // Platform and Release narrow Want to watch only. Category and Starred also work for a queue on its
+  // own. With neither list the filters aren't shown, so none applies.
   const parsed = parseWatchQuery(params, choices);
   const state = list.want.length > 0 ? parsed : {
     ...clearWatchFilters(parsed),
-    starred: list.queue.length > 0 && parsed.starred,
+    ...(list.queue.length > 0 ? { category: parsed.category, starred: parsed.starred } : {}),
   };
   const filtered = hasWatchFilters(state);
   const clearHref = watchHref(clearWatchFilters(state));
   const queue = filterQueue(list.queue, state);
   const want = sortWanted(filterWanted(list.want, state, release.today), state.sort);
   const nothingStarred = state.starred && !list.want.some((film) => film.favorite) && !list.queue.some((film) => film.favorite);
-  const unwatched = sortWatchList(list.unwatched, state.sort);
+  const unwatched = sortWatchList(filterCategory(list.unwatched, state.category), state.sort);
+  // The season has no notes or stars: only Category narrows it, and any other filter hides it.
+  const showSeason = !filtered || (!state.platform && !state.release && !state.starred && unwatched.length > 0);
   const shown = state.all ? unwatched : unwatched.slice(0, SEASON_LIMIT);
   const mine = state.sort === "mine" && !filtered;
 
@@ -119,6 +125,13 @@ async function Lists({ query }: { query: Promise<Query> }) {
         {list.want.length > 0 || list.queue.length > 0 ? (
           <div role="group" aria-label="Filter" className="relative flex basis-full flex-wrap items-center gap-x-3 gap-y-2">
             <span className="text-caption text-ink-muted max-md:basis-full">Filter</span>
+            <FilterMenu label="Category" caption="Show films in" choice={RACE_CATEGORIES.find((c) => c.slug === state.category)?.name ?? "All"} active={Boolean(state.category)} items={[
+              { label: "All categories", href: watchHref({ ...state, category: undefined }), current: !state.category },
+              ...RACE_CATEGORIES.map(({ slug, name }) => ({
+                label: name, href: watchHref({ ...state, category: slug }), current: slug === state.category,
+                caption: slug === "international" ? "Submitted by a country" : undefined,
+              })),
+            ]} />
             {list.want.length > 0 ? (
               <>
                 <FilterMenu label="Platform" caption="Show films on" choice={state.platform === "none" ? "No platform" : state.platform ?? "All"} active={Boolean(state.platform)} items={[
@@ -175,10 +188,10 @@ async function Lists({ query }: { query: Promise<Query> }) {
             actions={<Link href={clearHref} scroll={false} className={buttonClasses()}>Clear filters</Link>}>
             Tap Star on a film to keep it here.
           </EmptyState>
-        ) : filtered && list.want.length > 0 ? (
+        ) : filtered && (list.want.length > 0 || queue.length === 0) ? (
           <EmptyState title="No films match these filters" headingLevel={3} icon={Search}
             actions={<Link href={clearHref} scroll={false} className={buttonClasses()}>Clear filters</Link>}>
-            {noWatchMatches(list.want.length, state)}
+            {noWatchMatches(list.want.length || list.queue.length, state)}
           </EmptyState>
         ) : list.queue.length > 0 ? (
           <EmptyState title="Everything is in your queue" headingLevel={3}>
@@ -191,11 +204,11 @@ async function Lists({ query }: { query: Promise<Query> }) {
         )}
       </Section>
 
-      {!filtered ? <Section
+      {showSeason ? <Section
         id="season"
         title={`Not watched yet, ${LIVE_YEAR} season`}
-        count={unwatched.length}
-        hint={(mine || state.sort === "release") && unwatched.length > 1 ? "by Oscar stage" : undefined}
+        count={wantedCount(unwatched.length, list.unwatched.length, filtered)}
+        hint={(state.sort === "mine" || state.sort === "release") && unwatched.length > 1 ? "by Oscar stage" : undefined}
       >
         {unwatched.length > 0 ? (
           <>
@@ -273,7 +286,7 @@ function Row({
   /** Watch queue and Want to watch rows only: the release editor, queue and star. */
   release?: ReleaseContext;
 }) {
-  const { film, stage, pill, categories, nominations, chance } = staged;
+  const { film, stage, pill, categories, submittedBy, nominations, chance } = staged;
   const unknownResults = stage === null && categories.length === 0 && nominations === 0 && chance === null;
   return (
     <FilmRow
@@ -283,7 +296,7 @@ function Row({
       handle={handle ? <DragHandle /> : undefined}
       flag={film.flag}
       reserveFlag
-      meta={[film.year, ...(categories.length > 0 ? [categories.join(", ")] : [])].join(" · ")}
+      meta={filmMeta({ year: film.year, categories, submittedBy })}
       scores={film.scores}
       note={
         release && "releaseOn" in staged ? (

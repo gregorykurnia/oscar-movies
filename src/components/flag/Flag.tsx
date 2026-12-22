@@ -1,5 +1,6 @@
 import * as flagArt from "country-flag-icons/react/3x2";
 import { cn } from "@/lib/cn";
+import { countryName } from "@/lib/flags";
 
 // Every flag's artwork is in this import, so Flag stays a server component: pages render it on
 // the server and only the SVG reaches the browser. A client component that needs flags should
@@ -14,16 +15,7 @@ const sizes: Record<FlagSize, string> = {
   lg: "h-5 w-[30px] rounded-[3px]",
 };
 
-const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-
-/** The country's English name ("Brazil") from its ISO 3166-1 alpha-2 code; the code if unknown. */
-export function countryName(code: string): string {
-  try {
-    return regionNames.of(code.toUpperCase()) ?? code;
-  } catch {
-    return code;
-  }
-}
+export { countryName };
 
 type FlagComponent = (props: React.SVGProps<SVGSVGElement>) => React.JSX.Element;
 

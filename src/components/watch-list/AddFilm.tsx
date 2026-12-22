@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/skeleton/Skeleton";
 import { StagePill } from "@/components/stage-pill/StagePill";
 import { showToast } from "@/components/toast/Toaster";
 import { cn } from "@/lib/cn";
+import { filmMeta } from "@/lib/flags";
 import { matchRange, normalizeQuery, type SearchFilm, type SearchResponse } from "@/lib/search";
 import { type AddFilmResult } from "@/lib/add-film";
 import { type CatalogueFilm } from "@/lib/movie-catalogue/contract";
@@ -63,7 +64,6 @@ function Option({
 }) {
   // A film found by its original title shows that title, so the match isn't a mystery.
   const viaOriginal = matchRange(film.title, query) === null && film.originalTitle !== null;
-  const meta = [String(film.year), film.categories.join(", ")].filter(Boolean).join(" · ");
   return (
     <div
       id={id}
@@ -86,7 +86,7 @@ function Option({
               {" · "}
             </>
           ) : null}
-          {meta}
+          {filmMeta(film)}
           {" "}
           <ListStatus movieId={film.id} />
         </span>

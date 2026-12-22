@@ -18,7 +18,7 @@ test("on a desktop, / opens the box, a result shows its row, and Enter opens the
   await expect(option).toBeVisible();
   await expect(option).toContainText("Ainda Estou");
   await expect(option.locator("mark")).toHaveText("Ainda Estou");
-  await expect(option).toContainText("2024 · Best Picture, International");
+  await expect(option).toContainText("2024 · Submitted by Brazil · Best Picture");
   await expect(option).toContainText("Won");
   await expect(option.getByRole("img", { name: "Brazil" })).toBeVisible();
   await expect(option).toHaveAttribute("aria-selected", "true");

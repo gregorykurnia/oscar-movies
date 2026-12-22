@@ -7,6 +7,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { getDb } from "@/db";
 import { awardCategories, awards, editions, marks, movies, predictions, results } from "@/db/schema";
 import type { Stage } from "@/components/stage-pill/StagePill";
+import { submittingCountry } from "@/lib/flags";
 import { RACE_CATEGORIES } from "@/lib/race";
 import { oscarStage, type Outcome } from "@/lib/stage";
 import { filmColumns, toFilmRow, type FilmRowData, type ReadDb } from "./films";
@@ -23,6 +24,8 @@ export type StagedFilm = {
   pill: Stage | null;
   /** The Oscar categories it has results in ("Picture", "International"), in the race's order. */
   categories: string[];
+  /** The country that submitted it for International Feature (upper-case ISO code, latest year); null: never submitted. */
+  submittedBy: string | null;
   /** Oscar nominations (runner-up, nominated or won), one per category. */
   nominations: number;
   /** Its best chance to win (0–1) in the live season's prediction, any category; null: none stored. */
@@ -118,6 +121,7 @@ function toStagedFilm({ stage, nominations, categories, eligibleOnlyInternationa
     stage,
     pill: stage ? oscarStage(stage, eligibleOnlyInternational ? "international" : null) : null,
     categories: RACE_CATEGORIES.filter((c) => slugs.includes(c.slug)).map((c) => c.name),
+    submittedBy: submittingCountry(film.submissions ?? []),
     nominations: nominations ?? 0,
     chance: null,
   };

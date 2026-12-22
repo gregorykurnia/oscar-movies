@@ -18,6 +18,7 @@ const stillHere = {
   year: 2024,
   flag: "BR",
   categories: ["Best Picture", "International"],
+  submittedBy: "BR",
   lbRating: null,
   stage: "nominated" as const,
   href: "/movies/im-still-here",
@@ -31,6 +32,7 @@ const anora = {
   year: 2024,
   flag: "US",
   categories: ["Best Picture"],
+  submittedBy: null,
   lbRating: null,
   stage: "won" as const,
   href: "/movies/anora",
@@ -77,7 +79,7 @@ describe("SearchCommand", () => {
     expect(option.getAttribute("href")).toBe("/movies/im-still-here");
     expect(within(option).getByText("Ainda Estou")).toBeTruthy();
     expect(within(option).getByText("Ainda Estou").tagName).toBe("MARK");
-    expect(option.textContent).toContain("2024 · Best Picture, International");
+    expect(option.textContent).toContain("2024 · Submitted by Brazil · Best Picture");
     expect(option.textContent).toContain("Nominated");
   });
 

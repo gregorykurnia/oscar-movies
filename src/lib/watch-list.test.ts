@@ -15,6 +15,7 @@ import {
   todayInJakarta,
   watchHref,
   watchPlatforms,
+  filterCategory,
   filterWanted,
   hasWatchFilters,
   clearWatchFilters,
@@ -40,6 +41,7 @@ function film(title: string, stage: Outcome | null, nominations: number, average
     stage,
     pill: null,
     categories: [],
+    submittedBy: null,
     nominations,
     chance,
   };
@@ -76,6 +78,59 @@ describe("the address", () => {
 
   it.each([undefined, "", "0", "true", "01", ["1", "0"], ["0", "1"]].map((starred) => ({ starred })))("ignores starred=$starred", ({ starred }) => {
     expect(parseWatchQuery({ starred }).starred).toBeUndefined();
+  });
+});
+
+describe("the category filter", () => {
+  const base = { sort: "release", all: false } as const;
+  const inCategory = (title: string, categories: string[], submittedBy: string | null = null, favorite = false) => ({
+    ...film(title, null, 0, null), categories, submittedBy, favorite, releaseOn: null, platform: "Netflix",
+  });
+  const films = [
+    inCategory("Both", ["Picture", "International"], "BR", true),
+    inCategory("Picture only", ["Picture"]),
+    inCategory("Submitted", [], "NO"),
+    inCategory("No country", ["International"]),
+    inCategory("Cartoon", ["Animated"], null, true),
+  ];
+
+  it("round-trips through the address with the other filters, ignores unknown values and clears", () => {
+    const state = parseWatchQuery({ sort: "stage", all: "1", category: "international", platform: "none", release: "tbd", starred: "1" });
+    expect(state.category).toBe("international");
+    expect(watchHref(state)).toBe("/watch-list?sort=stage&all=1&category=international&platform=none&release=tbd&starred=1");
+    expect(watchHref(clearWatchFilters(state))).toBe("/watch-list?sort=stage&all=1");
+    expect(parseWatchQuery({ category: ["animated", "picture"] }).category).toBe("animated");
+    for (const category of ["", "International", "short", undefined]) expect(parseWatchQuery({ category })).toEqual(base);
+    expect(hasWatchFilters({ ...base, category: "picture" })).toBe(true);
+  });
+
+  it("matches the category's name, and any submitted film for International", () => {
+    expect(titles(filterCategory(films, undefined))).toEqual(titles(films));
+    expect(titles(filterCategory(films, "picture"))).toEqual(["Both", "Picture only"]);
+    expect(titles(filterCategory(films, "international"))).toEqual(["Both", "Submitted", "No country"]);
+    expect(titles(filterCategory(films, "animated"))).toEqual(["Cartoon"]);
+    expect(filterCategory(films, "documentary")).toEqual([]);
+  });
+
+  it("narrows Want to watch and the queue, together with the other filters", () => {
+    const state = { ...base, category: "international" } as const;
+    expect(titles(filterWanted(films, state, "2026-11-11"))).toEqual(["Both", "Submitted", "No country"]);
+    expect(titles(filterWanted(films, { ...state, starred: true }, "2026-11-11"))).toEqual(["Both"]);
+    expect(filterWanted(films, { ...state, platform: "MUBI" }, "2026-11-11")).toEqual([]);
+    expect(titles(filterQueue(films, state))).toEqual(["Both", "Submitted", "No country"]);
+    expect(titles(filterQueue(films, { ...state, starred: true }))).toEqual(["Both"]);
+    expect(filterQueue(films, { ...state, platform: "Netflix" })).toEqual([]);
+    expect(filterQueue(films, { ...state, release: "tbd" })).toEqual([]);
+  });
+
+  it("is named after Starred and before the platform when nothing matches", () => {
+    expect(noWatchMatches(12, { ...base, category: "international" })).toBe("None of the 12 films you want to watch is in International.");
+    expect(noWatchMatches(12, { ...base, category: "international", platform: "MUBI" })).toBe(
+      "None of the 12 films you want to watch is in International and on MUBI.",
+    );
+    expect(noWatchMatches(12, { ...base, category: "animated", starred: true, release: "out" })).toBe(
+      "None of the 12 films you want to watch is starred and in Animated and out now.",
+    );
   });
 });
 

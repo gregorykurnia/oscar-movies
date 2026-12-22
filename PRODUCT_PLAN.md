@@ -1,6 +1,6 @@
 # Oscar Movies: Product Plan
 
-**Status:** v1.12 (2026-12-16): **critics' top-ten lists** for the season, with points, list counts and average rank per film (§3.17; owner's request, brief `docs/critics-lists.md`). v1.11 (2026-11-21): the Letterboxd rating counts in the average, out of five sources (§3.2; owner's request). v1.10 (2026-11-21): stars and a Starred filter on the Watch list (§3.13). v1.9 (2026-11-17): a manual **Watch queue** on the Watch list for films the owner knows are really out, in their own order (§3.13; owner's request). v1.8 planned (2026-11-11): Phase 10 adds a release-date sort, tentative or confirmed release dates and Platform/Release filters to Watch list (§3.13). Requested by the owner; defaults in `docs/watch-list-release-sort.md`. v1.7 (2026-11-10): Phase 9 lets the owner add films from Watch list even when they are absent from the awards catalogue. Prior approved scope: v1.6 (2026-10-26).
+**Status:** v1.13 (2026-12-22): the Watch list and search say which country submitted a film for International Feature, and the Watch list gets a Category filter (§3.13, §3.14; owner's request). v1.12 (2026-12-16): **critics' top-ten lists** for the season, with points, list counts and average rank per film (§3.17; owner's request, brief `docs/critics-lists.md`). v1.11 (2026-11-21): the Letterboxd rating counts in the average, out of five sources (§3.2; owner's request). v1.10 (2026-11-21): stars and a Starred filter on the Watch list (§3.13). v1.9 (2026-11-17): a manual **Watch queue** on the Watch list for films the owner knows are really out, in their own order (§3.13; owner's request). v1.8 planned (2026-11-11): Phase 10 adds a release-date sort, tentative or confirmed release dates and Platform/Release filters to Watch list (§3.13). Requested by the owner; defaults in `docs/watch-list-release-sort.md`. v1.7 (2026-11-10): Phase 9 lets the owner add films from Watch list even when they are absent from the awards catalogue. Prior approved scope: v1.6 (2026-10-26).
 
 ## 1. Overview
 
@@ -183,6 +183,7 @@ One user (the owner), on **phone and laptop**, most days during awards season (N
 - **Tentative or confirmed** (2026-11-11, Phase 10): each release date is marked Confirmed or Tentative in the release editor; a newly typed date starts Tentative, dates saved before count as Confirmed. A tentative date shows a quiet "tentative" word on its row.
 - **Watch queue** (owner, 2026-11-17): a typed date can be wrong, so "out" by date doesn't prove a film can be watched. A **Queue** button on each Want to watch row puts the film in the **Watch queue**, a section above Want to watch; the owner drags it into their own order, whatever the sort. "Remove from queue" sends it back to the top of Want to watch; marking it watched or unwanted takes it out. The queue section shows while it has films and Platform and Release are both off. Sorts apply to Want to watch only. The gold "Out" wash still follows the date. The queue is part of the marks backup.
 - **Filters** (2026-11-11, Phase 10): Want to watch can be narrowed by **Platform** (one platform, or No platform) and **Release** (Out now, Coming, TBD), combined and kept in the address. While filtered, the season section and the drag handles are hidden, the count reads "3 of 12 films", and Clear filters returns to the full list.
+- **Submitted or not** (owner, 2026-12-22): the line under a film's title names the country that submitted it for International Feature ("2024 · Submitted by Brazil · Picture"); a film never submitted has no such words. Same in search and Add a film. A **Category** filter (Picture, Documentary, International, Animated) narrows the Watch queue, Want to watch and the season section; International is every submitted film. It combines with the other filters.
 - **Favorites** (2026-11-21, Phase 11): Star or unstar a film on either Watch list row. A star stays with the film if it leaves the lists and returns. The Starred filter combines with Platform and Release, and on its own also shows starred queue films in queue order.
 
 **UX notes:** marking is instant and can be undone by tapping again; if saving fails, the mark flips back and a message says so.
@@ -192,7 +193,7 @@ One user (the owner), on **phone and laptop**, most days during awards season (N
 **Purpose:** jump to any movie, award or festival.
 
 **Requirements**
-- A search box on every page (also opened with `/` on a keyboard), matching movie titles (including original titles, ignoring accents) and award and festival names. Results show year, flag and the movie's Oscar stage.
+- A search box on every page (also opened with `/` on a keyboard), matching movie titles (including original titles, ignoring accents) and award and festival names. Results show year, flag, the country that submitted it for International Feature (§3.13) and the movie's Oscar stage.
 
 **UX notes:** no results: "No movie or award matches '<text>'."
 

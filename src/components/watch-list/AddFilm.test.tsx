@@ -8,7 +8,7 @@ vi.mock('@/app/actions/watch-list', () => ({ addToWatchList: mocks.existing }));
 vi.mock('@/app/actions/add-film', () => ({ addFilm: mocks.add }));
 vi.mock('@/components/marks/MarksProvider', () => ({ useFilmMarkValue: () => ({ want: false, watched: false }) }));
 vi.mock('@/components/toast/Toaster', () => ({ showToast: mocks.toast }));
-const local = { id: 1, slug: 'local', title: 'Local film', year: 2020, flag: null, originalTitle: null, categories: [], stage: null };
+const local = { id: 1, slug: 'local', title: 'Local film', year: 2020, flag: null, originalTitle: null, categories: ['International'], submittedBy: 'BR', stage: null };
 const source = (title: string, tmdbId = 5) => ({ tmdbId, title, year: 2030, originalTitle: null, overview: 'Film overview.' });
 const json = (body: unknown) => Promise.resolve(new Response(JSON.stringify(body)));
 const fetchMock = vi.fn();
@@ -27,7 +27,7 @@ afterEach(() => vi.unstubAllGlobals());
 it('offers both paths even when the local search has a match, and cancels without writing', async () => {
  fetchMock.mockImplementation(() => json({ films: [local], awards: [] }));
  render(<AddFilm />); fireEvent.focus(box()); type('Local');
- await screen.findByRole('option');
+ expect((await screen.findByRole('option')).textContent).toContain('2020 · Submitted by Brazil');
  expect(screen.getByRole('button', { name: 'Search more films' })).toBeTruthy();
  fireEvent.click(screen.getByRole('button', { name: 'Add manually' }));
  expect((screen.getByLabelText('Title') as HTMLInputElement).value).toBe('Local');

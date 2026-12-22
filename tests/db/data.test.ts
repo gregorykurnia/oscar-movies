@@ -192,7 +192,7 @@ describe("marks and the watch list", () => {
     // Picture 10, Documentary 15, International 89, Animated 30, less films in two categories.
     expect(season.length).toBeGreaterThan(130);
     expect(season.length).toBeLessThanOrEqual(144);
-    expect(season.find((f) => f.film.slug === "anora")).toMatchObject({ stage: "won", nominations: 1, film: { flag: "US" } });
+    expect(season.find((f) => f.film.slug === "anora")).toMatchObject({ stage: "won", nominations: 1, submittedBy: null, film: { flag: "US" } });
     expect(season.find((f) => f.film.slug === "im-still-here")).toMatchObject({
       stage: "won",
       film: { flag: "BR" },
@@ -202,6 +202,7 @@ describe("marks and the watch list", () => {
       nominations: 2,
       pill: "won",
       categories: ["Picture", "International"],
+      submittedBy: "BR",
     });
     // International's eligible reads Not nominated; Animated's eligible list stays Eligible (1.R).
     const eligible = season.filter((f) => f.stage === "eligible");
@@ -223,7 +224,7 @@ describe("marks and the watch list", () => {
       const wanted = await queryWantedFilms(tx);
       expect(wanted.map((f) => f.film.slug)).toEqual(["conclave", "test-data-want"]);
       expect(wanted[0]).toMatchObject({ stage: "nominated", nominations: 1, film: { flag: "GB" } });
-      expect(wanted[1]).toMatchObject({ stage: null, nominations: 0, film: { flag: "FR" } });
+      expect(wanted[1]).toMatchObject({ stage: null, nominations: 0, submittedBy: null, film: { flag: "FR" } });
     });
   });
 

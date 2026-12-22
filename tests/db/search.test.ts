@@ -33,6 +33,7 @@ describe("film search", () => {
       href: "/movies/im-still-here",
     });
     expect(film.flag).toBe("BR");
+    expect(film.submittedBy).toBe("BR");
     expect(film.categories).toEqual(expect.arrayContaining(["Best Picture", "International"]));
     expect(film.stage).toBe("won"); // it won International Feature
   });

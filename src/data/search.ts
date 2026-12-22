@@ -16,7 +16,7 @@ import {
   type SearchFilm,
 } from "@/lib/search";
 import { oscarStage, type Outcome } from "@/lib/stage";
-import { primaryCountry } from "@/lib/flags";
+import { primaryCountry, submittingCountry } from "@/lib/flags";
 import { submissionsColumn, type ReadDb } from "./films";
 
 /** The Oscar categories as a result row names them, in the order a film lists them. */
@@ -105,6 +105,7 @@ export async function querySearchFilms(db: ReadDb, rawQuery: string): Promise<Se
       .filter((slug) => slug in CATEGORY_LABELS)
       .sort((a, b) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b))
       .map((slug) => CATEGORY_LABELS[slug]),
+    submittedBy: submittingCountry(row.submissions ?? []),
     stage: row.stage ? oscarStage(row.stage, row.eligibleOnlyInternational ? "international" : null) : null,
     href: `/movies/${row.slug}`,
   }));
