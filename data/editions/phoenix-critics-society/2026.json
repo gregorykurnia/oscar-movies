@@ -1,9 +1,16 @@
 {
   "award": "phoenix-critics-society",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Phoenix FCS awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-21",
+  "winnersOn": "2026-12-21",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-phoenix-film-critics-society-pfcs-winners/"],
+  "note": "Winners only, typed from Next Best Picture; it has no nominees post, so the winners day stands in for the nominations day.",
+  "results": [
+    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "won" },
+    { "category": "international", "imdb": "tt35511966", "title": "La bola negra", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt45368240", "title": "You Can See Everything", "outcome": "won" },
+    { "category": "animated", "imdb": "tt1756855", "title": "Coyote vs. Acme", "outcome": "won" }
+  ],
   "screenings": []
 }
