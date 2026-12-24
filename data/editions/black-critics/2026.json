@@ -1,9 +1,16 @@
 {
   "award": "black-critics",
   "year": 2026,
-  "status": "no_data",
-  "sourceUrls": [],
-  "note": "The Black FCC awards for 2026 films have not been announced yet (due late 2026 or early 2027).",
-  "results": [],
+  "status": "loaded",
+  "nominationsOn": "2026-12-22",
+  "winnersOn": "2026-12-22",
+  "sourceUrls": ["https://nextbestpicture.com/the-2026-black-film-critics-circle-bfcc-winners/"],
+  "note": "Winners only, typed from Next Best Picture; it has no nominees post, so the winners day stands in for the nominations day.",
+  "results": [
+    { "category": "picture", "imdb": "tt33764258", "title": "The Odyssey", "outcome": "won" },
+    { "category": "international", "imdb": "tt35511966", "title": "La bola negra", "outcome": "won" },
+    { "category": "documentary", "imdb": "tt39163347", "title": "Once Upon a Time in Harlem", "outcome": "won" },
+    { "category": "animated", "imdb": "tt2056785", "title": "Wildwood", "outcome": "won" }
+  ],
   "screenings": []
 }

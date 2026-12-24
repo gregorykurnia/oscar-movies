@@ -54,6 +54,8 @@ A research match reuses an app-added film's database row, keeping its local UUID
 
    On 22 Dec 2026 the same way (owner's request): the St. Louis, Indiana, Online Female (OAFFC) and Phoenix FCS (winners only) 2026 winners. All four are `loaded`; don't run `critics.ts` for them for 2026. Philadelphia was already in and matches its post.
 
+   On 24 Dec 2026 the same way (owner's request): the Black FCC 2026 winners (winners only; `loaded`) and the Greater Western New York 2026 nominees. Don't run `critics.ts` for either for 2026; add the Greater Western New York winners (9 Jan 2027) by hand.
+
    The 99th Oscar shortlists (Documentary and International, 15 Dec 2026) came from `international.ts` and `oscars.ts` as above; the documentary films are matched by Wikidata QID in `sources/oscars.json`. Filipiñana's Wikidata item lists two IMDb IDs: the edition keeps `tt38268539` (the one in `data/movies/2026.json`), so after any `international.ts --refresh` for 2026, set it back if the script picked `tt29512008`.
 
 3. Settle what the script printed: an unresolved film is found by a Wikidata search (title, year, director) or left out and named in the commit; a half-announced edition (nominees in, winners not) stays `partial` with a `note`.
