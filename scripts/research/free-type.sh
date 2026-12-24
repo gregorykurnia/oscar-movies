@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Types critics' and awards' 2026-style editions from news posts on a free opencode model (docs/update-the-race.md §2).
+# Types award editions from news posts on a free opencode model: big batches only, or when out of limits (docs/update-the-race.md §2).
 #   scripts/research/free-type.sh <award>=<post url> [<award>=<post url> ...]
 # DeepSeek V4.1 Flash goes first; Muse Ember if it fails or says nothing for 3 minutes (Muse hung on a replay). The model works in a copy of the last commit without
 # data/marks.json or .env files; only the named edition files come back, and only when data:check passes there.
