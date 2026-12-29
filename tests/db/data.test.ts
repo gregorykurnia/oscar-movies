@@ -16,6 +16,7 @@ import {
   querySeasonFilms,
   queryUsedPlatforms,
   queryWantedFilms,
+  queryWatchedFilms,
 } from "../../src/data/watch-list";
 
 const { db, close } = createScriptDb();
@@ -250,6 +251,35 @@ describe("marks and the watch list", () => {
         ["test-data-rank-b", null, null, null],
       ]);
     });
+  });
+
+  it("say where a film first played, and list the watched films by title", async () => {
+    await rolledBack(async (tx) => {
+      const [none] = await tx
+        .insert(movies)
+        .values({ slug: "test-data-no-festival", title: "Zz No Festival", year: 2025, countries: ["US"], imdbId: "tt82000031" })
+        .returning({ id: movies.id });
+      // Both played Cannes and then Toronto in 2025; Cannes comes first.
+      const agent = await movieBySlug("the-secret-agent");
+      const value = await movieBySlug("sentimental-value");
+      const watched = { watched: true, want: false, wantRank: null, queueRank: null };
+      for (const id of [none.id, value.id]) {
+        await tx.insert(marks).values({ movieId: id, ...watched }).onConflictDoUpdate({ target: marks.movieId, set: watched });
+      }
+      await tx.insert(marks).values({ movieId: agent.id, want: true }).onConflictDoUpdate({ target: marks.movieId, set: { want: true, watched: false } });
+
+      const cannes = { festival: "cannes", year: 2025, section: "In Competition", sectionOrder: 1 };
+      expect((await queryWantedFilms(tx)).find((f) => f.film.id === agent.id)?.debut).toEqual(cannes);
+      const films = await queryWatchedFilms(tx);
+      expect(films.find((f) => f.film.id === value.id)?.debut).toEqual(cannes);
+      expect(films.find((f) => f.film.id === none.id)).toMatchObject({ debut: null, stage: null, nominations: 0 });
+      expect(films.map((f) => f.film.id)).not.toContain(agent.id);
+      const titles = films.map((f) => f.film.title);
+      expect(titles.indexOf("Sentimental Value")).toBeLessThan(titles.indexOf("Zz No Festival"));
+    });
+    // The season's rows carry it too.
+    const season = await querySeasonFilms(db, 2025);
+    expect(season.find((f) => f.film.slug === "sentimental-value")?.debut?.festival).toBe("cannes");
   });
 
   it("list the platforms used before, newest first, once each, even on films no longer wanted", async () => {

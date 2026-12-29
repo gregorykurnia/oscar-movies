@@ -15,6 +15,16 @@ import { markVersion } from "./marks";
 
 export type Mark = { movieId: number; watched: boolean; want: boolean };
 
+/** Where a film first played among the festivals with lineups (`debutColumn`). */
+export type Debut = {
+  /** The festival's slug ("cannes"). */
+  festival: string;
+  year: number;
+  section: string;
+  /** The section's place in that year's programme, from 1. */
+  sectionOrder: number;
+};
+
 /** A film with its furthest Oscar stage, for lists sorted by stage or nominations. */
 export type StagedFilm = {
   film: FilmRowData;
@@ -26,6 +36,8 @@ export type StagedFilm = {
   categories: string[];
   /** The country that submitted it for International Feature (upper-case ISO code, latest year); null: never submitted. */
   submittedBy: string | null;
+  /** Its first festival and section; null: in no lineup the app has (2025 on). */
+  debut: Debut | null;
   /** Oscar nominations (runner-up, nominated or won), one per category. */
   nominations: number;
   /** Its best chance to win (0–1) in the live season's prediction, any category; null: none stored. */
@@ -101,10 +113,25 @@ function oscarSummary(db: ReadDb, year?: number) {
     .as("oscar_summary");
 }
 
-/** A film row's columns plus its Oscar summary's. */
+/**
+ * The film's first festival screening: the earliest year, then the season's calendar order
+ * (Sundance, Berlin, Cannes, Venice, TIFF), then the section's place. A correlated subquery on
+ * `movies`, like `submissionsColumn`, with its own aliases.
+ */
+const debutColumn = sql<Debut | null>`(
+  select json_build_object('festival', deb_a.slug, 'year', deb_e.year, 'section', deb_s.section, 'sectionOrder', deb_s.section_order)
+  from screenings deb_s
+  join editions deb_e on deb_e.id = deb_s.edition_id
+  join awards deb_a on deb_a.id = deb_e.award_id
+  where deb_s.movie_id = ${movies.id}
+  order by deb_e.year, deb_a.calendar_order, deb_s.section_order, deb_s.id
+  limit 1
+)`.as("debut");
+
+/** A film row's columns plus its Oscar summary's and its first festival. */
 function stagedColumns(summary: ReturnType<typeof oscarSummary>) {
   const { stage, nominations, categories, eligibleOnlyInternational } = summary;
-  return { ...filmColumns, stage, nominations, categories, eligibleOnlyInternational };
+  return { ...filmColumns, stage, nominations, categories, eligibleOnlyInternational, debut: debutColumn };
 }
 
 type StagedRow = Parameters<typeof toFilmRow>[0] & {
@@ -112,9 +139,10 @@ type StagedRow = Parameters<typeof toFilmRow>[0] & {
   nominations: number | null;
   categories: string | null;
   eligibleOnlyInternational: boolean | null;
+  debut: Debut | null;
 };
 
-function toStagedFilm({ stage, nominations, categories, eligibleOnlyInternational, ...film }: StagedRow): StagedFilm {
+function toStagedFilm({ stage, nominations, categories, eligibleOnlyInternational, debut, ...film }: StagedRow): StagedFilm {
   const slugs = (categories ?? "").split(",");
   return {
     film: toFilmRow(film),
@@ -122,6 +150,7 @@ function toStagedFilm({ stage, nominations, categories, eligibleOnlyInternationa
     pill: stage ? oscarStage(stage, eligibleOnlyInternational ? "international" : null) : null,
     categories: RACE_CATEGORIES.filter((c) => slugs.includes(c.slug)).map((c) => c.name),
     submittedBy: submittingCountry(film.submissions ?? []),
+    debut,
     nominations: nominations ?? 0,
     chance: null,
   };
@@ -178,6 +207,25 @@ export async function queryWantedFilms(db: ReadDb): Promise<WantedFilm[]> {
     favorite,
     markVersion,
   }));
+}
+
+/** Films marked watched, from any year, with their furthest Oscar stage, by title. */
+export async function queryWatchedFilms(db: ReadDb): Promise<StagedFilm[]> {
+  const summary = oscarSummary(db);
+  const rows = await db
+    .select(stagedColumns(summary))
+    .from(marks)
+    .innerJoin(movies, eq(movies.id, marks.movieId))
+    .leftJoin(summary, eq(summary.movieId, movies.id))
+    .where(eq(marks.watched, true))
+    .orderBy(asc(movies.title), asc(movies.id));
+  return rows.map(toStagedFilm);
+}
+
+/** The watched films with their chances in the live season, read per request like the watch list. */
+export async function getWatchedFilms(year: number): Promise<StagedFilm[]> {
+  const [films, chances] = await Promise.all([queryWatchedFilms(getDb()), getLiveChances(year)]);
+  return films.map((f) => ({ ...f, chance: chances[f.film.id] ?? null }));
 }
 
 /**

@@ -1,6 +1,7 @@
 // The Watch list's address and sorts (guide §8.3, plan §4): `?sort=` and `?all=1` are read from the
 // address; the lists are sorted here. Pure, so the address and the sorts are unit tested.
 import type { StagedFilm, WantedFilm } from "@/data/watch-list";
+import { LINEUP_FESTIVAL_NAMES, LINEUP_FESTIVALS } from "@/lib/lineup";
 import { RACE_CATEGORIES, type RaceCategory } from "@/lib/race";
 import { matchRange, normalizeQuery } from "@/lib/search";
 import { compareOutcome } from "@/lib/stage";
@@ -20,39 +21,83 @@ export const WATCH_SORT_LABELS: Record<WatchSort, string> = {
 // Release date unless the address picks another sort (owner, 2026-11-13); My order is `?sort=mine`.
 const DEFAULT_SORT: WatchSort = "release";
 
+// The Watched view has no release dates or order of its own, so it sorts by the results only.
+export const WATCHED_SORTS = ["stage", "chance", "nominations", "average"] as const satisfies readonly WatchSort[];
+
+const sortsOf = (view: WatchQuery["view"]): readonly WatchSort[] => (view === "watched" ? WATCHED_SORTS : WATCH_SORTS);
+const defaultSort = (view: WatchQuery["view"]): WatchSort => (view === "watched" ? "stage" : DEFAULT_SORT);
+
 /** The season section shows this many films until "Show all". */
 export const SEASON_LIMIT = 20;
 
 export const RELEASE_FILTERS = ["out", "coming", "tbd"] as const;
 export type ReleaseFilter = (typeof RELEASE_FILTERS)[number];
 export const RELEASE_FILTER_LABELS: Record<ReleaseFilter, string> = { out: "Out now", coming: "Coming", tbd: "TBD" };
-export type WatchQuery = { sort: WatchSort; all: boolean; category?: RaceCategory; platform?: string; release?: ReleaseFilter; starred?: boolean };
+export type WatchQuery = {
+  /** The films already watched, instead of the lists to watch. */
+  view?: "watched";
+  sort: WatchSort;
+  all: boolean;
+  category?: RaceCategory;
+  /** The slug of the festival a film first played at. */
+  festival?: string;
+  /** A section of that festival, by name; only with `festival`. */
+  section?: string;
+  platform?: string;
+  release?: ReleaseFilter;
+  starred?: boolean;
+};
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-/** The address's sort, filters and "show all". Unknown values are ignored. */
-export function parseWatchQuery(params: SearchParams, platforms: readonly string[] = []): WatchQuery {
-  const sort = WATCH_SORTS.find((s) => s === [params.sort].flat()[0]) ?? DEFAULT_SORT;
+/**
+ * The address's view, sort, filters and "show all". Unknown values are ignored, as are a section
+ * none of `films` played in and, in the Watched view, the filters on release notes and stars.
+ */
+export function parseWatchQuery(params: SearchParams, platforms: readonly string[] = [], films: readonly DebutFilm[] = []): WatchQuery {
+  const view = parseWatchView(params);
+  const sort = sortsOf(view).find((s) => s === [params.sort].flat()[0]) ?? defaultSort(view);
+  const festival = LINEUP_FESTIVALS.find((slug) => slug === [params.festival].flat()[0]);
+  const rawSection = [params.section].flat()[0];
+  const section = festival && rawSection ? festivalSections(films, festival).find((name) => normalizeQuery(name) === normalizeQuery(rawSection)) : undefined;
   const category = RACE_CATEGORIES.find((c) => c.slug === [params.category].flat()[0])?.slug;
   const rawPlatform = [params.platform].flat()[0];
   const platform = rawPlatform === "none" ? "none" : platforms.find((name) => normalizeQuery(name) === normalizeQuery(rawPlatform ?? ""));
   const release = RELEASE_FILTERS.find((value) => value === [params.release].flat()[0]);
-  return {
+  const shared = {
+    ...(view ? { view } : {}),
     sort,
     all: [params.all].flat()[0] === "1",
     ...(category ? { category } : {}),
+    ...(festival ? { festival } : {}),
+    ...(section ? { section } : {}),
+  };
+  if (view) return shared;
+  return {
+    ...shared,
     ...(platform ? { platform } : {}),
     ...(release ? { release } : {}),
     ...(params.starred === "1" ? { starred: true } : {}),
   };
 }
 
+export const parseWatchView = (params: SearchParams): WatchQuery["view"] => ([params.view].flat()[0] === "watched" ? "watched" : undefined);
+
+/** The other view, keeping the filters both have. A sort the other view lacks, or this view's default, becomes its default. */
+export function switchWatchView({ view, sort, category, festival, section }: WatchQuery, to: WatchQuery["view"]): WatchQuery {
+  const keep = sort !== defaultSort(view) && sortsOf(to).includes(sort);
+  return { view: to, sort: keep ? sort : defaultSort(to), all: false, category, festival, section };
+}
+
 /** The Watch list URL, leaving default values out of the query. */
-export function watchHref({ sort, all, category, platform, release, starred }: WatchQuery): string {
+export function watchHref({ view, sort, all, category, festival, section, platform, release, starred }: WatchQuery): string {
   const params = new URLSearchParams();
-  if (sort !== DEFAULT_SORT) params.set("sort", sort);
+  if (view) params.set("view", view);
+  if (sort !== defaultSort(view)) params.set("sort", sort);
   if (all) params.set("all", "1");
   if (category) params.set("category", category);
+  if (festival) params.set("festival", festival);
+  if (festival && section) params.set("section", section);
   if (platform) params.set("platform", platform);
   if (release) params.set("release", release);
   if (starred) params.set("starred", "1");
@@ -121,8 +166,8 @@ export function watchPlatforms(names: readonly string[]): string[] {
   }).sort((a, b) => normalizeQuery(a).localeCompare(normalizeQuery(b), "en"));
 }
 
-export const hasWatchFilters = (state: WatchQuery) => Boolean(state.category || state.platform || state.release || state.starred);
-export const clearWatchFilters = ({ sort, all }: WatchQuery): WatchQuery => ({ sort, all });
+export const hasWatchFilters = (state: WatchQuery) => Boolean(state.category || state.festival || state.platform || state.release || state.starred);
+export const clearWatchFilters = ({ view, sort, all }: WatchQuery): WatchQuery => ({ ...(view ? { view } : {}), sort, all });
 
 const categoryName = (slug: RaceCategory) => RACE_CATEGORIES.find((c) => c.slug === slug)!.name;
 
@@ -134,29 +179,54 @@ export function filterCategory<F extends CategoryFilm>(films: F[], category: Rac
   return films.filter((film) => film.categories.includes(categoryName(category)) || (category === "international" && film.submittedBy !== null));
 }
 
+type DebutFilm = Pick<StagedFilm, "debut">;
+
+/** A row's festival line: "Cannes 2026 · In Competition"; null for a film in no lineup. */
+export const debutText = (debut: StagedFilm["debut"]): string | null =>
+  debut && `${LINEUP_FESTIVAL_NAMES[debut.festival] ?? debut.festival} ${debut.year} · ${debut.section}`;
+
+/** The sections these films first played in at a festival, each name once, in programme order. */
+export function festivalSections(films: readonly DebutFilm[], festival: string): string[] {
+  const order = new Map<string, number>();
+  for (const { debut } of films) {
+    if (debut?.festival !== festival) continue;
+    order.set(debut.section, Math.min(debut.sectionOrder, order.get(debut.section) ?? Infinity));
+  }
+  return [...order].sort(([a, x], [b, y]) => x - y || a.localeCompare(b, "en")).map(([name]) => name);
+}
+
+/** The films in the address's category that first played at its festival and section: the filters every list has. */
+export function filterFilms<F extends CategoryFilm & DebutFilm>(films: F[], { category, festival, section }: Pick<WatchQuery, "category" | "festival" | "section">): F[] {
+  const matches = filterCategory(films, category);
+  return festival ? matches.filter(({ debut }) => debut?.festival === festival && (!section || debut.section === section)) : matches;
+}
+
 /** Filter notes without changing their order. No date (including no note) counts as TBD. */
-export function filterWanted<F extends ReleaseNote & CategoryFilm & Pick<WantedFilm, "favorite">>(films: F[], { category, platform, release, starred }: WatchQuery, today: string): F[] {
-  return filterCategory(films, category).filter((film) => {
+export function filterWanted<F extends ReleaseNote & CategoryFilm & DebutFilm & Pick<WantedFilm, "favorite">>(films: F[], state: WatchQuery, today: string): F[] {
+  const { platform, release, starred } = state;
+  return filterFilms(films, state).filter((film) => {
     const onPlatform = !platform || (platform === "none" ? !film.platform?.trim() : normalizeQuery(film.platform ?? "") === normalizeQuery(platform));
     const inRelease = !release || (release === "tbd" ? !film.releaseOn : Boolean(film.releaseOn && (release === "out" ? film.releaseOn <= today : film.releaseOn > today)));
     return onPlatform && inRelease && (!starred || film.favorite);
   });
 }
 
-/** Platform and Release hide the queue. Category and Starred keep their matches in the owner's order. */
-export function filterQueue<F extends CategoryFilm & Pick<WantedFilm, "favorite">>(films: F[], { category, platform, release, starred }: WatchQuery): F[] {
+/** Platform and Release hide the queue. Category, Festival and Starred keep their matches in the owner's order. */
+export function filterQueue<F extends CategoryFilm & DebutFilm & Pick<WantedFilm, "favorite">>(films: F[], state: WatchQuery): F[] {
+  const { platform, release, starred } = state;
   if (platform || release) return [];
-  const matches = filterCategory(films, category);
+  const matches = filterFilms(films, state);
   return starred ? matches.filter((film) => film.favorite) : matches;
 }
 
 export const wantedCount = (shown: number, total: number, filtered: boolean) =>
   `${shown.toLocaleString("en-US")}${filtered ? ` of ${total.toLocaleString("en-US")}` : ""} ${total === 1 ? "film" : "films"}`;
 
-export function noWatchMatches(total: number, { category, platform, release, starred }: WatchQuery): string {
+export function noWatchMatches(total: number, { view, category, festival, section, platform, release, starred }: WatchQuery): string {
   const on = platform === "none" ? "with no platform" : platform ? `on ${platform}` : "";
   const when = release === "out" ? "out now" : release === "coming" ? "coming" : release === "tbd" ? "still TBD" : "";
-  return `None of the ${wantedCount(total, total, false)} you want to watch is ${[starred && "starred", category && `in ${categoryName(category)}`, on, when].filter(Boolean).join(" and ")}.`;
+  const from = festival && `from ${LINEUP_FESTIVAL_NAMES[festival]}${section ? ` (${section})` : ""}`;
+  return `None of the ${wantedCount(total, total, false)} ${view ? "you've watched" : "you want to watch"} is ${[starred && "starred", category && `in ${categoryName(category)}`, from, on, when].filter(Boolean).join(" and ")}.`;
 }
 
 // "My order" (guide §8.3, task 7.9): the drag order's helpers, kept pure so they're unit tested.

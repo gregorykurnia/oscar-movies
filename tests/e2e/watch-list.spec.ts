@@ -418,6 +418,57 @@ test("Category narrows Want to watch and the season to submitted films, and clea
   });
 });
 
+test("Festival and Section narrow the films to watch and the watched ones", async ({ page }) => {
+  const saved = await db.select().from(marks);
+  try {
+    const [agent, hamnet, value, anora] = await Promise.all(["the-secret-agent", "hamnet", "sentimental-value", "anora"].map(movieId));
+    await db.delete(marks);
+    await db.insert(marks).values([
+      { movieId: agent, want: true, wantRank: 1 },
+      { movieId: hamnet, want: true, wantRank: 2 },
+      { movieId: value, watched: true },
+      { movieId: anora, watched: true },
+    ]);
+    await page.goto("/watch-list");
+    const want = section(page, "Want to watch");
+    // It played Toronto too; Cannes came first.
+    await expect(rowOf(want.getByRole("heading", { level: 3, name: "The Secret Agent" }))).toContainText("Cannes 2025 · In Competition");
+
+    await page.getByRole("button", { name: "Festival: All", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: "Cannes", exact: true }).click();
+    await expect(page).toHaveURL(/\/watch-list\?festival=cannes$/);
+    await expect.poll(() => titlesIn(want)).toEqual(["The Secret Agent"]);
+    await expect(want.getByText("1 of 2 films", { exact: true })).toBeVisible();
+    await expect(section(page, `Not watched yet, ${LIVE_YEAR} season`).getByText(/^\d+ of \d+ films$/)).toBeVisible();
+
+    await page.getByRole("button", { name: "Section: All", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: "In Competition", exact: true }).click();
+    await expect(page).toHaveURL(/\/watch-list\?festival=cannes&section=In\+Competition$/);
+    await expect.poll(() => titlesIn(want)).toEqual(["The Secret Agent"]);
+
+    // The watched films, with the same filters.
+    await page.getByRole("link", { name: "Watched", exact: true }).click();
+    await expect(page).toHaveURL(/\/watch-list\?view=watched&festival=cannes&section=In\+Competition$/);
+    const watched = section(page, "Watched");
+    await expect.poll(() => titlesIn(watched)).toEqual(["Sentimental Value"]);
+    await expect(watched.getByText("1 of 2 films", { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Clear filters", exact: true }).click();
+    await expect(page).toHaveURL(/\/watch-list\?view=watched$/);
+    // By Oscar stage: both won, and Sentimental Value has more nominations.
+    await expect.poll(() => titlesIn(watched)).toEqual(["Sentimental Value", "Anora"]);
+    await page.reload();
+    await expect.poll(() => titlesIn(watched)).toEqual(["Sentimental Value", "Anora"]);
+
+    await page.goto("/watch-list?view=watched&festival=berlin");
+    await expect(watched).toContainText("None of the 2 films you've watched is from Berlin.");
+    await page.getByRole("link", { name: "To watch", exact: true }).click();
+    await expect(page).toHaveURL(/\/watch-list\?festival=berlin$/);
+  } finally {
+    await db.delete(marks);
+    if (saved.length > 0) await db.insert(marks).values(saved);
+  }
+});
+
 test("with nothing wanted, filters in the address are ignored (10.R)", async ({ page }) => {
   const saved = await db.select().from(marks);
   try {
@@ -581,7 +632,7 @@ for (const width of [390, 1280]) {
 
     test("moves a film by mouse without the page scrolling sideways, and the order survives a reload", async ({ page }) => {
       // Tall enough that all three rows (each with its release line and, on phone, the Queue button's line) are on screen, so the pointer never starts below the fold.
-      await page.setViewportSize({ width, height: 1300 });
+      await page.setViewportSize({ width, height: 1600 });
       await withOrder(async ([a, b, c], ids) => {
         await page.goto("/watch-list?sort=mine");
         const want = section(page, "Want to watch");
@@ -591,6 +642,7 @@ for (const width of [390, 1280]) {
         const from = await want.getByRole("button", { name: `Reorder ${c}` }).boundingBox();
         const to = await rowOf(want.getByRole("heading", { level: 3, name: a })).boundingBox();
         if (!from || !to) throw new Error("rows not laid out");
+        expect(from.y + from.height, "the last handle is on screen").toBeLessThanOrEqual(page.viewportSize()!.height);
         await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
         await page.mouse.down();
         await page.mouse.move(from.x + from.width / 2 + 10, from.y, { steps: 5 });

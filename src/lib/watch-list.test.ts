@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { StagedFilm, WantedFilm } from "@/data/watch-list";
 import type { Outcome } from "@/lib/stage";
+import registry from "../../data/awards.json";
+import { LINEUP_FESTIVAL_NAMES, LINEUP_FESTIVALS } from "./lineup";
 import {
   moveItem,
   orderToSave,
@@ -12,10 +14,14 @@ import {
   reorderWords,
   sortWanted,
   sortWatchList,
+  switchWatchView,
   todayInJakarta,
   watchHref,
   watchPlatforms,
+  debutText,
+  festivalSections,
   filterCategory,
+  filterFilms,
   filterWanted,
   hasWatchFilters,
   clearWatchFilters,
@@ -42,6 +48,7 @@ function film(title: string, stage: Outcome | null, nominations: number, average
     pill: null,
     categories: [],
     submittedBy: null,
+    debut: null,
     nominations,
     chance,
   };
@@ -131,6 +138,96 @@ describe("the category filter", () => {
     expect(noWatchMatches(12, { ...base, category: "animated", starred: true, release: "out" })).toBe(
       "None of the 12 films you want to watch is starred and in Animated and out now.",
     );
+  });
+});
+
+describe("the first festival", () => {
+  const base = { sort: "release", all: false } as const;
+  const at = (title: string, festival: string | null, section = "", sectionOrder = 1, year = 2026) => ({
+    ...film(title, null, 0, null), categories: ["Picture"], favorite: false, releaseOn: null, platform: "Netflix",
+    debut: festival ? { festival, year, section, sectionOrder } : null,
+  });
+  const films = [
+    at("Week", "cannes", "Critics' Week", 7),
+    at("Regard", "cannes", "Un Certain Regard", 3),
+    at("Comp", "cannes", "In Competition", 1),
+    at("Older regard", "cannes", "Un Certain Regard", 2, 2025),
+    at("Lido", "venice", "In Competition", 1),
+    at("Nowhere", null),
+  ];
+
+  it("reads as the festival, the year and the section; nothing for a film in no lineup", () => {
+    expect(debutText(films[2].debut)).toBe("Cannes 2026 · In Competition");
+    expect(debutText(null)).toBeNull();
+  });
+
+  it("names each lineup festival as the registry does", () => {
+    const names = Object.fromEntries(registry.filter((a) => LINEUP_FESTIVALS.includes(a.slug)).map((a) => [a.slug, a.shortName]));
+    expect(LINEUP_FESTIVAL_NAMES).toEqual(names);
+  });
+
+  it("lists a festival's sections once each, in programme order", () => {
+    expect(festivalSections(films, "cannes")).toEqual(["In Competition", "Un Certain Regard", "Critics' Week"]);
+    expect(festivalSections(films, "berlin")).toEqual([]);
+  });
+
+  it("filters by festival, section and category, in every list", () => {
+    expect(titles(filterFilms(films, {}))).toEqual(titles(films));
+    expect(titles(filterFilms(films, { festival: "cannes" }))).toEqual(["Week", "Regard", "Comp", "Older regard"]);
+    expect(titles(filterFilms(films, { festival: "cannes", section: "In Competition" }))).toEqual(["Comp"]);
+    expect(filterFilms(films, { festival: "cannes", category: "animated" })).toEqual([]);
+    const state = { ...base, festival: "venice" };
+    expect(titles(filterWanted(films, state, "2026-11-11"))).toEqual(["Lido"]);
+    expect(filterWanted(films, { ...state, platform: "MUBI" }, "2026-11-11")).toEqual([]);
+    expect(titles(filterQueue(films, state))).toEqual(["Lido"]);
+  });
+
+  it("round-trips through the address, and ignores unknown festivals and sections", () => {
+    const state = parseWatchQuery({ festival: "cannes", section: "critics' week", platform: "none" }, [], films);
+    expect(state).toEqual({ ...base, festival: "cannes", section: "Critics' Week", platform: "none" });
+    const href = watchHref(state);
+    expect(href).toBe("/watch-list?festival=cannes&section=Critics%27+Week&platform=none");
+    expect(parseWatchQuery(Object.fromEntries(new URL(href, "http://x").searchParams), [], films)).toEqual(state);
+    expect(hasWatchFilters({ ...base, festival: "cannes" })).toBe(true);
+    expect(watchHref(clearWatchFilters(state))).toBe("/watch-list");
+    expect(parseWatchQuery({ festival: "locarno", section: "In Competition" }, [], films)).toEqual(base);
+    expect(parseWatchQuery({ section: "In Competition" }, [], films)).toEqual(base);
+    expect(parseWatchQuery({ festival: "venice", section: "Un Certain Regard" }, [], films)).toEqual({ ...base, festival: "venice" });
+  });
+
+  it("is named when nothing matches", () => {
+    expect(noWatchMatches(12, { ...base, festival: "tiff" })).toBe("None of the 12 films you want to watch is from TIFF.");
+    expect(noWatchMatches(5, { ...base, view: "watched", category: "animated", festival: "cannes", section: "In Competition" })).toBe(
+      "None of the 5 films you've watched is in Animated and from Cannes (In Competition).",
+    );
+  });
+});
+
+describe("the Watched view", () => {
+  it("sorts by the results only, and ignores the filters on notes and stars", () => {
+    expect(parseWatchQuery({ view: "watched" })).toEqual({ view: "watched", sort: "stage", all: false });
+    expect(parseWatchQuery({ view: "watched", sort: "mine" }).sort).toBe("stage");
+    expect(parseWatchQuery({ view: "watched", sort: "average", platform: "none", release: "out", starred: "1", category: "picture", festival: "berlin" })).toEqual({
+      view: "watched", sort: "average", all: false, category: "picture", festival: "berlin",
+    });
+    expect(parseWatchQuery({ view: "other" })).toEqual({ sort: "release", all: false });
+  });
+
+  it("stays in the address, through Clear filters too", () => {
+    const state = parseWatchQuery({ view: "watched", festival: "cannes" });
+    expect(watchHref(state)).toBe("/watch-list?view=watched&festival=cannes");
+    expect(watchHref({ ...state, sort: "average" })).toBe("/watch-list?view=watched&sort=average&festival=cannes");
+    expect(watchHref(clearWatchFilters(state))).toBe("/watch-list?view=watched");
+  });
+
+  it("switches with the shared filters, and a sort both views have", () => {
+    const toWatch = parseWatchQuery({ sort: "average", festival: "cannes", platform: "none", starred: "1", all: "1" });
+    expect(watchHref(switchWatchView(toWatch, "watched"))).toBe("/watch-list?view=watched&sort=average&festival=cannes");
+    expect(watchHref(switchWatchView(parseWatchQuery({}), "watched"))).toBe("/watch-list?view=watched");
+    expect(watchHref(switchWatchView(parseWatchQuery({ sort: "mine" }), "watched"))).toBe("/watch-list?view=watched");
+    // The Watched view's own default isn't carried back as a choice.
+    expect(watchHref(switchWatchView(parseWatchQuery({ view: "watched" }), undefined))).toBe("/watch-list");
+    expect(watchHref(switchWatchView(parseWatchQuery({ view: "watched", sort: "chance" }), undefined))).toBe("/watch-list?sort=chance");
   });
 });
 

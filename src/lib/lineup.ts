@@ -13,6 +13,15 @@ export const hasLineups = (year: number): boolean => year >= FIRST_LINEUP_YEAR;
 /** The five festivals with lineups. DOC NYC is a festival with a prize list only: it opens its award page. */
 export const LINEUP_FESTIVALS: readonly string[] = ["sundance", "berlin", "cannes", "venice", "tiff"];
 
+/** Their short names (the registry's `shortName`), for the Watch list's rows and Festival filter. */
+export const LINEUP_FESTIVAL_NAMES: Readonly<Record<string, string>> = {
+  sundance: "Sundance",
+  berlin: "Berlin",
+  cannes: "Cannes",
+  venice: "Venice",
+  tiff: "TIFF",
+};
+
 export const isLineupFestival = (slug: string): boolean => LINEUP_FESTIVALS.includes(slug);
 
 /** Whether a festival's row for a film year opens its lineup: one of the five, from 2025 on. */

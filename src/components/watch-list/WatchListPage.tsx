@@ -13,14 +13,19 @@ import { ShowAllRow } from "@/components/show-all/ShowAllRow";
 import { RaceRowsSkeleton } from "@/components/skeleton/Skeleton";
 import { StagePill } from "@/components/stage-pill/StagePill";
 import { TextLink } from "@/components/text-link/TextLink";
+import { cn } from "@/lib/cn";
 import { filmMeta } from "@/lib/flags";
+import { LINEUP_FESTIVAL_NAMES, LINEUP_FESTIVALS } from "@/lib/lineup";
 import { RACE_CATEGORIES } from "@/lib/race";
 import { formatChance } from "@/lib/race-chances";
-import { getUsedPlatforms, getWantedPlatforms, getWatchList, type StagedFilm, type WantedFilm } from "@/data/watch-list";
+import { getUsedPlatforms, getWantedPlatforms, getWatchList, getWatchedFilms, type StagedFilm, type WantedFilm } from "@/data/watch-list";
 import {
   parseWatchQuery,
+  parseWatchView,
   clearWatchFilters,
-  filterCategory,
+  debutText,
+  festivalSections,
+  filterFilms,
   filterQueue,
   filterWanted,
   hasWatchFilters,
@@ -30,9 +35,11 @@ import {
   SEASON_LIMIT,
   sortWanted,
   sortWatchList,
+  switchWatchView,
   todayInJakarta,
   WATCH_SORT_LABELS,
   WATCH_SORTS,
+  WATCHED_SORTS,
   watchHref,
   watchPlatforms,
   wantedCount,
@@ -63,7 +70,8 @@ const filmCount = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "film
  * Guide §8.3 film list for the Watch list (`/watch-list`): PageHeader, a toolbar with the sort as a
  * segmented control, then the "Watch queue" (wanted films the owner has lined up, in their own
  * order, whatever the sort), "Want to watch" (every other film marked, any year) and "Not watched yet, <year>
- * season" (the live season's films with no mark). The sort is in the address. The lists are read
+ * season" (the live season's films with no mark). `?view=watched` lists the watched films
+ * instead. The view, sort and filters are in the address. The lists are read
  * when the page is visited and never change under a tap: unmarking a film leaves its row where
  * it is (the mark just shows off), and the film is gone on the next visit.
  */
@@ -72,7 +80,7 @@ export function WatchListPage({ query }: { query: Promise<Query> }) {
     <>
       <PageHeader
         title="Watch list"
-        sub={<p>Your watch queue, the films you want to watch by release date, then the {LIVE_YEAR} season&apos;s contenders you haven&apos;t seen.</p>}
+        sub={<p>Your watch queue, the films you want to watch by release date, then the {LIVE_YEAR} season&apos;s contenders you haven&apos;t seen. Watched has the ones you have.</p>}
       />
       <AddFilm />
       <Suspense fallback={<RaceRowsSkeleton label="Loading the watch list" />}>
@@ -85,53 +93,138 @@ export function WatchListPage({ query }: { query: Promise<Query> }) {
 async function Lists({ query }: { query: Promise<Query> }) {
   // Wait for the request: the address and the marks are read per visit.
   await connection();
-  const [list, platforms, wantedPlatforms, params] = await Promise.all([getWatchList(LIVE_YEAR), getUsedPlatforms(), getWantedPlatforms(), query]);
+  const params = await query;
+  return parseWatchView(params) === "watched" ? <WatchedList params={params} /> : <ToWatchLists params={params} />;
+}
+
+/** The view switch and the sort, then the filter group (`children`) on its own line. */
+function Toolbar({ state, sorts, children }: { state: WatchQuery; sorts: readonly WatchQuery["sort"][]; children: React.ReactNode }) {
+  const group = "flex min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-2";
+  const label = "flex-none text-caption text-ink-muted max-md:basis-full";
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-7">
+      <div className={cn(group, "basis-full")}>
+        <span className={label}>Show</span>
+        <Segmented
+          label="Show"
+          items={[
+            { label: "To watch", href: watchHref(state.view ? switchWatchView(state, undefined) : state), current: !state.view },
+            { label: "Watched", href: watchHref(state.view ? state : switchWatchView(state, "watched")), current: state.view === "watched" },
+          ]}
+        />
+      </div>
+      <div className={group}>
+        <span className={label}>Sort by</span>
+        <Segmented
+          label="Sort by"
+          className="min-w-0 max-md:flex-wrap max-md:overflow-visible"
+          items={sorts.map((sort) => ({
+            label: WATCH_SORT_LABELS[sort],
+            href: watchHref({ ...state, sort }),
+            current: sort === state.sort,
+          }))}
+        />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** The filter group: Category, Festival and (once a festival is picked) Section, then a view's own (`children`). */
+function Filters({ state, films, children }: { state: WatchQuery; films: StagedFilm[]; children?: React.ReactNode }) {
+  const { festival, section } = state;
+  return (
+    <div role="group" aria-label="Filter" className="relative flex basis-full flex-wrap items-center gap-x-3 gap-y-2">
+      <span className="text-caption text-ink-muted max-md:basis-full">Filter</span>
+      <FilterMenu label="Category" caption="Show films in" choice={RACE_CATEGORIES.find((c) => c.slug === state.category)?.name ?? "All"} active={Boolean(state.category)} items={[
+        { label: "All categories", href: watchHref({ ...state, category: undefined }), current: !state.category },
+        ...RACE_CATEGORIES.map(({ slug, name }) => ({
+          label: name, href: watchHref({ ...state, category: slug }), current: slug === state.category,
+          caption: slug === "international" ? "Submitted by a country" : undefined,
+        })),
+      ]} />
+      <FilterMenu label="Festival" caption="By the first festival it played" choice={festival ? LINEUP_FESTIVAL_NAMES[festival] : "All"} active={Boolean(festival)} items={[
+        { label: "All festivals", href: watchHref({ ...state, festival: undefined, section: undefined }), current: !festival },
+        ...LINEUP_FESTIVALS.map((slug) => ({
+          label: LINEUP_FESTIVAL_NAMES[slug], href: watchHref({ ...state, festival: slug, section: undefined }), current: slug === festival,
+        })),
+      ]} />
+      {festival ? (
+        <FilterMenu label="Section" caption={`Sections at ${LINEUP_FESTIVAL_NAMES[festival]}`} choice={section ?? "All"} active={Boolean(section)} items={[
+          { label: "All sections", href: watchHref({ ...state, section: undefined }), current: !section },
+          ...festivalSections(films, festival).map((name) => ({ label: name, href: watchHref({ ...state, section: name }), current: name === section })),
+        ]} />
+      ) : null}
+      {children}
+      {hasWatchFilters(state) ? <TextLink href={watchHref(clearWatchFilters(state))} scroll={false} className="relative py-1.5 text-caption before:absolute before:-inset-x-1 before:-inset-y-1.5">Clear filters</TextLink> : null}
+    </div>
+  );
+}
+
+/** The films marked watched, any year (`?view=watched`). */
+async function WatchedList({ params }: { params: Query }) {
+  const watched = await getWatchedFilms(LIVE_YEAR);
+  const parsed = parseWatchQuery(params, [], watched);
+  const state = watched.length > 0 ? parsed : clearWatchFilters(parsed);
+  const films = sortWatchList(filterFilms(watched, state), state.sort);
+  return (
+    <>
+      <Toolbar state={state} sorts={WATCHED_SORTS}>
+        {watched.length > 0 ? <Filters state={state} films={watched} /> : null}
+      </Toolbar>
+      <Section id="watched" title="Watched" count={wantedCount(films.length, watched.length, hasWatchFilters(state))}>
+        {films.length > 0 ? (
+          <Films films={films} sort={state.sort} />
+        ) : watched.length > 0 ? (
+          <NoMatches state={state} total={watched.length} />
+        ) : (
+          <EmptyState title="Nothing watched yet" headingLevel={3}>
+            Tap the check on any film to put it here.
+          </EmptyState>
+        )}
+      </Section>
+    </>
+  );
+}
+
+function NoMatches({ state, total }: { state: WatchQuery; total: number }) {
+  return (
+    <EmptyState title="No films match these filters" headingLevel={3} icon={Search}
+      actions={<Link href={watchHref(clearWatchFilters(state))} scroll={false} className={buttonClasses()}>Clear filters</Link>}>
+      {noWatchMatches(total, state)}
+    </EmptyState>
+  );
+}
+
+async function ToWatchLists({ params }: { params: Query }) {
+  const [list, platforms, wantedPlatforms] = await Promise.all([getWatchList(LIVE_YEAR), getUsedPlatforms(), getWantedPlatforms()]);
   // The release lines read "Out" from today's date in Indonesia; the editor offers the platforms used before.
   const release = { today: todayInJakarta(), platforms };
   const choices = watchPlatforms(wantedPlatforms);
-  // Platform and Release narrow Want to watch only. Category and Starred also work for a queue on its
+  const films = [...list.queue, ...list.want, ...list.unwatched];
+  // Platform and Release narrow Want to watch only. Category, Festival and Starred also work for a queue on its
   // own. With neither list the filters aren't shown, so none applies.
-  const parsed = parseWatchQuery(params, choices);
+  const parsed = parseWatchQuery(params, choices, films);
   const state = list.want.length > 0 ? parsed : {
     ...clearWatchFilters(parsed),
-    ...(list.queue.length > 0 ? { category: parsed.category, starred: parsed.starred } : {}),
+    ...(list.queue.length > 0 ? { category: parsed.category, festival: parsed.festival, section: parsed.section, starred: parsed.starred } : {}),
   };
   const filtered = hasWatchFilters(state);
   const clearHref = watchHref(clearWatchFilters(state));
   const queue = filterQueue(list.queue, state);
   const want = sortWanted(filterWanted(list.want, state, release.today), state.sort);
   const nothingStarred = state.starred && !list.want.some((film) => film.favorite) && !list.queue.some((film) => film.favorite);
-  const unwatched = sortWatchList(filterCategory(list.unwatched, state.category), state.sort);
-  // The season has no notes or stars: only Category narrows it, and any other filter hides it.
+  const unwatched = sortWatchList(filterFilms(list.unwatched, state), state.sort);
+  // The season has no notes or stars: only Category and Festival narrow it, and any other filter hides it.
   const showSeason = !filtered || (!state.platform && !state.release && !state.starred && unwatched.length > 0);
   const shown = state.all ? unwatched : unwatched.slice(0, SEASON_LIMIT);
   const mine = state.sort === "mine" && !filtered;
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-7">
-        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="flex-none text-caption text-ink-muted max-md:basis-full">Sort by</span>
-          <Segmented
-            label="Sort by"
-            className="min-w-0 max-md:flex-wrap max-md:overflow-visible"
-            items={WATCH_SORTS.map((sort) => ({
-              label: WATCH_SORT_LABELS[sort],
-              href: watchHref({ ...state, sort }),
-              current: sort === state.sort,
-            }))}
-          />
-        </div>
+      <Toolbar state={state} sorts={WATCH_SORTS}>
         {list.want.length > 0 || list.queue.length > 0 ? (
-          <div role="group" aria-label="Filter" className="relative flex basis-full flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="text-caption text-ink-muted max-md:basis-full">Filter</span>
-            <FilterMenu label="Category" caption="Show films in" choice={RACE_CATEGORIES.find((c) => c.slug === state.category)?.name ?? "All"} active={Boolean(state.category)} items={[
-              { label: "All categories", href: watchHref({ ...state, category: undefined }), current: !state.category },
-              ...RACE_CATEGORIES.map(({ slug, name }) => ({
-                label: name, href: watchHref({ ...state, category: slug }), current: slug === state.category,
-                caption: slug === "international" ? "Submitted by a country" : undefined,
-              })),
-            ]} />
+          <Filters state={state} films={films}>
             {list.want.length > 0 ? (
               <>
                 <FilterMenu label="Platform" caption="Show films on" choice={state.platform === "none" ? "No platform" : state.platform ?? "All"} active={Boolean(state.platform)} items={[
@@ -153,10 +246,9 @@ async function Lists({ query }: { query: Promise<Query> }) {
               pressed: Boolean(state.starred),
               href: watchHref({ ...state, starred: !state.starred }),
             }]} />
-            {filtered ? <TextLink href={clearHref} scroll={false} className="relative py-1.5 text-caption before:absolute before:-inset-x-1 before:-inset-y-1.5">Clear filters</TextLink> : null}
-          </div>
+          </Filters>
         ) : null}
-      </div>
+      </Toolbar>
 
       {queue.length > 0 ? (
         <Section id="queue" title="Watch queue" count={queue.length} hint={!filtered && queue.length > 1 ? "drag the handle to reorder" : undefined}>
@@ -189,10 +281,7 @@ async function Lists({ query }: { query: Promise<Query> }) {
             Tap Star on a film to keep it here.
           </EmptyState>
         ) : filtered && (list.want.length > 0 || queue.length === 0) ? (
-          <EmptyState title="No films match these filters" headingLevel={3} icon={Search}
-            actions={<Link href={clearHref} scroll={false} className={buttonClasses()}>Clear filters</Link>}>
-            {noWatchMatches(list.want.length || list.queue.length, state)}
-          </EmptyState>
+          <NoMatches state={state} total={list.want.length || list.queue.length} />
         ) : list.queue.length > 0 ? (
           <EmptyState title="Everything is in your queue" headingLevel={3}>
             Tap the bookmark on any other film to put it here.
@@ -287,6 +376,7 @@ function Row({
   release?: ReleaseContext;
 }) {
   const { film, stage, pill, categories, submittedBy, nominations, chance } = staged;
+  const debut = debutText(staged.debut);
   const unknownResults = stage === null && categories.length === 0 && nominations === 0 && chance === null;
   return (
     <FilmRow
@@ -296,7 +386,7 @@ function Row({
       handle={handle ? <DragHandle /> : undefined}
       flag={film.flag}
       reserveFlag
-      meta={filmMeta({ year: film.year, categories, submittedBy })}
+      meta={<>{filmMeta({ year: film.year, categories, submittedBy })}{debut ? <span className="mt-0.5 block">{debut}</span> : null}</>}
       scores={film.scores}
       note={
         release && "releaseOn" in staged ? (
