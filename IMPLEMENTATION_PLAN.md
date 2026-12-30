@@ -341,7 +341,7 @@ docs/                     build-plan.md, runbook.md, update-the-race.md, review-
 - **Error alerts:** Vercel's runtime logs (short retention on Hobby) and its emails on failed deployments. The cron records each run in `data_loads`; `/data` shows a notice when scores are more than 3 days old, so a broken cron is visible in the app.
 - **Spending limits:** Vercel Hobby and Neon Free can't bill. Keep it that way: no card on Neon, no Pro on Vercel without the owner. OMDb and TMDB keys are free and capped by the services.
 - **Rollback:** Vercel's instant rollback to the previous production deployment; tried once on a deployment before the launch release (3.R). Migrations stay backward compatible for one release.
-- **Search engines:** kept out: `robots.txt` disallows all, every page has `noindex, nofollow`, and an `X-Robots-Tag` header.
+- **Search engines:** kept out of results: every page has `noindex, nofollow` and an `X-Robots-Tag` header. `robots.txt` allows all bots except on `/api/`, so AI assistants can read the app (owner, 2026-12-30).
 - **Security:** no sign-in (owner's choice); the writes are the marks/Watch list actions and, from Phase 9, validated film creation (same no-sign-in access model); cron and revalidate routes need their secrets; imports run only from scripts.
 
 ## 11. Not decided yet

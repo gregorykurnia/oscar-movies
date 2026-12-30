@@ -68,15 +68,14 @@ If a service asks for a card or an upgrade, stop and ask the owner.
 
 ## Search engines
 
-The app is private, so search engines are kept out three ways:
-- `robots.txt` disallows every crawler (`src/app/robots.ts`);
+AI assistants may read every page (owner, 2026-12-30): `robots.txt` allows all bots except on `/api/` (`src/app/robots.ts`). Search engines are kept out of results two ways; both need the pages to stay fetchable, so don't block them in `robots.txt` again:
 - every page has `<meta name="robots" content="noindex, nofollow">` (the root layout's metadata);
 - every response has the header `X-Robots-Tag: noindex, nofollow` (`next.config.ts`).
 
 Check on the live URL (`$URL`):
 
 ```sh
-curl -s "$URL/robots.txt"                                  # User-Agent: * / Disallow: /
+curl -s "$URL/robots.txt"                                  # User-Agent: * / Allow: / / Disallow: /api/
 curl -sI "$URL/" | grep -i x-robots-tag                    # X-Robots-Tag: noindex, nofollow
 curl -s "$URL/" | grep -o '<meta name="robots"[^>]*>'      # content="noindex, nofollow"
 curl -sI "$URL/does-not-exist" | grep -i x-robots-tag      # the 404 sends it too

@@ -1,5 +1,5 @@
 // Identity and search engines (task 0.9): the icon and preview files have their sizes, every
-// page has its title and says noindex, and robots.txt disallows every crawler.
+// page has its title and says noindex, and robots.txt lets AI assistants read the pages.
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
 async function fetchBody(request: APIRequestContext, url: string) {
@@ -14,10 +14,10 @@ function expectPngSize(body: Buffer, width: number, height: number) {
   expect({ width: body.readUInt32BE(16), height: body.readUInt32BE(20) }).toEqual({ width, height });
 }
 
-test("robots.txt disallows every crawler", async ({ request }) => {
+test("robots.txt allows every page and keeps bots off the API", async ({ request }) => {
   const response = await request.get("/robots.txt");
   expect(response.status()).toBe(200);
-  expect(await response.text()).toContain("User-Agent: *\nDisallow: /");
+  expect(await response.text()).toContain("User-Agent: *\nAllow: /\nDisallow: /api/\n");
 });
 
 test("favicon.ico holds the 16 and 32 pixel images", async ({ request }) => {
